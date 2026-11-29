@@ -73,7 +73,7 @@ The controller's own help says `/diag/cal` "will overwrite the existing calibrat
 the robot".
 
 The file was last written on a Dec 13 (controller clock, year not recorded), in the same minute
-as three startup files. See [TIMELINE.md](TIMELINE.md).
+as three startup files. See [TIMELINE.md](../notes/TIMELINE.md).
 
 ## Times stored inside files
 
@@ -340,7 +340,7 @@ the counts (see the J3 coupling below).
 
 - Step 1 (02:55 to 02:59) used the existing jog program `jogd-c` through
   `scripts/a465-jogtest --mode 3 --vector +0+1+0`: one straight move out and one back. Logs
-  `sessions/2026-11-28_0255*-jogtest.log` to `2026-11-28_025911-jogtest.log`. Samples were timed on the
+  `notes/sessions/2026-11-28_0255*-jogtest.log` to `2026-11-28_025911-jogtest.log`. Samples were timed on the
   PC. The departure from a constant-speed fit (0.15 to 1.8 mm) matched 20 to 35 ms of PC-side timing
   scatter at every speed, so it is a limit of that measurement, not a finding about the arm.
 - Step 2 (13:05 to 13:11) used a new controller program `linetest` (generator `a465/lineprog.py`,
@@ -350,7 +350,7 @@ the counts (see the J3 coupling below).
   vector, k = 1 to N, so the first location is one spacing away from the start pose and the last is the
   end. The program timestamps positions on the controller's clock about every 200 ms (each
   `robotisfinished` poll takes about 75 ms). Logs and per-sample CSVs:
-  `sessions/2026-11-28_13*-linetest.log` and `.csv`. Every run exited 0 with no `E` line, `done` seen
+  `notes/sessions/2026-11-28_13*-linetest.log` and `.csv`. Every run exited 0 with no `E` line, `done` seen
   and no Ctrl-Z.
 
 **Step 1: `jogd-c`, one straight move, 150 mm out and back.** All runs exit 0, with no error line and no

@@ -320,7 +320,7 @@ J5 252, J6 252 (ideal 250). `/conf/robot.cal` unchanged (72 bytes, sum 0xe00). T
 
 - [CONTROLLER.md](CONTROLLER.md): calibration file format, homing measurements, motion measurements,
   world/tool jogging, limits and aborts, file transfer.
-- [TIMELINE.md](TIMELINE.md): what changed on the controller and when.
+- [TIMELINE.md](../notes/TIMELINE.md): what changed on the controller and when.
 - `a465/home.py`: the homing tool (its docstring is the procedure); `scripts/a465-joint`,
   `scripts/a465-xzero`, `scripts/a465-homezc`.
-- `sessions/`: every exchange with the controller, by time.
+- `sessions/`: where the tools write a log of every exchange with the controller, by time. The logs from the bring-up (2026-11-22 to 2026-11-28) are in `../notes/sessions/`.

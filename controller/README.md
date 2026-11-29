@@ -12,5 +12,5 @@ against the controller's own checksum and size before it was saved.
 
 There is no way yet to write a file back to the controller, so these are a record, not a restore
 image. What the files mean is in `docs/CONTROLLER.md`; what their dates show is in
-`docs/TIMELINE.md`. One application folder, `/app/new _p0`, was not copied because of the space
+`notes/TIMELINE.md`. One application folder, `/app/new _p0`, was not copied because of the space
 in its name.

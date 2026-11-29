@@ -8,7 +8,7 @@ Set 2026-11-25. The owner: "Robcomm3 equivalent functions is what we really need
 Robcomm3 is the vendor's Windows program for this controller and we have no copy, so the goal is
 to have, on Linux, each function the vendor's manuals attribute to it. What the manuals say it
 does, with citations, and how each function compares with this repo is in
-[docs/ROBCOMM3.md](docs/ROBCOMM3.md). Status below is from its table, 2026-11-25.
+[ROBCOMM3.md](ROBCOMM3.md). Status below is from its table, 2026-11-25.
 
 - [x] Terminal window to the controller (`scripts/a465-term`)
 - [x] Serial port and baud settings

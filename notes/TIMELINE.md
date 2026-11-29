@@ -42,18 +42,18 @@ the controller time is recent enough for that error to be the measured one.
 | 2022-04-22 06:18 | Mon Nov 23, 18:04 | `2.v3` and `caco.v3` saved again, still empty (24 bytes each). | `ls` dates. |
 | | Mon Nov 23, 18:16 | Owner's photos: pendant shows "HOMED" on its homing menu. | Photo timestamps. |
 | 2022-04-22 06:41:56 | Mon Nov 23, 18:28 | Power-up. First serial contact from this project at 18:31. Odometer then: 9.13 hours. | `acid.log.0`; session logs. |
-| | Mon Nov 23, 18:50 | Home from the pendant, recorded: waist driven 110 degrees into its stop, "Runaway error on axis 1". | `sessions/2026-11-23_184916-record.*`. |
+| | Mon Nov 23, 18:50 | Home from the pendant, recorded: waist driven 110 degrees into its stop, "Runaway error on axis 1". | `notes/sessions/2026-11-23_184916-record.*`. |
 | 2022-04-22 07:47:43 | Mon Nov 23, 19:34 | Power-up (after a test of mine hung the controller). | `acid.log`. |
 | 2022-04-22 08:21 | Mon Nov 23, 20:07 | **Changes made by this project**: `robot.cal.bak` created (a copy of `robot.cal`); `caco2.v3` re-saved when I opened it in `ash` to list it, which moved its `ls` date from Dec 13 02:22 to this time. Its size and the 2003 stamp inside are unchanged. | Session logs; `ls`. |
-| | Mon Nov 23, 20:21 | `/diag/calseek 6` test: tool roll driven 183 degrees into its stop, "Collision error on axis 6". | `sessions/2026-11-23_202131-calseek-j6.log`. |
-| | Mon Nov 23, about 21:35 | `/diag/zero` at the pose the owner set as zero. Writes no file, but from then on the controller reports the arm calibrated and homed (status words 8407 before, 8c07 after). | `sessions/zero-reference.txt`; session logs. |
+| | Mon Nov 23, 20:21 | `/diag/calseek 6` test: tool roll driven 183 degrees into its stop, "Collision error on axis 6". | `notes/sessions/2026-11-23_202131-calseek-j6.log`. |
+| | Mon Nov 23, about 21:35 | `/diag/zero` at the pose the owner set as zero. Writes no file, but from then on the controller reports the arm calibrated and homed (status words 8407 before, 8c07 after). | `notes/sessions/zero-reference.txt`; session logs. |
 | 2022-04-22 10:40 | Mon Nov 23, 22:26 | Listing and copies taken. Odometer: 12.13 hours. | `controller/backup-2026-11-23/`. |
 
 ## What it shows
 
 1. **The calibration file was last written on a Dec 13, as part of a bulk load, and nothing has
    written it since.** Its contents are specific and plausible for all six joints (see
-   [CONTROLLER.md](CONTROLLER.md)). A calibration run after that date would have re-dated it.
+   [CONTROLLER.md](../docs/CONTROLLER.md)). A calibration run after that date would have re-dated it.
 2. **No trace of the accident, and a likely reason.** On this firmware `/diag/zero` marks the arm
    homed at whatever pose it is in, without writing a file. Run at the wrong pose, that gives a
    controller that says HOMED and moves wrongly until it is power-cycled.

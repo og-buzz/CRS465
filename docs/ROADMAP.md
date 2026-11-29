@@ -196,7 +196,7 @@ Ways to do it, cheapest first:
   command by about 1.5 s and hung the controller's robot server after a stop. Needs another way.
 - Planner: a cell right beside a keep-out zone shows as usable but can fail planning.
 - Pick-and-place cells, zones and the track toggles are forgotten when the web service restarts.
-- **Vector application (asked for by Buzz, 2026-11-28).** One tool that turns text and drawings into
+- **Vector application (asked for by the owner, 2026-11-28).** One tool that turns text and drawings into
   checked paths for the arm, so nobody lays out strokes by hand. That day a four-line sign took about
   two hours: the path program and a stroke font existed by the end (`scripts/a465-pathtest text`,
   `a465/strokefont.py`), but the placement on the sheet, the pen height, the wrist pose and the line
@@ -206,7 +206,7 @@ Ways to do it, cheapest first:
   limits; a picture of the result on the sheet before anything moves; one command to run it all.
   The same tool is the path input the plasma package needs (`~/dev/Angle0/docs/OPEN-QUESTIONS.md`,
   question 24).
-- **Tool touch-off device (asked for by Buzz, 2026-11-28).** A switch or probe the tool tip is
+- **Tool touch-off device (asked for by the owner, 2026-11-28).** A switch or probe the tool tip is
   lowered onto, read by the controller, so the software finds the tool's height (and later the
   surface of the work) by itself. On the sign job the pen height was set by eye over five passes,
   3 to 5 mm out at first, and the zip-tied marker flexed. Needs: a digital input wired to the

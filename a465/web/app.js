@@ -280,6 +280,55 @@ function buildHelp(padFrame) {
   }));
 }
 
+// Real arm (python3 -m a465.server --arm real): what the controller and jogd say, and what the page may not do.
+const REAL_OFF = '#power, #home, #cycle, #gripper, #light, #tool, [data-goto], #hardware button, #jog button, #aux button';
+let realSpeedMax = null;
+function showReal(robot) {
+  const real = robot.real;
+  $('real-card').hidden = !real;
+  $('pick-card').hidden = !!real;
+  if (!real) return;                    // the simulated arm: the page's own rules decide what is enabled
+  for (const element of document.querySelectorAll(REAL_OFF)) {
+    element.disabled = true;
+    element.title = 'Not available on the real arm yet';
+  }
+  chip($('backend'), 'REAL ARM', 'ok');
+  chip($('homed'), real.angles === 'true' ? 'TRUE ANGLES' : 'NOT HOMED / UNCALIBRATED', real.angles === 'true' ? 'ok' : 'warn');
+  chip($('motion'), robot.moving ? 'MOVING' : 'IDLE', robot.moving ? 'ok' : 'dim');
+  $('power').textContent = 'Arm power: front panel';
+  $('power').classList.remove('on');
+  chip($('real-state'), `jogd ${real.jogd}`, real.jogd === 'running' ? 'ok' : 'danger');
+  $('real-button').hidden = !real.needs_button;
+  const message = real.controller_message;
+  $('real-message').hidden = !message;
+  $('real-message').textContent = message ? `Controller: ${typeof message === 'string' ? message : message.text ?? JSON.stringify(message)}` : '';
+  if (realSpeedMax !== robot.max_speed) {
+    realSpeedMax = robot.max_speed;
+    $('speed').max = robot.max_speed;
+  }
+  const caps = Object.entries(robot.joint_caps).map(([j, c]) => `J${j} ${c}%`).join(', ') || 'none';
+  const frameCaps = Object.entries(robot.frame_caps).map(([f, c]) => `${f} ${c}%`).join(', ');
+  const rows = [
+    ['Angles', real.angles === 'true' ? 'true angles (--zero-at)' : "the controller's own reading, not calibrated"],
+    ['Speed', `${robot.speed}% (never above ${robot.max_speed}%)`],
+    ['Speed caps', `joint ${caps}; ${frameCaps}`],
+    ['Pad mode', `${real.pad_frame ?? robot.frame}${real.pad_enabled ? ', L1 held' : ''} (arm: ${robot.frame})`],
+    ['Frames allowed', real.frames.join(', ')],
+    ['Saved poses', real.poses.length ? real.poses.map((p) => (p.name === real.selected_pose ? `[${p.name}]` : p.name)).join(' ') : 'none (Share saves one)'],
+    ['Go-to', robot.goto ? `${robot.goto.name}${robot.goto.straight ? ' (line)' : ''} ${robot.goto.arrived ? 'arrived' : robot.goto.running ? 'running' : 'starting'}` : 'idle'],
+    ['Joint limit', robot.limit ? `J${robot.limit.joint} within the guard margin of ${robot.limit.limit}${robot.limit.blocked ? ', blocked' : ''}` : 'clear'],
+  ];
+  $('real-info').replaceChildren(...rows.flatMap(([key, text]) => {
+    const dt = document.createElement('dt');
+    const dd = document.createElement('dd');
+    dt.textContent = key;
+    dd.textContent = text;
+    return [dt, dd];
+  }));
+  $('real-refused').textContent = 'The pad jogs the real arm (hold L1). From the page only HALT and the speed work. Refused on the real arm: '
+    + 'jogging from the page, home, go to named poses, cycle, pick and place, gripper, light, tool, track and carousel, arm power.';
+}
+
 function chip(element, text, kind) {
   element.textContent = text;
   element.className = `chip ${kind}`;
@@ -341,6 +390,8 @@ function render() {
       entry.row.classList.toggle('limit', robot.at_limit[i]);
     }
   });
+
+  showReal(robot);
 
   $('pad-live').hidden = !gamepad.connected;
   $('pad-name').textContent = gamepad.connected

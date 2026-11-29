@@ -33,6 +33,13 @@
     <p id="toast" hidden></p>
   </section>
   <aside>
+    <section class="card" id="real-card" hidden>
+      <h2>Real arm <span id="real-state" class="chip dim">-</span></h2>
+      <p id="real-button" class="alert" hidden>The controller wants the PAUSE/CONTINUE button on its front panel pressed.</p>
+      <p id="real-message" class="alert" hidden></p>
+      <dl id="real-info"></dl>
+      <p class="hint" id="real-refused"></p>
+    </section>
     <section class="card">
       <div class="row">
         <button id="power" class="big">Arm power</button>
@@ -56,7 +63,7 @@
         <button id="tool">Tool</button>
       </div>
     </section>
-    <section class="card">
+    <section class="card" id="pick-card">
       <h2>Pick and place <span id="plan-state" class="chip dim">–</span></h2>
       <div class="row">
         <button id="choose">Choose cells</button>

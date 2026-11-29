@@ -1,6 +1,7 @@
 """Web server for the A465: REST commands, a WebSocket state stream, and the web page.
 
-    python3 -m a465.server            # http://<this machine>:8465
+    python3 -m a465.server            # http://<this machine>:8465, the simulated arm
+    python3 -m a465.server --arm real # the same page and pad on the REAL arm, through jogd (see docs/USAGE.md)
 
 REST: GET /api/state, GET /api/model, GET /api/job, POST /api/<command> with a JSON body.
 WebSocket /api/ws: pushes state 20 times a second; accepts {"op": <command>, ...}.
@@ -11,9 +12,9 @@ import asyncio
 import json
 import pathlib
 
-from aiohttp import WSMsgType, web
+from aiohttp import WSCloseCode, WSMsgType, web
 
-from . import model
+from . import model, realmode
 from .gamepad import HELP, Gamepad
 from .sim import FRAMES, RobotError, SimRobot
 
@@ -24,6 +25,7 @@ ROBOT = web.AppKey("robot", SimRobot)
 GAMEPAD = web.AppKey("gamepad", Gamepad)
 USE_GAMEPAD = web.AppKey("use_gamepad", bool)
 SOCKETS = web.AppKey("sockets", set)
+REAL = web.AppKey("real", object)        # the realmode.RealRobot, or None for the simulated arm
 
 
 def _flag(body, key):
@@ -36,6 +38,9 @@ def apply(robot, op, body, source):
     """Run one command against the robot. Raises RobotError with the reason if refused."""
     if not isinstance(body, dict):
         raise RobotError("command body must be a JSON object")
+    screen = getattr(robot, "screen", None)       # the real arm refuses what has not been proven on it
+    if screen is not None and op in COMMANDS and screen(op, body, source):
+        return
     if op == "jog":
         robot.jog(body.get("frame"), body.get("vec"), body.get("ttl", 0.3), source, body.get("aux", (0.0, 0.0)))
     elif op == "halt":
@@ -75,7 +80,9 @@ async def get_state(request):
 
 
 async def get_model(request):
-    return web.json_response({**model.describe(), "frames": FRAMES, "commands": COMMANDS, "gamepad_help": HELP})
+    real = request.app[REAL]
+    help_ = HELP if real is None else {**HELP, "after": realmode.REAL_HELP_AFTER}
+    return web.json_response({**model.describe(), "frames": FRAMES, "commands": COMMANDS, "gamepad_help": help_, "real": real is not None})
 
 
 def job_report(robot):
@@ -151,15 +158,35 @@ async def _push(app):
                 app[SOCKETS].discard(ws)
 
 
+async def _watch_pad(app):
+    """Real arm: the pad's frame goes to the arm at once, and changes are printed like a465-padjog prints them."""
+    watch = realmode.PadWatch(app[REAL].arm, app[GAMEPAD], app[REAL].store, realmode.say)
+    while True:
+        watch.poll()
+        await asyncio.sleep(0.1)
+
+
 async def _background(app):
-    jobs = [_simulate(app), _push(app)]
+    real = app[REAL]
+    jobs = [_push(app)] + ([_watch_pad(app)] if real is not None else [_simulate(app)])
     if app[USE_GAMEPAD]:
         jobs.append(app[GAMEPAD].run())
     tasks = [asyncio.ensure_future(j) for j in jobs]
     yield
-    for task in tasks:
+    for task in tasks:                     # the pad's task halts the arm as it ends
         task.cancel()
     await asyncio.gather(*tasks, return_exceptions=True)
+    if real is not None:                   # halt, leave jogd, leave the controller at its prompt
+        await asyncio.to_thread(real.close)
+        realmode.say("stopped; the controller is back at its system prompt")
+
+
+async def _on_shutdown(app):
+    """First thing on SIGINT / SIGTERM: stop the real arm, and close the pages so the server does not wait for them."""
+    if app[REAL] is not None:
+        app[REAL].halt()
+    for ws in list(app[SOCKETS]):
+        await ws.close(code=WSCloseCode.GOING_AWAY, message=b"server shutting down")
 
 
 @web.middleware
@@ -169,13 +196,20 @@ async def _no_cache(request, handler):
     return response
 
 
-def build_app(use_gamepad=True, gamepad_device=None, track=True, carousel=True):
-    """`track` and `carousel` say whether those axes start fitted (the command line starts without them)."""
+def build_app(use_gamepad=True, gamepad_device=None, track=True, carousel=True, real=None):
+    """`track` and `carousel` say whether those axes start fitted (the command line starts without them).
+    `real`: a realmode.RealRobot (a JogdArm already started) to serve instead of the simulated arm."""
     app = web.Application(middlewares=[_no_cache])
-    app[ROBOT] = SimRobot()
-    app[ROBOT].job.track_fitted = track
-    app[ROBOT].carousel_fitted = carousel
-    app[GAMEPAD] = Gamepad(app[ROBOT], gamepad_device)
+    app[REAL] = real
+    if real is None:
+        app[ROBOT] = SimRobot()
+        app[ROBOT].job.track_fitted = track
+        app[ROBOT].carousel_fitted = carousel
+    else:
+        app[ROBOT] = real
+    app[GAMEPAD] = realmode.build_pad(app[ROBOT], gamepad_device)
+    if real is not None:
+        real.pad = app[GAMEPAD]
     app[USE_GAMEPAD] = use_gamepad
     app[SOCKETS] = set()
     app.add_routes([
@@ -187,6 +221,7 @@ def build_app(use_gamepad=True, gamepad_device=None, track=True, carousel=True):
         web.post("/api/{op}", post_command),
         web.static("/static", WEB),
     ])
+    app.on_shutdown.append(_on_shutdown)
     app.cleanup_ctx.append(_background)
     return app
 
@@ -199,12 +234,46 @@ def parse_args(argv=None):
     ap.add_argument("--gamepad", metavar="DEVICE", help="use this input device (e.g. /dev/input/event17) instead of the first controller found")
     ap.add_argument("--track", action="store_true", help="start with the track fitted (default: not fitted; the page can change it)")
     ap.add_argument("--carousel", action="store_true", help="start with the carousel fitted (default: not fitted; the page can change it)")
-    return ap.parse_args(argv)
+    ap.add_argument("--arm", choices=("sim", "real"), default="sim",
+                    help="sim (default): the simulated arm. real: the REAL arm through jogd, with the options below, "
+                         "the same ones as scripts/a465-padjog --jogd (the serial port is --serial here, --port is the web port)")
+    realmode.add_arguments(ap, serial_flag="--serial", frames_default=realmode.SERVER_FRAMES, scope="with --arm real: ")
+    args = ap.parse_args(argv)
+    real = args.arm == "real"
+    if not real:
+        used = [("--serial" if dest == "serial" else "--" + dest.replace("_", "-")) for dest in realmode.ARM_DESTS
+                if getattr(args, dest) != ap.get_default(dest)]
+        if used:
+            ap.error(f"{', '.join(used)} need --arm real")
+    realmode.normalise(ap, args, real)
+    return args
+
+
+def start_real(args):
+    """Build the real arm exactly as a465-padjog --jogd does (realmode.build_arm), and wrap it for the server."""
+    try:
+        arm, store = realmode.build_arm(args)
+    except RobotError as err:
+        raise SystemExit(f"cannot start: {err}")
+    try:
+        realmode.start_arm(arm, args)
+    except BaseException:
+        arm.close()
+        raise
+    return realmode.RealRobot(arm, store)
 
 
 def main():
     args = parse_args()
-    web.run_app(build_app(not args.no_gamepad, args.gamepad, args.track, args.carousel), host=args.host, port=args.port)
+    real = start_real(args) if args.arm == "real" else None
+    try:
+        app = build_app(not args.no_gamepad, args.gamepad, args.track, args.carousel, real=real)
+        if real is not None:
+            realmode.say(f"web page: http://{realmode.lan_address()}:{args.port}  (real arm: the pad jogs through this program)")
+        web.run_app(app, host=args.host, port=args.port)      # SIGINT and SIGTERM end it through the cleanup above
+    finally:
+        if real is not None:
+            real.close()                       # harmless when the cleanup already did it
 
 
 if __name__ == "__main__":

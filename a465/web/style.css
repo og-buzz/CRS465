@@ -144,3 +144,8 @@ h3 { font-size: 12px; margin: 14px 0 6px; text-transform: uppercase; letter-spac
 #zones small { display: block; color: var(--dim); }
 #zones b.pick { color: var(--accent); } #zones b.place { color: var(--info); } #zones b.keepout { color: var(--danger); }
 #zones button { flex: none; padding: 3px 9px; font-size: 12px; }
+
+.alert { margin: 0 0 8px; padding: 8px 10px; border-radius: 8px; background: #3d1418; border: 1px solid var(--danger); color: #ffb4ae; font-size: 14px; }
+#real-info { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0 0 8px; font-size: 13px; }
+#real-info dt { color: var(--dim); }
+#real-info dd { margin: 0; overflow-wrap: anywhere; }

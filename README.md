@@ -14,6 +14,8 @@ carousel), worked from a Linux dev box.
   works (all six joints, 2026-11-24). See [Homing that works](#homing-that-works) and
   [The real controller: what has been measured](#the-real-controller-what-has-been-measured).
 - Manuals gathered and searchable (see [docs/SOURCES.md](docs/SOURCES.md)).
+- **Day-to-day operation, how homing and calibration really work on this arm, recovery and the open
+  problems: [docs/WORKFLOW.md](docs/WORKFLOW.md). Read that first.**
 
 ## The interface
 
@@ -419,9 +421,10 @@ the controller and must not be run unless the owner decides to recalibrate. `hom
 (counts), a second line for axes 7 and 8, then a JOINTS row in degrees. `robotsrv` and `robotlib.r`
 are RAPL-3 bytecode; `python3 -m a465.r3dis` lists them.
 
-**Not yet known:** whether the readings survive a controller power cycle well enough to re-home
-without putting the arm on its marks first (the counters restart at zero wherever the arm is), and
-whether `/tmp` on the controller survives a power cycle.
+**Answered 2026-11-24 (evening):** with the arm left at zero, a power cycle followed by `scripts/a465-home`
+homes all six joints without the marks (the counters restart at zero wherever the arm is, so it must be at
+zero when switched off), and `/tmp` on the controller survives a power cycle. See
+[docs/WORKFLOW.md](docs/WORKFLOW.md) for the routine and for what to do when the arm was not at zero.
 
 **Homing by the built-in `home` does not work.** A home from the pendant drives the waist positive at about
 11 degrees a second until it stalls on its end stop, and the controller reports "Runaway error on

@@ -196,3 +196,21 @@ Ways to do it, cheapest first:
   command by about 1.5 s and hung the controller's robot server after a stop. Needs another way.
 - Planner: a cell right beside a keep-out zone shows as usable but can fail planning.
 - Pick-and-place cells, zones and the track toggles are forgotten when the web service restarts.
+- **Vector application (asked for by Buzz, 2026-11-28).** One tool that turns text and drawings into
+  checked paths for the arm, so nobody lays out strokes by hand. That day a four-line sign took about
+  two hours: the path program and a stroke font existed by the end (`scripts/a465-pathtest text`,
+  `a465/strokefont.py`), but the placement on the sheet, the pen height, the wrist pose and the line
+  layout were all worked out by hand, one step at a time. Wanted: text in several lines and vector
+  drawings (SVG or DXF) as input; the sheet located by touching the pen to two or three points;
+  the pen height from a touch-off; a pose chosen by the tool so the whole job is inside the joint
+  limits; a picture of the result on the sheet before anything moves; one command to run it all.
+  The same tool is the path input the plasma package needs (`~/dev/Angle0/docs/OPEN-QUESTIONS.md`,
+  question 24).
+- **Tool touch-off device (asked for by Buzz, 2026-11-28).** A switch or probe the tool tip is
+  lowered onto, read by the controller, so the software finds the tool's height (and later the
+  surface of the work) by itself. On the sign job the pen height was set by eye over five passes,
+  3 to 5 mm out at first, and the zip-tied marker flexed. Needs: a digital input wired to the
+  controller (all 16 inputs read 0 and none is wired; `input <channel>` in ash reads them), a small
+  controller program that steps down slowly and stops at the contact, and the result fed to the
+  path tools as the pen or torch height. Related: `~/dev/Angle0/docs/OPEN-QUESTIONS.md`, questions
+  5, 19 and 20.

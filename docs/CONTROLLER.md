@@ -223,9 +223,9 @@ the controller and must not be run unless the owner decides to recalibrate. `hom
 (counts), a second line for axes 7 and 8, then a JOINTS row in degrees. `robotsrv` and `robotlib.r`
 are RAPL-3 bytecode; `python3 -m a465.r3dis` lists them.
 
-**Not yet known:** whether the readings survive a controller power cycle well enough to re-home
-without putting the arm on its marks first (the counters restart at zero wherever the arm is), and
-whether `/tmp` on the controller survives a power cycle.
+Both questions once open here (re-homing after a power cycle without the marks; whether `/tmp` survives)
+were answered by the power-cycle run above. The day-to-day routine, recovery after a restart away from
+zero, and why joint 6 has little room for its search are in [WORKFLOW.md](WORKFLOW.md).
 
 ## Compiled programs and the homing programs
 
@@ -315,6 +315,162 @@ What follows from these measurements: moves issued one after another by a progra
 each ends before the next begins. Only `cpath` runs through its points, and it holds one speed, set
 before it starts, and needs 1-2 s to load six points. So none of the controller's motion calls gives a
 speed that changes while the joint keeps moving. In no run did any joint other than J6 move.
+
+Those runs were on J6 alone, and the 1-2 s hold was read as load time. The 2026-11-28 runs below
+(six joints, Cartesian locations, up to 60 points) show that `cpath` does accept Cartesian locations,
+and that the arm gets to the first location during the hold, as the last row above also found. How
+much of the hold is travel and how much is loading has not been separated. See "Straight lines and
+continuous paths with the tool tilted (2026-11-28)".
+
+### Straight lines and continuous paths with the tool tilted (2026-11-28)
+
+The question was whether the controller can carry all six joints along a straight line with the tool
+tilted, at a steady tip speed, first as one straight move and then as a continuous path through many
+points. Measured on the real arm (CROS 1.16.471).
+
+**The line.** X 520 mm, Z 350 mm, along Y from about -97.7 mm to +52.3 mm (150 mm), with the tool axis
+tilted 30 degrees from straight down. The controller's world pose at the start was 520.36, -97.72,
+350.06, yaw -0.03, pitch 59.91, roll -0.02. No tool offset is set on the controller, so the "tip" below
+is the flange centre. All six joints move along this line; over the 150 mm they turn 17.6, 1.2, 2.0,
+15.9, 1.4 and 28.5 degrees (J1 to J6).
+
+**How it was measured.** Deviations are computed from encoder counts through the PC's kinematic model.
+They were not measured at the tip with an outside instrument, so they are only as good as the model and
+the counts (see the J3 coupling below).
+
+- Step 1 (02:55 to 02:59) used the existing jog program `jogd-c` through
+  `scripts/a465-jogtest --mode 3 --vector +0+1+0`: one straight move out and one back. Logs
+  `sessions/2026-11-28_0255*-jogtest.log` to `2026-11-28_025911-jogtest.log`. Samples were timed on the
+  PC. The departure from a constant-speed fit (0.15 to 1.8 mm) matched 20 to 35 ms of PC-side timing
+  scatter at every speed, so it is a limit of that measurement, not a finding about the arm.
+- Step 2 (13:05 to 13:11) used a new controller program `linetest` (generator `a465/lineprog.py`,
+  binary `controller/programs/linetest`, 3872 bytes, byte sum 0x523b1), run by `scripts/a465-linetest`
+  (`a465/linetest.py`). Kind `s` is one `moves()` to `here()` shifted by a vector. Kind `c` is one
+  `cpath()` through N Cartesian locations spaced evenly along the vector: location k is k/N of the
+  vector, k = 1 to N, so the first location is one spacing away from the start pose and the last is the
+  end. The program timestamps positions on the controller's clock about every 200 ms (each
+  `robotisfinished` poll takes about 75 ms). Logs and per-sample CSVs:
+  `sessions/2026-11-28_13*-linetest.log` and `.csv`. Every run exited 0 with no `E` line, `done` seen
+  and no Ctrl-Z.
+
+**Step 1: `jogd-c`, one straight move, 150 mm out and back.** All runs exit 0, with no error line and no
+abort.
+
+| Speed setting | Tip speed out / back (mm/s) | Sideways max (mm) | Vertical max (mm) | Tilt change |
+|---|---|---|---|---|
+| 1% | 10.16 / 10.15 | 0.10 | 0.12 | 0.01 deg |
+| 2% | 20.42 / 20.48 | 0.10 | 0.21 | 0.02 deg |
+| 3% | 30.73 / 30.66 | 0.10 | 0.12 | 0.03 deg |
+| 5% | 50.67 / 51.17 | 0.09 | 0.15 | 0.05 deg |
+| 8% | 81.88 / 80.70 | 0.13 | 0.18 | 0.11 deg |
+| 10% | 101.29 / 101.71 | 0.16 | 0.27 | 0.07 deg |
+
+**Step 2, straight moves (`moves()`, kind `s`).** The linear speed setting is the controller's `linspd`.
+
+| Log (2026-11-28) | Move | Speed % | Linear speed setting (mm/s) | Cruise (mm/s) | RMS departure from constant speed (mm) | Sideways max (mm) | Vertical max (mm) | Largest tilt departure | Controller-reported move |
+|---|---|---|---|---|---|---|---|---|---|
+| 130536 | +40 mm | 1 | 1016 (default) | 10.15 | 0.046 | 0.05 | 0.08 | 0.04 deg | 40.02 of 40.00 |
+| 130601 | +110 mm | 2 | 1016 | 20.32 | 0.088 | 0.13 | 0.33 | 0.12 deg | 110.00 of 110.00 |
+| 130625 | -150 mm | 2 | 1016 | 20.31 | 0.072 | 0.11 | 0.17 | 0.11 deg | 149.99 of 150.00 |
+| 131000 | -150 mm | 10 | 250 | 25.01 | 0.080 | 0.13 | 0.32 | 0.12 deg | 149.99 of 150.00 |
+
+`moves()` returns in about 0.1 s. The tip is moving (more than 0.5 mm from the start) 120 to 190 ms after
+the call, and reaches cruise speed within about 0.3 s.
+
+**Step 2, continuous paths (`cpath()`, kind `c`), 150 mm each.**
+
+| Log (2026-11-28) | Points | Spacing (mm) | Speed % | Linear speed setting (mm/s) | Cruise (mm/s) | RMS departure (mm) | Sideways max (mm) | Vertical max (mm) | Largest tilt departure | `cpath` call blocked (ms) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 130651 | 4 | 37.5 | 2 | 1016 | about 20 between samples in mid path (see note) | n/a | 0.15 | 0.21 | 0.12 deg | 9940 |
+| 130740 | 15 | 10 | 2 | 1016 | 20.30 | 0.054 | 0.11 | 0.13 | 0.11 deg | 5745 |
+| 130819 | 60 | 2.5 | 2 | 1016 | 20.31 | 0.085 | 0.10 | 0.15 | 0.11 deg | 4557 |
+| 130905 | 60 | 2.5 | 5 | 1016 | 51.02 | 0.181 | 0.17 | 0.24 | 0.18 deg | 3100 |
+| 130929 | 60 | 2.5 | 10 | 1016 | 102.46 | 0.353 | 0.11 | 0.19 | 0.14 deg | 2595 |
+| 131039 | 60 | 2.5 | 10 | 300 | 29.93 | 0.048 | 0.14 | 0.21 | 0.14 deg | 2595 |
+| 131108 | 60 | 2.5 | 5 | 100 | 5.00 | 0.027 | 0.06 | 0.12 | 0.05 deg | 3110 |
+
+Note for 130651: the tool's own "cruise fit" line (17.69 mm/s) is not usable, because its 20 to 80
+percent window includes the stop at the first point. In the per-sample table the samples between about
+70 and 125 mm along run at 18.9 to 21.7 mm/s. In every path run the controller reported the end pose
+149.99 mm from the start (requested 150.00), with X and Z within 0.04 mm of the start values.
+
+**What the path runs show.**
+
+- `cpath()` accepts Cartesian locations (class 1, the same kind `moves()` takes) on this firmware. The
+  result was 0 in all seven runs, with up to 60 locations tried. The program allows 64; no limit was
+  found.
+- No slow-down at interior points. With 15 points the speed between the samples either side of each
+  interior point was 96 to 105 percent of cruise. With 60 points at 2 percent the tip covered 145.5 mm
+  (3.77 mm to 149.27 mm along) in 7.16 s, which is 20.32 mm/s, the same as the single straight move
+  (20.31 to 20.32 mm/s). Samples are about 200 ms apart, so a dip shorter than that would only show as
+  a lower average; the matching totals rule out any dip that adds up to more than about 1 percent of
+  the time.
+- The call blocks before the path runs. During the call the arm gets from where it is to the first
+  location, and the path through the remaining locations then starts from rest. The evidence: the
+  first sample after the return was at the first location within 0.1 mm in the 4-point, 15-point and
+  5 mm/s runs (37.53, 10.06 and 2.58 mm along), and over the next 0.1 s the tip moved 0.02, 0.24 and
+  0.03 mm. In the faster 60-point runs the tip was already past the first location and speeding up by
+  that sample. The blocked time
+  was 9.9 s with the first location 37.5 mm away and 5.7 s with it 10 mm away (both at 2 percent). With
+  it 2.5 mm away it was 4.6 s at 2 percent, 3.1 s at 5 percent and 2.6 s at 10 percent. Changing the
+  linear speed setting did not change it: 2595 ms at 10 percent with 1016 and with 300 mm/s, and 3100
+  and 3110 ms at 5 percent with 1016 and with 100 mm/s. The program cannot sample while the call blocks,
+  so how the arm gets to the first location was not observed: not whether it waits and then moves or
+  moves slowly throughout, and not whether the travel is straight or joint-interpolated.
+- Speeding up and slowing down happen inside the first and last spacing of the path proper. With 37.5
+  mm spacing the tip took about 30 mm to reach cruise and about 25 mm to stop. With 10 mm spacing it
+  took about 5 to 8 mm for each. With 2.5 mm spacing it was at cruise by the second sample (about
+  0.2 s) and stopped within the last sample interval.
+- Tip speed = linear speed setting x speed percent / 100, for both `moves()` and `cpath()`.
+  `linspd_get` returned 1016.00 mm/s (the default) at the start of each of the three runs that used it,
+  which also shows the program's restore at the end worked. Set to 250, 10 percent gave 25.01 mm/s; set
+  to 300, 10 percent gave 29.93 mm/s; set to 100, 5 percent gave 5.00 mm/s. So any speed in the range
+  tried, 5 to about 100 mm/s, can be dialled in, not only whole multiples of 10.16 mm/s.
+- Speeds above 10 percent of the default (about 102 mm/s) were not tried.
+
+**Caution.** `linetest` restores the linear speed itself at the end. If the PC kills it with Ctrl-Z
+mid-move while `--linspd` is in force, the controller keeps the test value until it is set back (the ash
+`linspd` command, or a controller restart). That did not happen in these runs.
+
+**J3 coupling.** The controller's J3 angle = J3 counts / -277.78 + J2 angle / 100. Two readings from
+2026-11-28:
+
+- At 13:05, with J2 at -40.122 degrees, J3 counts were +21102 and the controller showed J3 = -76.368
+  (21102 / -277.78 = -75.967, minus 0.401 = -76.368).
+- At 13:12, after J2 alone was moved to 0.007 degrees, J3 counts read +21206 while the controller's J3
+  angle was -76.342 (21206 / -277.78 = -76.341). The J3 motor counter changed by about 100 counts
+  although only J2 was commanded, and J3's displayed angle stayed the same within 0.005 degrees.
+
+The PC-side conversion `counts_to_angles` in `a465/jogd.py`, and the joints stored in `poses.json`,
+left this term out until 2026-11-28. Fixed that day: the conversion now lives in one place,
+`counts_to_degrees` and `degrees_to_counts` in `a465/calfile.py` (constant `ELBOW_COUPLING`), and
+`a465/jogd.py`, `a465/jogtest.py`, `a465/linetest.py`, `a465/v3file.py` and the calibration file's home
+angles use it. Saved poses are re-derived from their counts when `poses.json` is loaded, in memory;
+the file itself keeps its old joints and x, y, z until the next save. A go-to is sent as counts or as
+the controller's own world pose, so no target moved.
+
+The model against the controller's world position, at four poses read from the controller:
+
+| Pose | With the term (mm) | Without it (mm) |
+|---|---|---|
+| Start of the test line (J2 -40.1) | 0.27 | 2.89 |
+| Same pose with J2 at 0 | 0.40 | 0.40 |
+| Zenith | 0.40 | 0.40 |
+| Saved pose P1 (J2 -54.0) | 0.22 | 3.76 |
+
+What is left is not the conversion: at zenith the model's tool point is at Z 1041.0 mm and the
+controller's at 1041.4 mm, so the model and the controller differ by 0.4 mm in the arm's length.
+
+Not changed, because they work in differences of one joint's counts or run on the controller:
+`a465/home.py` (homing moves), `a465/segtest.py`, and the controller programs built by
+`a465/jogprog.py` and `a465/segprog.py`.
+
+**Not yet answered.** How the arm travels to the first `cpath` location, and whether making the first
+location the current pose removes the wait. Whether `ctpath` (path numbers 1 to 8, with a trigger table
+that switches an output at a point) behaves the same way. Corners and arcs, and whether speed holds
+through a change of direction. Deviation at the real tip measured from outside the arm. A tool offset:
+the tested point is the flange centre, and with a torch the tip is further out and wrist motion will
+matter more.
 
 ## Jogging in world and tool frames
 

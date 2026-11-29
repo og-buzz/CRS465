@@ -1,0 +1,103 @@
+log: /home/buzz/dev/crs-a465/sessions/2026-11-27_125220-status.log
+    0.00 -> \r
+    0.04 <- \r\n$ 
+    0.95 -> axst\r
+    1.02 <- a
+    1.03 <- x
+    1.07 <- st\r\n
+    1.78 <- 0
+    1.79 <- 0008c47 00008
+    1.83 <- 407 00008407 00008c47 00
+    1.84 <- 008c47 00008407 00008008 00008008\r\n
+    1.84 -> <05>
+    1.93 <- 0
+    1.94 <- 0008c47 
+    1.95 <- 0000840
+    1.96 <- 7 00008407 00008c47 00008c47 000084
+    1.97 <- 07 00008008 00008008\r\n
+    1.98 <- \r\n[204 killed by SIGI
+    1.99 <- NT.]\r\n
+    2.04 <- $
+    2.05 <-  
+status words: 8c47 8407 8407 8c47 8c47 8407 8008 8008
+J1: 8c47  home switch, +limit, -limit, zero-cross seen, motor fault, homed, done
+J2: 8407  home switch, +limit, -limit, motor fault, done
+J3: 8407  home switch, +limit, -limit, motor fault, done
+J4: 8c47  home switch, +limit, -limit, zero-cross seen, motor fault, homed, done
+J5: 8c47  home switch, +limit, -limit, zero-cross seen, motor fault, homed, done
+J6: 8407  home switch, +limit, -limit, motor fault, done
+    2.15 -> w2\r
+    2.21 <- w2\r\n
+    2.70 <- A
+    2.71 <- ctual Position :\r\n
+    2.98 <- \r
+    3.01 <- \n          Axis 1/7   Axis
+    3.01 <-  
+    3.02 <- 2/8     Axis 3     Axi
+    3.05 <- s 4     Axis 5     Axis 6\r\nPULSES
+    3.05 <-  
+    3.06 <-        -779     
+    3.07 <-     +0       
+    3.08 <-   +0         -2         -2      +1332\r
+    3.08 <- \n
+    3.09 <-                 +0         +0\r\n
+    3.10 <- \r
+    3.10 <- \n
+    3.11 <-           Axis 1/7   Axis 2/8     Axis
+    3.11 <-  
+    3.15 <- 3     Axis 4     Axis 5     Axis 6\r\n
+    3.16 <- JOINTS      -2.804   
+    3.18 <-    0.000      0.000      0.0
+    3.18 <- 1
+    3.19 <- 4      0.014     -9.495\r\n            
+    3.21 <-  0.000      0.000\r\n\r\n     
+    3.22 <-      X/TrackX   Y/TrackY          Z   
+    3.22 <-  
+    3.23 <-   Z-Rot      Y-Rot      X-
+    3.24 <- Rot\r\nWORLD
+    3.25 <-        -0.019      0.001   1041.400    
+    3.26 <- 177.210    -89.986    170.505\r\n        
+    3.26 <-  
+    3.27 <-     0.000      0.000\r\n$ 
+    3.37 -> w2\r
+    3.44 <- w2
+    3.48 <- \r\n
+    3.96 <- Actu
+    3.97 <- al Position :\r\n
+    4.23 <- \r
+    4.25 <- \n          Ax
+    4.25 <- i
+    4.26 <- s 1/7   Axis 2/8     Axis 3  
+    4.29 <-    Axis 4     Ax
+    4.29 <- i
+    4.30 <- s 5     Axis 6\r\nPULSES      
+    4.31 <-   -77
+    4.32 <- 9         +0         +0         -
+    4.32 <- 2 
+    4.33 <-         -2      +1332\r\n               
+    4.33 <-  
+    4.34 <- +0         +0\r\n
+    4.35 <- \r\n   
+    4.35 <-  
+    4.36 <-       Axis 1/7   Axis 2/8     Axis 3   
+    4.36 <-  
+    4.37 <-  
+    4.39 <- Axis 4 
+    4.40 <-     Axis 5     Axis 6\r\nJOINTS      -2.
+    4.42 <- 804      0.000      0.000     
+    4.44 <-  0.014      0.
+    4.45 <- 014     -9.4
+    4.45 <- 9
+    4.46 <- 5\r\n             0.000      0.000\r\n\r\n   
+    4.47 <-        X/TrackX   Y/TrackY 
+    4.47 <-  
+    4.48 <-         Z      Z-Rot      Y-Rot      X-
+    4.49 <- Rot\r\nWORLD      
+    4.49 <-  
+    4.50 <- -0.019      0.001   1041.400    177.21
+    4.50 <- 0
+    4.51 <-     -89.986    170.505\r\n             0.
+    4.51 <- 0
+    4.52 <- 00      0.000\r\n$ 
+counts: -779 0 0 -2 -2 1332
+joints: -2.804 0.000 0.000 0.014 0.014 -9.495

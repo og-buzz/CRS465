@@ -1,0 +1,100 @@
+PRECONDITION: each joint's present reading must already be within less than half a motor turn (1.8 degrees) of the truth, e.g. the arm was put on its zero marks and zeroed, or it is already homed. This tool cannot check that; the offsets printed afterwards tell.
+log: /home/buzz/dev/crs-a465/sessions/2026-11-26_212242-home.log
+    0.00 -> \r
+    0.05 <- \r\n
+    0.05 <- $
+    0.06 <-  
+    0.96 -> cksum /conf/robot.cal\r
+    1.05 <- ck
+    1.11 <- s
+    1.13 <- u
+    1.19 <- m /
+    1.25 <- c
+    1.26 <- o
+    1.29 <- n
+    1.30 <- f
+    1.33 <- /r
+    1.37 <- ob
+    1.41 <- o
+    1.42 <- t.
+    1.44 <- c
+    1.47 <- a
+    1.48 <- l\r\n
+    2.05 <- 0
+    2.06 <- x00000e00 72
+    2.07 <-  /co
+    2.08 <- nf/robot.cal\r\n$ 
+/conf/robot.cal on the controller equals /home/buzz/dev/crs-a465/controller/backup-2026-11-23/conf/robot.cal: 72 bytes, sum 0xe00
+    2.18 -> w2\r
+    2.24 <- w
+    2.25 <- 2\r\n
+    2.74 <- Actual 
+    2.75 <- Position :\r\n
+    3.03 <- \r
+    3.08 <- \n          Axis 1/7   Ax
+    3.09 <- is 2/8     Axis 3     Axis 4  
+    3.10 <-    Axis 5     Axis 6
+    3.11 <- \r\nPULSES          +0         +0     -1
+    3.12 <- 7934       -347      -7075 
+    3.12 <-  
+    3.13 <-     -4921\r\n                +0         +
+    3.14 <- 0\r\n
+    3.15 <- \r\n          Axis 1/7   Axis 2/8 
+    3.16 <-     Axi
+    3.19 <- s 3     Axis 4     Axis 5 
+    3.21 <-     Axis 6\r\nJOINTS       0.
+    3.22 <- 000      0.00
+    3.23 <- 0     64.562      2.474     50.940     
+    3.24 <- 35.080\r\n         
+    3.25 <-     0.000     
+    3.25 <-  
+    3.26 <- 0.000\r\n\r\n          X/TrackX   Y/TrackY 
+    3.27 <-          Z      Z-Rot      Y-
+    3.28 <- Rot      X-
+    3.29 <- Rot\r\nWORLD     -366.940 
+    3.29 <-  
+    3.30 <-    -2.554    744.072   -177.873     25.
+    3.31 <- 461   -142.445\r\n             0.000     
+    3.32 <-  0.000\r\n$ 
+    3.42 -> w2\r
+    3.49 <- w2
+    3.52 <- \r\n
+    4.01 <- A
+    4.02 <- ctual Position :\r\n
+    4.28 <- \r
+    4.33 <- \n         
+    4.33 <-  
+    4.34 <- Axis 1/7   Axis 2/8     Axis 3   
+    4.35 <-   Axis 4   
+    4.35 <-  
+    4.36 <-  Axis 5     Axis 6\r\nPULSES       
+    4.37 <-    +0         +0     -17934       -347 
+    4.38 <-      -7075      -4921\r\n                
+    4.39 <- +0         +0\r\n
+    4.40 <- \r
+    4.41 <- \n          Axis 1/7   Axis 2/8     Axi
+    4.42 <- s 3     Axi
+    4.45 <- s 4     Axis 5     Axis 6\r\nJOINTS 
+    4.45 <-  
+    4.46 <-      0.000      0.000     64.562      
+    4.48 <- 2.474     50.940     35.080\r\n   
+    4.49 <-           0.000      0.
+    4.50 <- 000\r\n\r\n   
+    4.51 <-        X/TrackX   Y/TrackY          Z  
+    4.51 <-  
+    4.53 <-    Z-Rot      Y-Rot      X-
+    4.54 <- Rot\r\nWO
+    4.54 <- R
+    4.55 <- LD     -366.940     -2.554    744.072  
+    4.56 <-  -177.873     25.461   -142.445\r\n      
+    4.57 <-        0.000      0.000\r\n$ 
+joint now (counts)  now (deg)  home point  parking point  park move (deg)  return (deg)
+    2            0      0.000         676            176           +0.634        +2.434
+    4         -347      2.474      -24395         -24645         +173.211      +173.902
+    5        -7075     50.940       -3106          -3356          -26.777       +22.363
+    3       -17934     64.562       16701          16201         -122.885       -60.123
+    1            0      0.000       47145          46645         +167.921      +169.721
+    6        -4921     35.080       25133          24883         -212.461      -179.163
+      WARNING: joint 6's parking move is 212.5 degrees, more than 180
+      WARNING: that move is above --max-move 185 and would be refused
+--plan: nothing was moved.

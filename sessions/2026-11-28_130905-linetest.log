@@ -1,0 +1,608 @@
+log: /home/buzz/dev/crs-a465/sessions/2026-11-28_130905-linetest.log
+    0.00 -> \r
+    0.04 <- \r\n$ 
+    0.94 -> cksum /tmp/linetest\r
+    1.02 <- ck
+    1.08 <- s
+    1.09 <- u
+    1.16 <- m 
+    1.21 <- /
+    1.22 <- tm
+    1.25 <- p
+    1.26 <- /
+    1.30 <- li
+    1.34 <- net
+    1.38 <- e
+    1.39 <- st
+    1.43 <- \r\n
+    6.06 <- 0
+    6.07 <- x000523b1 3872
+    6.08 <-  /tmp/linetest\r\n
+    6.11 <- $ 
+/tmp/linetest is on the controller: 3872 bytes, sum 0x523b1, the same as /home/buzz/dev/crs-a465/controller/programs/linetest
+    6.21 -> w2\r
+    6.26 <- w
+    6.27 <- 2
+    6.30 <- \r
+    6.31 <- \n
+    6.78 <- Actual 
+    6.78 <- P
+    6.79 <- osition :\r\n
+    7.06 <- \r
+    7.12 <- \n      
+    7.13 <-     Axis 1/7   Axis 2/8     Axis 3   
+    7.15 <-   Axis 4     Axis 5     Axis 6\r\nPULSE
+    7.15 <- S
+    7.16 <-        +1719     -10810     +21653 
+    7.17 <-       +804      +4569      -1429\r\n     
+    7.18 <-            +0         +0\r\n
+    7.19 <- \r\n     
+    7.20 <-      Axis 1/7   Axis 2/8     Axis 3 
+    7.20 <-  
+    7.21 <-    Axis
+    7.23 <-  4     Axi
+    7.23 <- s
+    7.24 <-  5     Axis 6\r\nJOINTS       6.188    -3
+    7.25 <- 8.916    -78.340
+    7.26 <-      -5.731    
+    7.26 <- -
+    7.27 <- 32.897     10.187\r\n             0.0
+    7.27 <- 0
+    7.28 <- 0      0.000\r
+    7.29 <- \n\r\n          X/TrackX   Y/TrackY    
+    7.29 <-  
+    7.30 <-      Z      Z-Rot      Y-Ro
+    7.31 <- t      X-
+    7.32 <- Rot\r\nWORLD      520.4
+    7.32 <- 2
+    7.33 <- 4     52.272    350.226     -0.016   
+    7.33 <-  
+    7.34 <-  59.876     -0.002\r\n             0.000
+    7.34 <-  
+    7.35 <-      0.000\r\n$ 
+before: joints 6.188 -38.916 -78.340 -5.731 -32.897 10.187
+THE TOOL IS ABOUT TO MOVE 150 mm along (0, -150, 0). Keep a hand on the E-stop.
+starting: /tmp/linetest c 0 -150 0 60 5 0 8906
+    7.45 -> /tmp/linetest c 0 -150 0 60 5 0 8906\r
+    7.53 <- /
+    7.53 <- t
+    7.60 <- m
+    7.60 <- p
+    7.66 <- /
+    7.67 <- li
+    7.73 <- n
+    7.74 <- e
+    7.80 <- t
+    7.80 <- e
+    7.86 <- s
+    7.87 <- t 
+    7.90 <- c
+    7.95 <-  
+    7.95 <- 0
+    7.98 <-  
+    8.01 <- -
+    8.02 <- 15
+    8.05 <- 0
+    8.06 <-  
+    8.09 <- 0
+    8.09 <-  
+    8.13 <- 6
+    8.14 <- 0
+    8.17 <-  
+    8.18 <- 5
+    8.21 <-  
+    8.21 <- 0
+    8.25 <-  
+    8.26 <- 8
+    8.29 <- 9
+    8.30 <- 0
+    8.33 <- 6
+    8.34 <- \r
+    8.34 <- \n
+  linetest line (other): /tmp/linetest c 0 -150 0 60 5 0 8906
+    9.07 <- I
+    9.08 <-  c 0
+    9.08 <-  -150 0 
+    9.08 <- 60 
+    9.10 <- 5 
+    9.10 <- 0 8906\r\n
+  linetest line (I): I c 0 -150 0 60 5 0 8906
+    9.22 <- M
+    9.22 <-  0
+    9.23 <-  ctl_ge
+    9.23 <- t 42 155 
+    9.25 <- 0\r\n
+    9.30 <- M
+    9.31 <-  
+    9.31 <- 1 speed_
+    9.31 <- get 172 
+    9.31 <- 24
+    9.33 <- 5
+    9.33 <-  0\r\n
+    9.39 <- M
+    9.40 <-  2 s
+    9.40 <- peed_set
+    9.42 <-  
+    9.42 <- 255 332 0
+    9.43 <- \r\n
+    9.54 <- M
+    9.54 <-  3 he
+    9.54 <- re 347 
+    9.55 <- 480 
+    9.56 <- 0
+    9.56 <- \r\nW 520
+    9.56 <- 41 5230 3
+    9.57 <- 5022 -2 5
+    9.57 <- 988 -2\r\n
+  linetest line (W): W 52041 5230 35022 -2 5988 -2
+   10.19 <- M
+   10.19 <-  4 on
+   10.20 <- line 1065
+   10.20 <-  1130 0
+   10.21 <- \r\n
+   10.27 <- P
+   10.28 <-  
+   10.28 <- 1181 17
+   10.28 <- 19 -1081
+   10.28 <- 0
+   10.29 <-  21
+   10.30 <- 653 804 
+   10.30 <- 4569 -14
+   10.30 <- 29\r\n
+tool point starts at 520.3 52.3 350.5 mm; limits: 10 mm off the line, 40 degrees on any joint
+   13.39 <- M
+   13.40 <-  5 cp
+   13.40 <- ath 1237
+   13.41 <-  4
+   13.43 <- 33
+   13.43 <- 7 0\r\n
+   13.49 <- P
+   13.50 <-  438
+   13.50 <- 8 1623
+   13.50 <-  -1079
+   13.52 <- 5 2
+   13.52 <- 1677 762 
+   13.53 <- 4563 -134
+   13.53 <- 6\r\n
+   13.60 <- P
+   13.60 <-  
+   13.61 <- 4488 1
+   13.61 <- 453 -1077
+   13.61 <- 4
+   13.62 <-  217
+   13.63 <- 12 693 4
+   13.63 <- 550 -1223
+   13.63 <- \r\n
+   13.68 <- M
+   13.68 <-  6
+   13.68 <-  robot
+   13.68 <- is
+   13.69 <- finished
+   13.69 <-  4552 46
+   13.69 <- 27 0\r\n
+   13.80 <- P
+   13.80 <-  47
+   13.81 <- 04 1107 
+   13.81 <- -
+   13.83 <- 1073
+   13.83 <- 4 21780 
+   13.83 <- 524 4522
+   13.84 <-  -932\r\n
+   13.87 <- M
+   13.88 <-  7 
+   13.88 <- r
+   13.89 <- obotisf
+   13.89 <- inished 4
+   13.89 <- 755 4832 
+   13.89 <- 0\r\n
+   13.98 <- P
+   13.99 <-  490
+   13.99 <- 2 773
+   13.99 <-  -10704 
+   14.00 <- 21831 370 
+   14.00 <- 4501 -65
+   14.00 <- 0\r\n
+   14.11 <- P
+   14.12 <-  5013 5
+   14.14 <- 87 -1069
+   14.14 <- 4 218
+   14.14 <- 48 279 44
+   14.15 <- 96 -495\r\n
+   14.18 <- M 
+   14.18 <- 8 robot
+   14.18 <- isfinishe
+   14.18 <- d 5065 5
+   14.19 <- 140 0\r\n
+   14.31 <- P
+   14.32 <-  5213 2
+   14.32 <- 53 -1067
+   14.32 <- 9
+   14.34 <-  
+   14.34 <- 21871 12
+   14.35 <- 4 4489 -2
+   14.35 <- 16\r\n
+   14.38 <- M
+   14.39 <-  
+   14.39 <- 9 roboti
+   14.39 <- sfi
+   14.40 <- n
+   14.40 <- ished 
+   14.40 <- 5267 534
+   14.41 <- 5 0\r
+   14.41 <- \n
+   14.52 <- P
+   14.52 <-  5417 
+   14.52 <- -97 -106
+   14.54 <- 76
+   14.54 <-  21876 -
+   14.55 <- 44 4487 7
+   14.55 <- 8\r\n
+   14.59 <- M
+   14.59 <-  10 r
+   14.59 <- obotisfin
+   14.60 <- i
+   14.60 <- shed 547
+   14.60 <- 0 5545 0
+   14.61 <- \r\n
+   14.69 <- P
+   14.70 <-  561
+   14.70 <- 7 -4
+   14.70 <- 16
+   14.71 <-  -10677 
+   14.71 <- 21871 -19
+   14.71 <- 6 4487 34
+   14.71 <- 4\r\n
+   14.82 <- P
+   14.82 <-  5726 
+   14.82 <- -61
+   14.85 <- 9 -106
+   14.85 <- 87 21852 
+   14.85 <- -289 44
+   14.85 <- 87 513\r\n
+   14.89 <- M
+   14.90 <-  11 ro
+   14.90 <- b
+   14.90 <- o
+   14.91 <- tisfini
+   14.91 <- shed 577
+   14.91 <- 2 5850 0\r
+   14.91 <- \n
+   15.02 <- P
+   15.03 <-  592
+   15.03 <- 1 -934 -1
+   15.03 <- 0711 21
+   15.05 <- 811 -
+   15.05 <- 440 4488 
+   15.05 <- 780\r\n
+   15.09 <- M
+   15.10 <-  12 
+   15.10 <- robo
+   15.11 <- tisf
+   15.11 <- inished 
+   15.11 <- 5975 6047
+   15.11 <-  0\r\n
+   15.22 <- P
+   15.23 <-  6122
+   15.23 <-  -1270 -
+   15.25 <- 1074
+   15.25 <- 8 21752 
+   15.25 <- -595 4521 
+   15.26 <- 1054\r\n
+   15.30 <- M
+   15.30 <-  13 r
+   15.31 <- obotisfi
+   15.31 <- nished 6
+   15.31 <- 177 6255 0
+   15.32 <- \r\n
+   15.42 <- P
+   15.43 <-  63
+   15.43 <- 27 -1620
+   15.45 <-  
+   15.45 <- -10
+   15.46 <- 794 2167
+   15.46 <- 8 -753 45
+   15.46 <- 54 1340\r
+   15.46 <- \n
+   15.49 <- M 
+   15.49 <- 14 robot
+   15.49 <- isfinished
+   15.50 <-  6377 64
+   15.50 <- 52 0\r\n
+   15.62 <- P
+   15.62 <-  
+   15.63 <- 6534 -19
+   15.63 <- 66 -10
+   15.65 <- 850
+   15.65 <-  21585 -9
+   15.65 <- 10 4589 
+   15.65 <- 1621\r\n
+   15.71 <- M
+   15.72 <-  1
+   15.72 <- 5 r
+   15.72 <- o
+   15.72 <- botisfini
+   15.72 <- shed 6587
+   15.73 <-  6665 0\r
+   15.73 <- \n
+   15.84 <- P
+   15.84 <-  
+   15.84 <- 6738 -22
+   15.85 <- 95 -10
+   15.87 <- 914 
+   15.87 <- 21476 -10
+   15.87 <- 55 4630 1
+   15.87 <- 884\r\n
+   15.91 <- M
+   15.91 <-  
+   15.91 <- 16 robot
+   15.91 <- is
+   15.92 <- finis
+   15.93 <- hed 6792 6
+   15.93 <- 870 0\r
+   15.93 <- \n
+   16.04 <- P
+   16.04 <-  69
+   16.05 <- 40 -2624
+   16.05 <-  -10
+   16.07 <- 992 
+   16.07 <- 21352 -1
+   16.07 <- 196 4677 
+   16.07 <- 2143\r\n
+   16.12 <- M
+   16.12 <-  17 r
+   16.13 <- obotisfin
+   16.13 <- i
+   16.13 <- shed 699
+   16.13 <- 2 7070 0
+   16.13 <- \r\n
+   16.24 <- P
+   16.25 <-  
+   16.25 <- 7146 -
+   16.27 <- 2950 -
+   16.27 <- 11075 212
+   16.28 <- 06 -1331 
+   16.28 <- 4728 2396
+   16.28 <- \r\n
+   16.31 <- M
+   16.32 <-  1
+   16.33 <- 8 
+   16.33 <- robotisf
+   16.33 <- inished 7
+   16.33 <- 200 7275 
+   16.34 <- 0\r\n
+   16.42 <- P
+   16.43 <-  
+   16.43 <- 7344
+   16.43 <-  -3187 
+   16.44 <- -11145 21
+   16.44 <- 093 -1432
+   16.44 <-  4771 25
+   16.44 <- 82\r\n
+   16.55 <- P
+   16.56 <-  7456 -3
+   16.56 <- 187 
+   16.58 <- -1114
+   16.58 <- 5 21093 
+   16.59 <- -1433 4
+   16.59 <- 771 2582\r
+   16.59 <- \n
+   16.62 <- M 19 r
+   16.62 <- obotisfin
+   16.62 <- ished 75
+   16.63 <- 07 7580 1\r
+   16.63 <- \n
+   16.74 <- M
+   16.75 <-  20 fin
+   16.75 <- ish 76
+   16.77 <- 07 7685
+   16.77 <-  0\r\n
+   16.84 <- P
+   16.85 <-  7
+   16.85 <- 737 -31
+   16.85 <- 86
+   16.87 <-  -1
+   16.87 <- 1145 21
+   16.87 <- 094 -1
+   16.88 <- 432 4771
+   16.88 <-  2580\r\n
+   16.99 <- M
+   16.99 <-  
+   17.00 <- 21 her
+   17.00 <- e 
+   17.02 <- 7795
+   17.03 <-  7937 0\r\n
+   17.03 <- W 52042 -
+   17.03 <- 9769 350
+   17.03 <- 24 -3 598
+   17.03 <- 8 -2\r\n
+  linetest line (W): W 52042 -9769 35024 -3 5988 -2
+   17.14 <- M
+   17.14 <-  22 
+   17.14 <- online 79
+   17.15 <- 80
+   17.17 <-  8
+   17.17 <- 075 0\r\n
+   17.22 <- M
+   17.23 <-  23
+   17.23 <-  speed_se
+   17.23 <- t 8092 81
+   17.23 <- 6
+   17.26 <- 2 0\r
+   17.26 <- \n
+   17.26 <- M 2
+   17.27 <- 4 ctl_rel
+   17.27 <-  8177 822
+   17.28 <- 5 0\r\n
+   17.29 <- done\r\n
+  linetest line (done): done
+   17.33 <- $
+   17.34 <-  
+   17.44 -> w2\r
+   17.49 <- w
+   17.51 <- 2
+   17.54 <- \r
+   17.55 <- \n
+   18.01 <- A
+   18.02 <- ctual Position 
+   18.05 <- :\r\n
+   18.29 <- \r
+   18.32 <- \n          Axis 1/7   
+   18.32 <- A
+   18.33 <- xis 2/8     Axis 3     Axis 
+   18.36 <- 4     Axis 5     Axis 6\r\nPULSES
+   18.36 <-  
+   18.37 <-       -3181  
+   18.38 <-    -11142     +21098    
+   18.39 <-   -1422      +4770      +2573\r\n   
+   18.40 <-              +0         +0\r\n
+   18.41 <- \r\n
+   18.42 <-           Axis 1/7   Axis 2/8     Axis
+   18.42 <-  
+   18.43 <- 3     Ax
+   18.46 <- is 4     Axis 5     Axis 6\r
+   18.46 <- \n
+   18.47 <- JOINTS     -11.452    -
+   18.48 <- 40.111    -76.354     10.1
+   18.48 <- 3
+   18.48 <- 7
+   18.49 <-     -34.344    -18.342\r\n       
+   18.50 <-     
+   18.51 <-   0.000      0.000\r\n\r\n          X/Track
+   18.52 <- X   Y/TrackY          Z   
+   18.52 <-  
+   18.53 <-   Z-Rot      Y-Rot      X-
+   18.54 <- Rot\r\nWO
+   18.55 <- RLD      520.397    -97.698    350.233 
+   18.55 <-  
+   18.56 <-    -0.034     59.896     -0.034\r\n     
+   18.56 <-  
+   18.57 <-        0.000      0.000\r\n$ 
+after:  joints -11.452 -40.111 -76.354 10.137 -34.344 -18.342
+moved by `w2`: -17.640 -1.195 +1.986 +15.868 -1.447 -28.529 degrees
+
+SUMMARY
+library calls (controller ms since the program started):
+    index  call              at ms   returned   blocked ms   result
+        0  ctl_get               42        155          113        0
+        1  speed_get            172        245           73        0
+        2  speed_set            255        332           77        0
+        3  here                 347        480          133        0
+        4  online              1065       1130           65        0
+        5  cpath               1237       4337         3100        0
+        6  robotisfinished     4552       4627           75        0
+        7  robotisfinished     4755       4832           77        0
+        8  robotisfinished     5065       5140           75        0
+        9  robotisfinished     5267       5345           78        0
+       10  robotisfinished     5470       5545           75        0
+       11  robotisfinished     5772       5850           78        0
+       12  robotisfinished     5975       6047           72        0
+       13  robotisfinished     6177       6255           78        0
+       14  robotisfinished     6377       6452           75        0
+       15  robotisfinished     6587       6665           78        0
+       16  robotisfinished     6792       6870           78        0
+       17  robotisfinished     6992       7070           78        0
+       18  robotisfinished     7200       7275           75        0
+       19  robotisfinished     7507       7580           73        1
+       20  finish              7607       7685           78        0
+       21  here                7795       7937          142        0
+       22  online              7980       8075           95        0
+       23  speed_set           8092       8162           70        0
+       24  ctl_rel             8177       8225           48        0
+W before: 520.41 52.30 350.22 -0.02 59.88 -0.02   (x y z mm, yaw pitch roll degrees)
+W after:  520.42 -97.69 350.24 -0.03 59.88 -0.02
+W difference: +0.01 -149.99 +0.02 -0.01 +0.00 +0.00
+requested:    +0.00 -150.00 +0.00 0 0 0
+difference minus requested: +0.01 +0.01 +0.02 -0.01 +0.00 +0.00
+|moved| 149.99 mm against 150.00 mm requested
+per-sample table written to /home/buzz/dev/crs-a465/sessions/2026-11-28_130905-linetest.csv
+per-sample table (ms since the first P; mm from the first sample's tool point; speed since the previous sample):
+        ms   along mm    side mm    vert mm     mm/s   tilt deg
+         0       0.00       0.00       0.00        -      30.13
+      3207       2.95      -0.02       0.01      0.9      30.11
+      3307       8.19       0.04       0.00     52.4      30.11
+      3523      18.69       0.04      -0.02     48.6      30.12
+      3721      28.85       0.01      -0.03     51.3      30.14
+      3832      34.48       0.02      -0.04     50.7      30.13
+      4032      44.62      -0.02      -0.01     50.7      30.12
+      4236      55.21      -0.03      -0.01     51.9      30.12
+      4436      64.88      -0.09       0.07     48.3      30.15
+      4545      71.05      -0.00       0.15     56.7      30.20
+      4740      80.62       0.17       0.24     49.1      30.30
+      4941      90.85       0.11       0.13     50.9      30.21
+      5146     101.54       0.04       0.06     52.2      30.17
+      5353     112.15       0.02       0.05     51.2      30.16
+      5557     122.29       0.03       0.09     49.7      30.15
+      5759     132.50       0.00      -0.04     50.5      30.12
+      5965     142.69       0.05       0.10     49.5      30.14
+      6163     150.11       0.02       0.01     37.5      30.12
+      6275     150.11       0.02       0.01      0.0      30.12
+      6556     150.08       0.01      -0.01      0.1      30.11
+cruise fit over 9 samples between 20 and 80 percent of 150.0 mm: 51.02 mm/s, largest departure 0.367 mm, rms departure 0.181 mm
+time from the move call to the tool point first more than 0.5 mm from the first sample: 487 ms
+cpath call took 3100 ms (the load time)
+largest sideways deviation 0.17 mm, largest vertical deviation 0.24 mm, largest distance to the segment 0.29 mm
+tilt of the tool axis from straight down: first 30.13, last 30.11, change -0.01, largest departure from the first 0.18 degrees
+final distance along the line 150.08 mm of 150.00 mm
+speed through each knot (last sample before to first sample after, percent of the cruise speed 51.02 mm/s):
+    knot 1 (2.5 mm along) at 3897 ms: 0.92 mm/s = 2 percent
+    knot 2 (5.0 mm along) at 4427 ms: 52.37 mm/s = 103 percent
+    knot 3 (7.5 mm along) at 4475 ms: 52.37 mm/s = 103 percent
+    knot 4 (10.0 mm along) at 4525 ms: 48.61 mm/s = 95 percent
+    knot 5 (12.5 mm along) at 4577 ms: 48.61 mm/s = 95 percent
+    knot 6 (15.0 mm along) at 4628 ms: 48.61 mm/s = 95 percent
+    knot 7 (17.5 mm along) at 4680 ms: 48.61 mm/s = 95 percent
+    knot 8 (20.0 mm along) at 4730 ms: 51.34 mm/s = 101 percent
+    knot 9 (22.5 mm along) at 4778 ms: 51.34 mm/s = 101 percent
+    knot 10 (25.0 mm along) at 4827 ms: 51.34 mm/s = 101 percent
+    knot 11 (27.5 mm along) at 4876 ms: 51.34 mm/s = 101 percent
+    knot 12 (30.0 mm along) at 4925 ms: 50.70 mm/s = 99 percent
+    knot 13 (32.5 mm along) at 4974 ms: 50.70 mm/s = 99 percent
+    knot 14 (35.0 mm along) at 5023 ms: 50.71 mm/s = 99 percent
+    knot 15 (37.5 mm along) at 5073 ms: 50.71 mm/s = 99 percent
+    knot 16 (40.0 mm along) at 5122 ms: 50.71 mm/s = 99 percent
+    knot 17 (42.5 mm along) at 5171 ms: 50.71 mm/s = 99 percent
+    knot 18 (45.0 mm along) at 5220 ms: 51.92 mm/s = 102 percent
+    knot 19 (47.5 mm along) at 5268 ms: 51.92 mm/s = 102 percent
+    knot 20 (50.0 mm along) at 5317 ms: 51.92 mm/s = 102 percent
+    knot 21 (52.5 mm along) at 5365 ms: 51.92 mm/s = 102 percent
+    knot 22 (55.0 mm along) at 5413 ms: 51.92 mm/s = 102 percent
+    knot 23 (57.5 mm along) at 5464 ms: 48.30 mm/s = 95 percent
+    knot 24 (60.0 mm along) at 5516 ms: 48.30 mm/s = 95 percent
+    knot 25 (62.5 mm along) at 5568 ms: 48.30 mm/s = 95 percent
+    knot 26 (65.0 mm along) at 5619 ms: 56.66 mm/s = 111 percent
+    knot 27 (67.5 mm along) at 5663 ms: 56.66 mm/s = 111 percent
+    knot 28 (70.0 mm along) at 5707 ms: 56.66 mm/s = 111 percent
+    knot 29 (72.5 mm along) at 5756 ms: 49.07 mm/s = 96 percent
+    knot 30 (75.0 mm along) at 5807 ms: 49.07 mm/s = 96 percent
+    knot 31 (77.5 mm along) at 5857 ms: 49.07 mm/s = 96 percent
+    knot 32 (80.0 mm along) at 5908 ms: 49.07 mm/s = 96 percent
+    knot 33 (82.5 mm along) at 5958 ms: 50.89 mm/s = 100 percent
+    knot 34 (85.0 mm along) at 6007 ms: 50.89 mm/s = 100 percent
+    knot 35 (87.5 mm along) at 6056 ms: 50.89 mm/s = 100 percent
+    knot 36 (90.0 mm along) at 6105 ms: 50.89 mm/s = 100 percent
+    knot 37 (92.5 mm along) at 6154 ms: 52.18 mm/s = 102 percent
+    knot 38 (95.0 mm along) at 6202 ms: 52.18 mm/s = 102 percent
+    knot 39 (97.5 mm along) at 6250 ms: 52.18 mm/s = 102 percent
+    knot 40 (100.0 mm along) at 6297 ms: 52.18 mm/s = 102 percent
+    knot 41 (102.5 mm along) at 6346 ms: 51.24 mm/s = 100 percent
+    knot 42 (105.0 mm along) at 6395 ms: 51.24 mm/s = 100 percent
+    knot 43 (107.5 mm along) at 6443 ms: 51.24 mm/s = 100 percent
+    knot 44 (110.0 mm along) at 6492 ms: 51.24 mm/s = 100 percent
+    knot 45 (112.5 mm along) at 6541 ms: 49.73 mm/s = 97 percent
+    knot 46 (115.0 mm along) at 6591 ms: 49.73 mm/s = 97 percent
+    knot 47 (117.5 mm along) at 6642 ms: 49.73 mm/s = 97 percent
+    knot 48 (120.0 mm along) at 6692 ms: 49.73 mm/s = 97 percent
+    knot 49 (122.5 mm along) at 6742 ms: 50.51 mm/s = 99 percent
+    knot 50 (125.0 mm along) at 6792 ms: 50.51 mm/s = 99 percent
+    knot 51 (127.5 mm along) at 6841 ms: 50.51 mm/s = 99 percent
+    knot 52 (130.0 mm along) at 6891 ms: 50.51 mm/s = 99 percent
+    knot 53 (132.5 mm along) at 6940 ms: 49.51 mm/s = 97 percent
+    knot 54 (135.0 mm along) at 6991 ms: 49.51 mm/s = 97 percent
+    knot 55 (137.5 mm along) at 7041 ms: 49.51 mm/s = 97 percent
+    knot 56 (140.0 mm along) at 7092 ms: 49.51 mm/s = 97 percent
+    knot 57 (142.5 mm along) at 7142 ms: 49.51 mm/s = 97 percent
+    knot 58 (145.0 mm along) at 7208 ms: 37.46 mm/s = 73 percent
+    knot 59 (147.5 mm along) at 7274 ms: 37.46 mm/s = 73 percent
+lowest: knot 1 at 2 percent of the cruise speed
+E lines: none
+`done` seen: yes; prompt back: yes; Ctrl-Z sent: no; Ctrl-E sent: no

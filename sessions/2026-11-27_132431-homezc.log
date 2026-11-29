@@ -1,0 +1,197 @@
+log: /home/buzz/dev/crs-a465/sessions/2026-11-27_132431-homezc.log
+    0.00 -> \r
+    0.04 <- \r
+    0.05 <- \n$ 
+    0.96 -> cksum /tmp/homezo\r
+    1.04 <- ck
+    1.10 <- s
+    1.10 <- u
+    1.15 <- m
+    1.21 <-  /t
+    1.26 <- mp/
+    1.29 <- h
+    1.30 <- o
+    1.34 <- me
+    1.37 <- z
+    1.38 <- o\r\n
+    2.53 <- 0
+    2.54 <- x0000a234 640 /tmp
+    2.55 <- /homezo\r\n
+    2.57 <- $
+    2.59 <-  
+/tmp/homezo is on the controller: 640 bytes, sum 0xa234, the same as sessions/controller-files/patched/homezc-offset
+    2.69 -> w2\r
+    2.75 <- w2
+    2.79 <- \r\n
+    3.26 <- Actua
+    3.28 <- l Position
+    3.30 <-  :\r\n
+    3.54 <- \r
+    3.56 <- \n       
+    3.56 <-  
+    3.57 <-   Axis 1/7   Axis 2/8     Axis 3     Ax
+    3.57 <- i
+    3.58 <- s 4     Axis 5
+    3.60 <-      Axis
+    3.60 <-  
+    3.61 <- 6\r\nPULSES       -2070         -1       
+    3.63 <-   -6         -1         -1         
+    3.64 <- +0\r\n                +0         +
+    3.64 <- 0
+    3.65 <- \r\n
+    3.66 <- \r\n          Axis 1/7 
+    3.66 <-  
+    3.67 <-  Axis 2/8     Axis 3     A
+    3.70 <- xis 4     A
+    3.70 <- x
+    3.71 <- is 5     Axis 6\r\nJOINTS      -7.452   
+    3.71 <-  
+    3.72 <-  -0.004   
+    3.72 <-  
+    3.73 <-   0.022      0.007      0.007      0.0
+    3.74 <- 00\r\n             0.000
+    3.75 <-       0.000\r\n
+    3.76 <- \r\n          X/TrackX   Y/TrackY       
+    3.76 <-  
+    3.77 <-   Z      Z-Rot      Y-Rot    
+    3.77 <-  
+    3.78 <-  X-
+    3.79 <- Rot\r\nWORLD       -0.117     
+    3.79 <-  
+    3.81 <- 0.015   1041.400    172.550    -89.975 
+    3.82 <-   -179.995\r\n             0.000      0.0
+    3.82 <- 0
+    3.83 <- 0\r\n$ 
+    3.93 -> axst\r
+    4.00 <- a
+    4.01 <- x
+    4.03 <- s
+    4.07 <- t\r\n
+    4.76 <- 0
+    4.77 <- 0008c4
+    4.81 <- f 00008c4f 00008c4f 00008c4f 00008c4f
+    4.81 <-  
+    4.82 <- 00008c0f 00008008 00008008\r
+    4.83 <- \n
+    4.83 -> <05>
+    4.90 <- 0
+    4.91 <- 0008c4f 00008
+    4.93 <- c4f 00008c4f 00008c4f 00008c4
+    4.94 <- f 00008c0f 00008008 00008008\r\n
+    4.95 <- \r\n[745 killed by SIGINT.]\r
+    4.95 <- \n
+    5.01 <- $
+    5.02 <-  
+before: joints -7.452 -0.004 0.022 0.007 0.007 0.000
+before: status 00008c4f 00008c4f 00008c4f 00008c4f 00008c4f 00008c0f 00008008 00008008
+    5.12 -> speed 5\r
+    5.21 <- sp
+    5.23 <- e
+    5.27 <- e
+    5.28 <- d 
+    5.31 <- 5\r\n
+    6.04 <- $
+    6.05 <-  
+    6.15 -> speed\r
+    6.23 <- sp
+    6.27 <- ee
+    6.30 <- d
+    6.31 <- \r\n
+    6.96 <- Current 
+    6.96 <- S
+    6.97 <- peed: 
+    6.98 <- 5% of max.\r\n
+    6.99 <- $ 
+speed set to 5% (read back)
+JOINT 6 IS ABOUT TO MOVE. Time limit 30 s, then Ctrl-Z. Keep a hand on the E-stop.
+    7.09 -> /tmp/homezo 6\r
+    7.18 <- /t
+    7.24 <- m
+    7.25 <- p
+    7.29 <- /
+    7.30 <- ho
+    7.34 <- me
+    7.38 <- z
+    7.39 <- o
+    7.42 <-  
+    7.43 <- 6\r\n
+    8.11 <- H
+    8.12 <- oming axis 6...
+    8.31 <- Failed.
+    8.31 <- \r
+    8.32 <- \n
+    8.47 <- /
+    8.48 <- tmp/home
+    8.49 <- zo: Arm power is OFF\r
+    8.49 <- \n
+    8.52 <- $
+    8.53 <-  
+    8.63 -> w2\r
+    8.68 <- w
+    8.69 <- 2
+    8.72 <- \r\n
+    9.20 <- A
+    9.21 <- ctual Position :\r
+    9.23 <- \n
+    9.48 <- \r
+    9.53 <- \n          Axis 1/7
+    9.55 <-    Axis 2/8     Axis 3     Axis 4    
+    9.56 <-  
+    9.56 <- A
+    9.57 <- xis 5     Axis 6\r\nPULSES       -2070  
+    9.57 <-  
+    9.58 <-       -1         -6         -1       
+    9.59 <-   -1         +0\r\n                +0    
+    9.60 <-      +0\r\n
+    9.61 <- \r\n          Axi
+    9.62 <- s 1/7   Axis 2/8     Axis 3     Axis 4 
+    9.65 <-     A
+    9.65 <- x
+    9.66 <- is 5     Axis 6\r\nJOINTS      -7.452    
+    9.67 <-  -0
+    9.68 <- .004      0.022      0.007 
+    9.69 <-      0.007      0
+    9.70 <- .000\r\n
+    9.71 <-              0.000      0.000\r\n\r\n  
+    9.72 <-         X/TrackX   Y/TrackY     
+    9.73 <-      Z      Z-Rot      Y-Rot      X-
+    9.74 <- Rot\r\nWORLD       -0.1
+    9.74 <- 1
+    9.75 <- 7      0.015   1041.400    172.550    -
+    9.76 <- 89.975   -179.995\r\n             0.000  
+    9.77 <-     0.000\r\n$ 
+    9.87 -> axst\r
+    9.94 <- a
+    9.95 <- x
+    9.98 <- s
+    9.99 <- t\r\n
+   10.70 <- 0000
+   10.74 <- 8
+   10.75 <- c4f 00008c4f 00008c4f 00008c4f 00008c4f
+   10.76 <-  00008c0f 00008008 0000800
+   10.77 <- 8\r\n
+   10.77 -> <05>
+   10.84 <- 0
+   10.85 <- 0
+   10.86 <- 008c4f 
+   10.87 <- 00008c4f 00008c4f 0
+   10.88 <- 0008c4f 00008c4f 00008c0f 00008008 000
+   10.88 <- 0
+   10.89 <- 8008\r\n\r\n
+   10.90 <- [750 killed by SIGINT.]\r\n
+   10.96 <- $ 
+after: joints -7.452 -0.004 0.022 0.007 0.007 0.000
+after: status 00008c4f 00008c4f 00008c4f 00008c4f 00008c4f 00008c0f 00008008 00008008
+
+SUMMARY: joint 6
+  moved +0.000 degrees (0.000 -> 0.000)
+  armed for zero-cross (bit 5): no -> no
+  zero-cross seen (bit 6): no -> no
+  homed (bit 11): yes -> yes
+  status word: 8c0f -> 8c0f
+  error / servo fault (bits 8, 9): none -> none
+  the program's own output:
+    Homing axis 6...Failed.
+    /tmp/homezo: Arm power is OFF
+  ran 1.4 s (time limit 30 s, speed 5%)
+  halted by this tool: no (the program returned by itself)

@@ -1,0 +1,71 @@
+log: /home/buzz/dev/crs-a465/sessions/2026-11-27_120838-status.log
+    0.00 -> \r
+    0.04 <- \r\n$ 
+    0.95 -> axst\r
+    1.02 <- ax
+    1.04 <- s
+    1.08 <- t
+    1.08 <- \r
+    1.09 <- \n
+    1.77 <- 0
+    1.78 <- 0008c07 0
+    1.82 <- 0008407 00008407 00
+    1.83 <- 008407 00008407 00008407 00008008 0000
+    1.84 <- 8008\r
+    1.85 <- \n
+    1.85 -> <05>
+    1.92 <- 00008c07
+    1.92 <-  
+    1.93 <- 000084
+    1.94 <- 07 0000840
+    1.95 <- 7 00008407 00008407 00008407 00008008 0
+    1.95 <- 0
+    1.96 <- 008008\r\n\r\n[32 kill
+    1.96 <- e
+    1.97 <- d by SIGINT.]\r\n
+    2.02 <- $ 
+status words: 8c07 8407 8407 8407 8407 8407 8008 8008
+J1: 8c07  home switch, +limit, -limit, motor fault, homed, done
+J2: 8407  home switch, +limit, -limit, motor fault, done
+J3: 8407  home switch, +limit, -limit, motor fault, done
+J4: 8407  home switch, +limit, -limit, motor fault, done
+J5: 8407  home switch, +limit, -limit, motor fault, done
+J6: 8407  home switch, +limit, -limit, motor fault, done
+    2.12 -> w2\r
+    2.17 <- w
+    2.18 <- 2
+    2.21 <- \r
+    2.22 <- \n
+    2.69 <- A
+    2.70 <- ctual Position :\r\n
+    2.97 <- \r
+    3.00 <- \n          Axis 1/7   Axis 2/8 
+    3.00 <-  
+    3.01 <-    Axis 3     Axis 4     
+    3.04 <- Axis 5     Axis 6\r\nPULSES      
+    3.05 <-     +0     
+    3.06 <-     +0         +0    
+    3.06 <-  
+    3.07 <-     +0      +1186      +1332\r\n      
+    3.08 <-           +0         +0\r\n
+    3.09 <- \r\n
+    3.10 <-           Axis 1/7   Axis 2/8     Axis 
+    3.11 <- 3
+    3.13 <-  
+    3.13 <-  
+    3.14 <-    Axis 4     Axis 5     Axis 6\r\nJOINT
+    3.15 <- S       0.000     
+    3.16 <-  0.000      0.000      0.000   
+    3.17 <-   -8.539     -9.495\r\n             0.0
+    3.18 <- 0
+    3.19 <- 0      0.000\r\n\r\n          X/TrackX   Y
+    3.20 <- /TrackY          Z      Z-Rot
+    3.21 <-       Y-Rot      X-
+    3.22 <- Rot\r\nWORLD 
+    3.22 <-  
+    3.23 <-      11.315      0.000   1040.555      
+    3.23 <- 0
+    3.24 <- .000    -81.461     -9.495\r\n          
+    3.24 <-  
+    3.25 <-   0.000      0.000\r\n$ 
+joints: 0.000 0.000 0.000 0.000 -8.539 -9.495

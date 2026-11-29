@@ -1,0 +1,153 @@
+log: /home/buzz/dev/crs-a465/sessions/2026-11-28_203218-pathtest.log
+    0.00 -> \r
+    0.04 <- \r\n$ 
+    0.95 -> cksum /tmp/pathtest\r
+    1.03 <- ck
+    1.09 <- s
+    1.10 <- u
+    1.17 <- m /
+    1.21 <- t
+    1.24 <- m
+    1.25 <- p
+    1.28 <- /
+    1.29 <- p
+    1.32 <- a
+    1.33 <- t
+    1.36 <- h
+    1.37 <- te
+    1.40 <- s
+    1.41 <- t
+    1.44 <- \r\n
+    8.17 <- 0
+    8.18 <- x0007c89e 580
+    8.20 <- 8 /tmp/pathtest\r\n
+    8.21 <- $ 
+/tmp/pathtest is on the controller: 5808 bytes, sum 0x7c89e, the same as /home/buzz/dev/crs-a465/controller/programs/pathtest
+    8.32 -> w2\r
+    8.38 <- w
+    8.39 <- 2
+    8.42 <- \r
+    8.43 <- \n
+    8.89 <- A
+    8.90 <- ctual Position :\r\n
+    9.17 <- \r
+    9.22 <- \n 
+    9.23 <-          Axis 1/7   Axis 2/8     Axis 
+    9.24 <- 3
+    9.25 <-      Axis 4     Axis 5     Axis 6\r\nPULS
+    9.25 <- E
+    9.26 <- S       -5873     -20385     +23345   
+    9.26 <-  
+    9.27 <-  +13508     -12676     +17007\r\n     
+    9.27 <-  
+    9.28 <-           +0         +0\r\n
+    9.30 <- \r\n          Axis 1/7   Axis 2/8  
+    9.30 <-  
+    9.31 <-   Axis 3     Axis 4   
+    9.34 <-   Axis 5     Axis 6\r\nJOINTS
+    9.34 <-  
+    9.35 <-     -21.143    -73.386    -84
+    9.37 <- .776    -96.295     91.267   -121.238\r
+    9.38 <- \n             0.0
+    9.39 <- 00      0.000\r\n\r\n          
+    9.39 <- X
+    9.39 <- /
+    9.40 <- TrackX   Y/TrackY          Z      Z-Ro
+    9.40 <- t
+    9.41 <-       Y-Rot      
+    9.42 <- X-Rot\r\n
+    9.42 <- W
+    9.43 <- ORLD      406.472    -76.006    109.302
+    9.44 <-      75.172      1.160   -142.942\r\n    
+    9.44 <-  
+    9.45 <-         0.000      0.000\r\n$ 
+before: joints -21.143 -73.386 -84.776 -96.295 91.267 -121.238
+before: world  406.472 -76.006 109.302 75.172 1.160 -142.942
+plan: 88 locations, length 484.2 mm, 85 corners
+start (the controller's WORLD row): 406.472 -76.006 109.302 75.172 1.160 -142.942
+first location: 406.47 -76.01 107.50 75.17 1.16 -142.94
+last location:  406.43 -76.01 107.50 75.17 1.16 -142.94
+text 'FOR EVERY': 76.4 mm wide and 11 mm high on the table (along +x, letters up +y)
+baseline origin (left end of the baseline) at world x 329.98 y -87.01 mm
+the pen covers world x 329.98 to 406.43 mm and y -87.01 to -76.01 mm; pen down at z 101.5, travel at z 107.5
+8 strokes, 7 pen lifts between pen-down runs (8 runs); pen-down length 234.0 mm, travel length 250.2 mm; 88 locations
+expected time at the tip speed of 20.3 mm/s: 24 s
+tip speed 20.32 mm/s (1016 mm/s x 2 percent)
+preflight: smallest joint limit margin 11.0 deg (joint 3, location 6 of 88)
+           largest joint step 5.06 deg (joint 3, into location 2)
+           fastest joint: joint 3 at 2.6 percent of its maximum (4.6 deg/s, location 70)
+           singularity measure 0.3365 at location 85 (smallest singular value of the Jacobian, linear rows divided by 500 mm)
+THE TOOL IS ABOUT TO MOVE: a text of 484 mm in 88 locations, at most 78 mm from where it is now, at about 20.3 mm/s. Keep a hand on the E-stop.
+starting: /tmp/pathtest 88 2 0 1 50657
+    9.78 -> /tmp/pathtest 88 2 0 1 50657\r
+    9.85 <- /
+    9.86 <- t
+    9.92 <- m
+    9.92 <- p
+    9.98 <- /
+    9.99 <- pa
+   10.03 <- t
+   10.08 <- h
+   10.09 <- t
+   10.15 <- e
+   10.15 <- s
+   10.19 <- t
+   10.20 <-  8
+   10.22 <- 8
+   10.25 <-  
+   10.26 <- 2
+   10.30 <-  
+   10.30 <- 0
+   10.33 <-  
+   10.34 <- 1
+   10.37 <-  
+   10.38 <- 5
+   10.42 <- 0
+   10.42 <- 6
+   10.45 <- 5
+   10.46 <- 7\r\n
+  pathtest line (other): /tmp/pathtest 88 2 0 1 50657
+   11.15 <- I
+   11.15 <-  88 
+   11.16 <- 2 0 1 506
+   11.16 <- 57\r\nN\r
+  pathtest line (I): I 88 2 0 1 50657
+   11.17 <- \n
+  pathtest line (N): N
+   11.17 -> 40647 -7601 10750 7517 116 -14294\r
+   11.64 <- K
+   11.64 <-  
+   11.65 <- 1\r\n
+  pathtest line (K): K 1
+   11.65 -> 38281 -7601 10750 7517 116 -14294\r
+   12.12 <- K
+   12.13 <-  2\r\n
+  pathtest line (K): K 2
+   12.13 -> 35915 -7601 10750 7517 116 -14294\r
+   12.61 <- K
+   12.62 <-  3\r
+   12.62 <- \n
+  pathtest line (K): K 3
+   12.62 -> 33548 -7601 10750 7517 116 -14294\r
+   13.10 <- K
+   13.10 <-  4\r\n
+  pathtest line (K): K 4
+   13.10 -> 33548 -7601 10150 7517 116 -14294\r
+   13.58 <- K
+   13.59 <-  5\r\n
+  pathtest line (K): K 5
+   13.59 -> 32998 -7601 10150 7517 116 -14294\r
+   14.07 <- K
+   14.08 <-  
+   14.08 <- 6\r\n
+  pathtest line (K): K 6
+   14.08 -> 32998 -8151 10150 7517 116 -14294\r
+   14.56 <- K
+   14.56 <-  7\r\n
+  pathtest line (K): K 7
+   14.56 -> 33438 -8151 10150 7517 116 -14294\r
+   15.03 <- K
+   15.04 <-  8
+   15.04 <- \r\n
+  pathtest line (K): K 8
+   15.04 -> 32998 -8151 10150 7517 116 -14294\r

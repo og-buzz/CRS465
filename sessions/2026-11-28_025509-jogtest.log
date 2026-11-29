@@ -1,0 +1,144 @@
+log: /home/buzz/dev/crs-a465/sessions/2026-11-28_025509-jogtest.log
+    0.00 -> \r
+    0.04 <- \r
+    0.05 <- \n$ 
+    0.96 -> cksum /tmp/jogd-c\r
+    1.04 <- ck
+    1.10 <- s
+    1.12 <- u
+    1.15 <- m 
+    1.19 <- /
+    1.23 <- tm
+    1.27 <- p/
+    1.31 <- jo
+    1.35 <- g
+    1.36 <- d-
+    1.39 <- c\r
+    1.40 <- \n
+   10.39 <- 0x000b189b
+   10.41 <-  7916 /tmp/jogd-c\r\n
+   10.42 <- $
+   10.43 <-  
+/tmp/jogd-c is on the controller: 7916 bytes, sum 0xb189b, the same as controller/programs/jogd-c
+   10.54 -> w2\r
+   10.61 <- w
+   10.62 <- 2
+   10.65 <- \r
+   10.66 <- \n
+   11.12 <- A
+   11.13 <- ctual Position :\r\n
+   11.40 <- \r
+   11.45 <- \n          
+   11.46 <- Axis 1/7   Axis 2/8     Ax
+   11.47 <- is 3     Axi
+   11.48 <- s 4     Axis 5     Axis 6\r\nPULSES      
+   11.49 <-  -3255     -11170     +21072      -1452
+   11.49 <-  
+   11.50 <-      +4786      +2627\r\n                
+   11.51 <- +0         +0\r\n
+   11.52 <- \r\n   
+   11.52 <-  
+   11.53 <-       Axis 1/7   Axis 2/8     Axis 
+   11.53 <- 3
+   11.53 <-  
+   11.54 <-     Axis 4     Axis 5 
+   11.57 <-     Axis 6\r\nJOINTS     -11.718    -40
+   11.57 <- .
+   11.58 <- 212    -76.261   
+   11.59 <-   10.351 
+   11.59 <-  
+   11.59 <-  
+   11.60 <-  -34.459    -18.727\r\n             0.000
+   11.60 <-  
+   11.61 <-      
+   11.62 <- 0.000\r\n\r\n          X/TrackX   Y/TrackY
+   11.62 <-  
+   11.63 <-          Z      Z-Rot      Y-R
+   11.64 <- ot      X-
+   11.65 <- Rot\r\nWORLD      520.2
+   11.66 <- 28    -99.993    349.792      0.005    
+   11.67 <-  59.975      0.022\r\n             0.000 
+   11.67 <-  
+   11.68 <-     0.000\r\n$ 
+before: joints -11.718 -40.212 -76.261 10.351 -34.459 -18.727 counts -3255 -11170 +21072 -1452 +4786 +2627
+starting: /tmp/jogd-c 1 5 s
+   11.79 -> /tmp/jogd-c 1 5 s\r
+   11.87 <- /
+   11.87 <- t
+   11.93 <- m
+   11.94 <- p
+   12.00 <- /
+   12.00 <- jo
+   12.04 <- g
+   12.07 <- d
+   12.07 <- -
+   12.11 <- c
+   12.11 <-  
+   12.15 <- 1
+   12.15 <-  
+   12.19 <- 5
+   12.19 <-  
+   12.21 <- s
+   12.22 <- \r\n
+  [    432.1 ms] jogd line (other): /tmp/jogd-c 1 5 s
+   12.97 <- j
+   12.98 <- ogd
+   12.98 <-  ready\r\n
+  [   1197.0 ms] jogd line (ready): jogd ready
+jogd ready after 1196.7 ms
+   12.98 -> q
+sent `q`
+   13.08 <- $
+   13.09 <-  
+   13.19 -> w2\r
+   13.24 <- w
+   13.25 <- 2
+   13.28 <- \r
+   13.29 <- \n
+   13.76 <- A
+   13.77 <- ctual Position :\r\n
+   14.03 <- \r
+   14.08 <- \n        
+   14.08 <-  
+   14.09 <-  Axis 1/7   Axis 2/8    
+   14.10 <-  Axis 3   
+   14.11 <-   Axis 4     Axis 5     Axis 6\r\nPULSES
+   14.12 <-        -3255     -11170     +21072     
+   14.13 <-  
+   14.14 <- -1452      +4786      +2627\r\n         
+   14.14 <-  
+   14.15 <-       +0         +0\r\n
+   14.17 <- \r\n          Axis 1/7   Axis 2/8     Ax
+   14.18 <- is 
+   14.20 <- 3     A
+   14.21 <- xis 4     Axis 5     Axis 6\r\nJOINTS    
+   14.22 <-  -11.718  
+   14.23 <-   -40.212    -76.
+   14.23 <- 2
+   14.24 <- 61     10.351    -34.459    -18.727\r\n
+   14.25 <-              0.000 
+   14.26 <-      0.000\r\n\r\n          X/TrackX   Y/
+   14.26 <- T
+   14.27 <- rackY          Z      Z-Rot      Y-
+   14.28 <- Rot      X-
+   14.29 <- Rot\r\nWORLD   
+   14.30 <-    520.228    -99.993    349.792      0
+   14.30 <- .
+   14.31 <- 005     59.975      0.022\r\n           
+   14.31 <-  
+   14.32 <-  0.000      0.000\r\n$ 
+after: joints -11.718 -40.212 -76.261 10.351 -34.459 -18.727 counts -3255 -11170 +21072 -1452 +4786 +2627
+
+SUMMARY
+change from before to after:
+    joint 1: +0.000 degrees, +0 counts   (-11.718 -> -11.718)
+    joint 2: +0.000 degrees, +0 counts   (-40.212 -> -40.212)
+    joint 3: +0.000 degrees, +0 counts   (-76.261 -> -76.261)
+    joint 4: +0.000 degrees, +0 counts   (10.351 -> 10.351)
+    joint 5: +0.000 degrees, +0 counts   (-34.459 -> -34.459)
+    joint 6: +0.000 degrees, +0 counts   (-18.727 -> -18.727)
+E lines: none
+jogd ready seen: yes
+prompt after `q`: back
+Ctrl-Z sent: no; Ctrl-E sent: no
+DRY RUN CLEAN: jogd started, printed `jogd ready`, quit on `q`; nothing changed.

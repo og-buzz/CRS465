@@ -1,0 +1,54 @@
+log: /home/buzz/dev/crs-a465/sessions/2026-11-27_155131-joint.log
+    0.00 -> \r
+    0.04 <- \r
+    0.05 <- \n$ 
+    0.96 -> w2\r
+    1.02 <- w2\r\n
+    1.53 <- Actual Posi
+    1.53 <- t
+    1.54 <- ion :
+    1.57 <- \r\n
+    1.80 <- \r
+    1.85 <- \n          Axi
+    1.87 <- s 1/7   Axis 2/8     Axis 3     Axis 
+    1.88 <- 4     Axis 5    
+    1.88 <-  
+    1.89 <- Axis 6\r\nPULSES       -2072         -2  
+    1.90 <-        -6         -2  
+    1.90 <-  
+    1.91 <-       -1        +66\r\n                +
+    1.91 <- 0
+    1.92 <-          +0\r\n
+    1.93 <- \r\n          Axis 1/
+    1.94 <- 7   Axis 2/8     Axis 3     Axi
+    1.97 <- s 4     Axi
+    1.98 <- s 5     Axis 6\r\nJOINTS      -7.459    
+    1.99 <-  -0.007   
+    1.99 <-  
+    2.00 <-   0.022      0.014      0.007     -0.4
+    2.01 <- 70\r\n             0.0
+    2.02 <- 00      0.000\r\n\r\n          X/TrackX   Y
+    2.03 <- /TrackY          Z      Z-R
+    2.04 <- ot      Y-Rot      X-
+    2.06 <- Rot\r\nWORLD       -0.072
+    2.06 <-  
+    2.07 <-      0.009   1041.400    172.546    -89
+    2.08 <- .978    179.539\r\n             0.000    
+    2.09 <-   0.000\r\n$ 
+before: joints -7.459 -0.007 0.022 0.014 0.007 -0.470
+    2.19 -> speed 5\r
+    2.27 <- sp
+    2.31 <- e
+    2.32 <- e
+    2.34 <- d
+    2.37 <-  
+    2.39 <- 5\r\n
+    3.06 <- S:
+    3.07 <-  Arm power is OFF\r
+    3.07 <- \n
+    3.65 <- speed: device is
+    3.66 <-  b
+    3.66 <- e
+    3.67 <- ing reset\r\n
+    3.69 <- $ 
+the controller did not accept `speed 5`: 'S: Arm power is OFF\nspeed: device is being reset'. Nothing was started.

@@ -1,0 +1,79 @@
+log: /home/buzz/dev/crs-a465/sessions/2026-11-28_195018-pathtest.log
+    0.00 -> \r
+    0.04 <- \r\n$ 
+    0.95 -> cksum /tmp/pathtest\r
+    1.03 <- c
+    1.04 <- k
+    1.10 <- su
+    1.15 <- m 
+    1.18 <- /
+    1.24 <- tm
+    1.26 <- p
+    1.30 <- /pa
+    1.34 <- th
+    1.38 <- te
+    1.42 <- st\r\n
+    8.16 <- 0x0007c89e 5808 
+    8.18 <- /tmp/pathtest\r\n
+    8.21 <- $ 
+/tmp/pathtest is on the controller: 5808 bytes, sum 0x7c89e, the same as /home/buzz/dev/crs-a465/controller/programs/pathtest
+    8.31 -> w2\r
+    8.37 <- w2
+    8.41 <- \r\n
+    8.87 <- A
+    8.89 <- ctual Position :\r
+    8.92 <- \n
+    9.16 <- \r
+    9.18 <- \n          
+    9.18 <- A
+    9.19 <- xis 1/7   Axis 2/8     Axis 3     Axis 
+    9.20 <- 4     Axis 5
+    9.22 <-      Ax
+    9.23 <- is 6\r\nPULSES       +1479     -19785    
+    9.24 <-  +21822
+    9.25 <-        -829      -8259     +20
+    9.26 <- 467\r\n                +0        
+    9.26 <-  
+    9.27 <- +0\r\n
+    9.28 <- \r\n          Axis 1
+    9.28 <- /7 
+    9.29 <-   Axis 2/8     Ax
+    9.32 <- is 3     Axis 4   
+    9.33 <-   Axis 5     Axis 6\r\nJOINTS       5.324
+    9.33 <-  
+    9.34 <-    -71.226  
+    9.34 <-  
+    9.35 <-  -79.271      5.910     59.465   -145.
+    9.35 <- 9
+    9.36 <- 03\r\n    
+    9.37 <-          0.000    
+    9.37 <-  
+    9.38 <-  0.000\r\n\r\n          X/TrackX   Y/Track
+    9.38 <- Y
+    9.38 <-  
+    9.40 <-          Z      Z-Rot      Y-Rot   
+    9.40 <-  
+    9.41 <-   X-
+    9.42 <- Rot\r\nWORLD      525.431    
+    9.42 <-  
+    9.43 <- 42.182    139.366      0.236      1.162
+    9.44 <-    -142.996\r\n             0.000      0.
+    9.45 <- 000\r\n$ 
+before: joints 5.324 -71.226 -79.271 5.910 59.465 -145.903
+before: world  525.431 42.182 139.366 0.236 1.162 -142.996
+plan: 87 locations, length 492.8 mm, 85 corners
+start (the controller's WORLD row): 525.431 42.182 139.366 0.236 1.162 -142.996
+first location: 525.43 42.18 116.40 0.24 1.16 -143.00
+last location:  537.96 42.18 116.40 0.24 1.16 -143.00
+text 'FOR EVERY': 76.4 mm wide and 11 mm high on the table (along +x, letters up +y)
+baseline origin (left end of the baseline) at world x 461.51 y 31.18 mm
+the pen covers world x 461.51 to 537.96 mm and y 31.18 to 42.18 mm; pen down at z 110.4, travel at z 116.4
+8 strokes, 7 pen lifts between pen-down runs (8 runs); pen-down length 234.0 mm, travel length 258.8 mm; 87 locations
+expected time at the tip speed of 10.2 mm/s: 49 s
+preview written to /tmp/claude-1000/-home-buzz-dev-crs-a465/8389db00-cc6a-41c2-8454-e0787a2c52ea/scratchpad/sign-line1.png
+tip speed 10.16 mm/s (1016 mm/s x 1 percent)
+preflight: smallest joint limit margin 12.7 deg (joint 2, location 86 of 87)
+           largest joint step 7.34 deg (joint 3, into location 2)
+           fastest joint: joint 3 at 1.5 percent of its maximum (2.7 deg/s, location 76)
+           singularity measure 0.3046 at location 86 (smallest singular value of the Jacobian, linear rows divided by 500 mm)
+dry run: the program would be started as /tmp/pathtest 87 1 0 1 100007. Nothing was started.

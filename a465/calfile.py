@@ -24,6 +24,28 @@ from dataclasses import dataclass
 RECORD_BYTES = 36
 HOME_POINTS, SWITCH_OFFSETS = 2, 4
 COUNTS_PER_DEGREE = (277.78, 277.78, -277.78, -140.28, -138.89, -140.28)   # elbow from two `w2` readings on 2026-11-24 (24461 counts = -88.053 deg)
+ELBOW_COUPLING = 0.01     # degrees of joint 3 per degree of joint 2 (the controller's own joint 3 angle includes it)
+
+
+def counts_to_degrees(counts):
+    """Joint angles in degrees from motor counts, the way the controller reports them (its `w2` PULSES and JOINTS).
+
+    angle = counts / COUNTS_PER_DEGREE for every joint, and joint 3 also gets ELBOW_COUPLING times joint 2's angle:
+    J3 deg = J3 counts / -277.78 + J2 deg / 100. Measured 2026-11-28: counts (-3182, -11145, +21102, -1423, +4768,
+    +2572) gave controller joints (-11.455, -40.122, -76.368, 10.144, -34.330, -18.335). Only the first six counts are
+    used (axes 7 and 8 are ignored); fewer than three counts give no coupling."""
+    j = [c / k for c, k in zip(counts, COUNTS_PER_DEGREE)]
+    if len(j) >= 3:
+        j[2] += ELBOW_COUPLING * j[1]
+    return j
+
+
+def degrees_to_counts(joints):
+    """The inverse of counts_to_degrees: joint 3's J2 term is removed before multiplying; rounded to whole counts."""
+    j = [float(a) for a in joints][:len(COUNTS_PER_DEGREE)]
+    if len(j) >= 3:
+        j[2] -= ELBOW_COUPLING * j[1]
+    return [round(a * k) for a, k in zip(j, COUNTS_PER_DEGREE)]
 
 
 class CalFileError(ValueError):
@@ -39,7 +61,7 @@ class Calibration:
 
     def home_degrees(self):
         """Home point of each arm joint in degrees from true zero, in the controller's sign."""
-        return tuple(round(c / per, 2) for c, per in zip(self.home_counts, COUNTS_PER_DEGREE))
+        return tuple(round(d, 2) for d in counts_to_degrees(self.home_counts[:6]))
 
 
 def parse(data):

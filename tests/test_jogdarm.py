@@ -3,7 +3,7 @@ import re
 
 import pytest
 
-from a465 import jogd
+from a465 import calfile, jogd
 from a465.jogd import JogdArm, command_bytes, speed_for
 from a465.sim import RobotError
 
@@ -45,7 +45,7 @@ class FakeController:
         self.deaf_until = 0.0
         self.no_restart = False           # ... and jogd printed `-` but never started again
         self.joints = [10.0, -20.0, 30.0, 40.0, -50.0, 60.0]
-        self.counts = [round(a * k) for a, k in zip(self.joints, CPD)]
+        self.counts = calfile.degrees_to_counts(self.joints)
         self.move = None                 # (axis, sign, speed)
         self.last_cmd = 0.0
         self.closed = False
@@ -71,7 +71,7 @@ class FakeController:
     def set_joints(self, angles):
         """What the next `p` reports (and `w2`)."""
         self.joints = [float(a) for a in angles]
-        self.counts = [round(a * k) for a, k in zip(self.joints, CPD)]
+        self.counts = calfile.degrees_to_counts(self.joints)
 
     # ---- the port
     def put(self, data, after=0.0):
@@ -105,7 +105,7 @@ class FakeController:
         if self.gt and self.gt_end is not None and self.clock() >= self.gt_end:
             letter, nums, _ = self.gt
             if letter == "G":
-                self.set_joints([c / k for c, k in zip(nums, CPD)])
+                self.set_joints(calfile.counts_to_degrees(nums))
             self.gt, self.gt_end = None, None
             self.put(b"-\r\n")
             return
@@ -622,8 +622,8 @@ def test_stopped_at_line_with_live_position(rig):
     rig.run(1.0, [0] * 6)
     assert said(rig, "stopped at")
     line = said(rig, "stopped at")[-1]
-    assert f"J1 {1000 / CPD[0]:8.2f}" in line and f"J3 {-3000 / CPD[2]:8.2f}" in line
-    assert rig.arm.joints == pytest.approx([c / k for c, k in zip(rig.port.counts, CPD)])
+    assert f"J1 {1000 / CPD[0]:8.2f}" in line and f"J3 {calfile.counts_to_degrees(rig.port.counts)[2]:8.2f}" in line
+    assert rig.arm.joints == pytest.approx(calfile.counts_to_degrees(rig.port.counts))
 
 
 def test_change_of_joint_stops_first(rig):
@@ -1761,7 +1761,7 @@ TARGET = [20.0, -10.0, 40.0, 30.0, -40.0, 50.0]                   # inside the l
 def teach(rig, **kw):
     """An arm with a pose store (so on jogd-c), pose A saved at TARGET, and a fresh position."""
     store = PoseStore(str(rig.tmp / "poses.json"))
-    store.save("A", TARGET, [round(a * k) for a, k in zip(TARGET, CPD)])
+    store.save("A", TARGET, calfile.degrees_to_counts(TARGET))
     arm = rig.build(poses=store, **kw)
     rig.run(0.6)
     return arm, store
@@ -1834,7 +1834,7 @@ def test_go_to_start_line_keepalive_and_state(rig):
     arm, _ = teach(rig)
     t = rig.clock()
     hold(rig, 0.6)
-    counts = [round(a * k) for a, k in zip(TARGET, CPD)]
+    counts = calfile.degrees_to_counts(TARGET)
     expected = ("G " + " ".join(str(c) for c in counts) + " 10\r").encode()
     assert rig.port.gt_lines == [expected] and [d for d in writes_of(rig, t) if d.startswith(b"G")] == [expected]
     gs = [at for at, d in rig.port.sent(t) if d == b"g"]

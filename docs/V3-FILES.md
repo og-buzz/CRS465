@@ -58,8 +58,9 @@ flags (1 in all samples), check byte, chosen so the 36 bytes sum to zero modulo 
 the samples satisfies it; the loader here refuses a file where one does not). Kind 5 variables hold
 class 1 elements, kind 4 class 2 (LIB func_04ec, `loc_class_set`).
 
-- Precision: words 1..8 are signed motor counts; the first six are the arm joints. Degrees are
-  counts divided by `COUNTS_PER_DEGREE` in `a465/calfile.py`.
+- Precision: words 1..8 are signed motor counts; the first six are the arm joints. Degrees come from
+  `counts_to_degrees` in `a465/calfile.py`: counts divided by `COUNTS_PER_DEGREE`, and joint 3 plus
+  one hundredth of joint 2's angle (since 2026-11-28).
 - Cartesian: words 1..6 are floats x, y, z, yaw, pitch, roll (naming from the task brief and
   repo notes, not from this library). Words 7 and 8 are also stored.
 

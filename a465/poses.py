@@ -15,7 +15,7 @@ import re
 import tempfile
 import threading
 
-from . import model
+from . import calfile, model
 
 DEFAULT_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "poses.json")
 NAME_RE = re.compile(r"[A-Za-z0-9 _-]{1,24}")
@@ -47,6 +47,14 @@ def _valid_pose(p):
                      or (len(p["world_hundredths"]) == 6 and all(isinstance(v, int) for v in p["world_hundredths"]))))
     except (KeyError, TypeError):
         return False
+
+
+def _model_fields(joints):
+    """x, y, z, yaw, pitch, roll of a pose from its joint angles (the model's tool point), rounded as saved."""
+    point, rot, _, _ = model.forward([float(a) for a in joints])
+    yaw, pitch, roll = model.yaw_pitch_roll(rot)
+    return {"x": round(float(point[0]), 2), "y": round(float(point[1]), 2), "z": round(float(point[2]), 2),
+            "yaw": round(float(yaw), 2), "pitch": round(float(pitch), 2), "roll": round(float(roll), 2)}
 
 
 def _copy(pose):
@@ -83,7 +91,16 @@ class PoseStore:
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as err:
             self._set_aside(err)
             return
-        self._poses, self._selected = [_copy(p) for p in poses], selected
+        self._poses, self._selected = [self._rederived(_copy(p)) for p in poses], selected
+
+    @staticmethod
+    def _rederived(pose):
+        """Files saved before 2026-11-28 hold joints without joint 3's coupling to joint 2 (calfile.counts_to_degrees). The counts
+        are what the arm goes to, so joints and the model's x, y, z, yaw, pitch, roll are recomputed from them, in memory only:
+        loading does not rewrite the file. world_hundredths and world_source are not touched."""
+        pose["joints"] = [round(a, 4) for a in calfile.counts_to_degrees(pose["counts"])]
+        pose.update(_model_fields(pose["joints"]))
+        return pose
 
     def _set_aside(self, err):
         bad = f"{self.path}.bad-{self._clock().strftime('%Y%m%d-%H%M%S')}"
@@ -178,11 +195,8 @@ class PoseStore:
             raise PoseError("a pose needs six joint angles and six motor counts")
         with self._lock:
             name = self.next_free_name() if name is None or not str(name).strip() else check_name(name)
-            point, rot, _, _ = model.forward([float(a) for a in joints])
-            yaw, pitch, roll = model.yaw_pitch_roll(rot)
             pose = {"name": name, "joints": [round(float(a), 4) for a in joints], "counts": [int(c) for c in counts],
-                    "x": round(float(point[0]), 2), "y": round(float(point[1]), 2), "z": round(float(point[2]), 2),
-                    "yaw": round(float(yaw), 2), "pitch": round(float(pitch), 2), "roll": round(float(roll), 2),
+                    **_model_fields(joints),
                     "saved": self._clock().isoformat(timespec="seconds"),
                     "world_hundredths": [int(v) for v in world] if world is not None else None,
                     "world_source": "controller" if world is not None else "model"}

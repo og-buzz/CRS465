@@ -2,7 +2,7 @@
 (a465/r3vm.py), with the console bytes and the output lines moving on the tests' FakeClock."""
 import pytest
 
-from a465 import home, jogprog, jogtest, r3vm
+from a465 import calfile, home, jogprog, jogtest, r3vm
 from fake_acid import FakeClock
 
 IMAGE = jogprog.build()
@@ -94,7 +94,7 @@ class FakeController:
         if b == b"p":                       # the fake answers `p` itself (the interpreter has no location data)
             self.p_count += 1
             pos = [self._pos(j, self._target()) for j in range(1, 7)]
-            counts = [round(x * SAMPLE_CPD[j]) for j, x in zip(range(1, 7), pos)]
+            counts = calfile.degrees_to_counts(pos)
             self._put(("P " + " ".join(str(c) for c in counts)).encode() + self.nl, self.p_delay)
             return
         self.to_jogd += b
@@ -980,7 +980,7 @@ class CartController(FakeController):
             self._put(b)
         if b == b"p":
             self.p_count += 1
-            counts = [round(x * SAMPLE_CPD[j]) for j, x in zip(range(1, 7), self._pose(self.clock()))]
+            counts = calfile.degrees_to_counts(self._pose(self.clock()))
             self._put(("P " + " ".join(str(c) for c in counts)).encode() + self.nl, self.p_delay)
             return
         ch = b.decode("latin-1")

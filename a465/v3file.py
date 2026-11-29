@@ -24,7 +24,7 @@ import math
 import struct
 from dataclasses import dataclass, field
 
-from .calfile import COUNTS_PER_DEGREE
+from .calfile import counts_to_degrees, degrees_to_counts
 
 MAGIC = 0xDA1A10AE
 KIND_NAMES = {1: "int", 2: "float", 3: "string", 4: "ploc", 5: "cloc", 6: "gloc"}
@@ -98,7 +98,7 @@ class Location:
         """Six joint angles in degrees from the motor counts, or None if not a precision location."""
         if not self.is_precision:
             return None
-        return tuple(c / k for c, k in zip(self.counts()[:6], COUNTS_PER_DEGREE))
+        return tuple(counts_to_degrees(self.counts()[:6]))
 
     @property
     def unknown(self):
@@ -249,7 +249,7 @@ class Variable:
         """Six joint angles in degrees (rounded to whole motor counts)."""
         if len(degrees) != 6 or not all(math.isfinite(v) for v in degrees):
             raise V3Error("a precision location needs six finite joint angles in degrees")
-        self.set_counts(k, [round(d * c) for d, c in zip(degrees, COUNTS_PER_DEGREE)], machine)
+        self.set_counts(k, degrees_to_counts(degrees), machine)
 
     def summary(self):
         if self.count == 1 and not self.dims:

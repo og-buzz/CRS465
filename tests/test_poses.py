@@ -5,12 +5,12 @@ import os
 
 import pytest
 
-from a465 import model, poses
+from a465 import calfile, model, poses
 from a465.poses import PoseActions, PoseError, PoseStore
 from a465.sim import RobotError
 
-J = [10.0, -20.0, 30.0, 40.0, -50.0, 60.0]
 C = [2778, 5556, -8333, -5611, 6944, -8417]
+J = [round(a, 4) for a in calfile.counts_to_degrees(C)]     # joints as the store re-derives them from the counts at load
 
 
 @pytest.fixture
@@ -201,3 +201,21 @@ def test_actions_have_exactly_the_agreed_methods_and_turn_refusals_into_value_er
             call()
     actions.delete("B")
     assert actions.list_poses()[0]["name"] == "Home" and len(actions.list_poses()) == 1
+
+
+def test_an_old_pose_is_rederived_from_its_counts_at_load_without_rewriting_the_file(path):
+    from a465 import calfile
+    counts = [22296, -15012, 18086, 348, 7075, 4923]
+    old = {"name": "P1", "joints": [80.2, -54.0455, -65.1091, 2.48, -50.9, 35.1], "counts": counts,
+           "x": 95.21, "y": 539.86, "z": 273.52, "yaw": 1.0, "pitch": 2.0, "roll": 3.0, "saved": "2026-11-27T12:00:00",
+           "world_hundredths": [9481, 53770, 27047, 1, 2, 3], "world_source": "controller"}
+    text = json.dumps({"selected": "P1", "poses": [old]})
+    with open(path, "w") as f:
+        f.write(text)
+    p = PoseStore(path).get("P1")
+    assert p["joints"][2] == pytest.approx(18086 / -277.78 + (-15012 / 277.78) / 100, abs=1e-4)
+    assert (p["x"] - 94.81) ** 2 + (p["y"] - 537.70) ** 2 + (p["z"] - 270.47) ** 2 < 0.5 ** 2
+    assert p["world_hundredths"] == old["world_hundredths"] and p["world_source"] == "controller"
+    assert p["counts"] == counts
+    with open(path) as f:
+        assert f.read() == text

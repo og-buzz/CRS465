@@ -215,7 +215,7 @@ def speed_for(deflection, full):
 
 
 def counts_to_angles(counts):
-    return [c / k for c, k in zip(counts, COUNTS_PER_DEGREE)]
+    return calfile.counts_to_degrees(counts)
 
 
 def goto_bytes(pose, straight, speed):

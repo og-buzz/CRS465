@@ -109,7 +109,7 @@ import re
 
 import numpy as np
 
-from . import aci, console, home, homezc, model
+from . import aci, calfile, console, home, homezc, model
 
 READY_WAIT_S = 10.0
 BUTTON_WAIT_S = homezc.BUTTON_WAIT_S
@@ -357,10 +357,11 @@ class JogTest:
         return got
 
     def degrees(self, counts):
-        return counts[self.joint - 1] / COUNTS_PER_DEGREE[self.joint]
+        """The tested joint's angle as the controller reports it (joint 3 includes a hundredth of joint 2's angle)."""
+        return calfile.counts_to_degrees(counts)[self.joint - 1]
 
     def degrees6(self, counts):
-        return [c / COUNTS_PER_DEGREE[i + 1] for i, c in enumerate(counts)]
+        return calfile.counts_to_degrees(counts)
 
     def check_limits(self, counts):
         """Modes 3/4, on every sample: the model's tool point and each joint against the first sample."""

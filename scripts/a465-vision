@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Vision helpers that need no calibration. Never touches the serial port or the arm; the only network use
+is reading the camera's snapshot.
+
+    a465-vision smoke [--url URL] [--file F] [--save F]   find ArUco markers and the ChArUco board, report size and sharpness
+    a465-vision crops [--url URL] [--file F] [--out DIR] [--zoom Z] [--crop NAME=x0,y0,x1,y1 ...] [--rotate DEG]
+                                          save an upright snapshot and enlarged crops (wrist, J6 marks) for the operator
+
+Crop boxes are fractions of the picture (0..1, origin top left). The defaults are guesses; look at the
+saved *_full.jpg and give real boxes.
+"""
+import argparse
+import os
+import sys
+import time
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+
+from a465 import camcal, vision  # noqa: E402
+
+
+def load(a):
+    if a.file:
+        return vision.decode(open(a.file, "rb").read())
+    return vision.decode(vision.fetch(a.url))
+
+
+def cmd_smoke(a):
+    img = load(a)
+    r = vision.smoke(img, a.dictionary)
+    print("size %dx%d, sharpness %.0f" % (*r["size"], r["sharpness"]))
+    if r["size_warning"]:
+        print("WARNING: " + r["size_warning"])
+    print("ArUco markers (%s): %s" % (a.dictionary, r["marker_ids"] or "none"))
+    print("ChArUco board corners: %d" % r["board_corners"])
+    if a.save:
+        import cv2
+        cv2.imwrite(a.save, vision.annotate(img, r))
+        print("annotated picture:", a.save)
+    return 0 if not r["size_warning"] else 2
+
+
+def cmd_crops(a):
+    img = vision.make_upright(load(a), a.rotate)
+    crops = dict(vision.parse_crop(c) for c in a.crop) if a.crop else vision.DEFAULT_CROPS
+    for p in vision.save_set(img, a.out, time.strftime("%Y%m%d_%H%M%S"), crops, a.zoom):
+        print(p)
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for name, fn in (("smoke", cmd_smoke), ("crops", cmd_crops)):
+        s = sub.add_parser(name)
+        s.add_argument("--url", default=camcal.CAMERA_URL)
+        s.add_argument("--file", help="use this picture instead of fetching one")
+        s.set_defaults(fn=fn)
+        if name == "smoke":
+            s.add_argument("--dictionary", default="DICT_5X5_100")
+            s.add_argument("--save", help="write the picture with markers outlined")
+        else:
+            s.add_argument("--out", default="docs/camera/operator")
+            s.add_argument("--zoom", type=float, default=3.0)
+            s.add_argument("--crop", action="append", help="NAME=x0,y0,x1,y1, fractions; repeatable")
+            s.add_argument("--rotate", type=int, default=0, choices=(0, 90, 180, 270),
+                           help="extra clockwise turn; 0 because the camera service already rotates")
+    a = ap.parse_args()
+    try:
+        return a.fn(a)
+    except (OSError, ValueError) as e:
+        print("error:", e)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

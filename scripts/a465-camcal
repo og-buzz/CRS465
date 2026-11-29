@@ -49,6 +49,7 @@ def cmd_grab(a):
     nums = [int(os.path.basename(p)[5:-4]) for p in existing if os.path.basename(p)[5:-4].isdigit()]
     n = max(nums, default=0)
     found_total = 0
+    warned = False
     for p in existing:                      # take earlier pictures in this directory into the coverage
         img = camcal.read_image(p)
         if cov is None:
@@ -91,6 +92,10 @@ def cmd_grab(a):
             continue
         if cov is None:
             cov = camcal.Coverage((img.shape[1], img.shape[0]))
+        warn = camcal.size_warning((img.shape[1], img.shape[0]))
+        if warn and not warned:
+            warned = True
+            print("WARNING: " + warn)
         if (img.shape[1], img.shape[0]) != cov.size:
             print("WARNING: %s is %dx%d, earlier pictures %dx%d" % (path, img.shape[1], img.shape[0], *cov.size))
         c, ids = camcal.detect_board(img, params)

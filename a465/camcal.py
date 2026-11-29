@@ -47,6 +47,21 @@ DEFAULT_BOARD = {"squares_x": 7, "squares_y": 9, "square_mm": 25.0, "marker_mm":
 DEFAULT_MARKER = {"marker_id": 90, "marker_mm": 60.0, "dictionary": "DICT_5X5_100"}
 LETTER_MM = (215.9, 279.4)
 CAMERA_URL = "http://192.168.1.96:8080/snapshot.jpg"
+# Since 2026-11-27 the camera service turns the picture 90 degrees clockwise (CAM_ROTATE=90 in
+# /etc/bench-vision.env on the Jetson): arm upright, 1080 wide x 1920 tall. Every lens and robot picture
+# must come from the same setting; a lens file made at 1920x1080 does not fit these pictures.
+EXPECTED_SIZE = (1080, 1920)        # (width, height) of the served snapshot
+
+
+def size_warning(size):
+    """None if `size` (width, height) is the served shape, else a sentence saying what is odd."""
+    size = (int(size[0]), int(size[1]))
+    if size == EXPECTED_SIZE:
+        return None
+    if size == EXPECTED_SIZE[::-1]:
+        return ("picture is %dx%d (landscape); the camera is expected to serve %dx%d, so CAM_ROTATE on the "
+                "Jetson is off or has been changed" % (size + EXPECTED_SIZE))
+    return "picture is %dx%d, expected %dx%d" % (size + EXPECTED_SIZE)
 CAMERA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "camera")
 
 

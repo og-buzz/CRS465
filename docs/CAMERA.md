@@ -7,8 +7,19 @@ real camera yet (see "Not done yet").
 
 A Sony IMX477 on an NVIDIA Jetson (host `manhatten`, 192.168.1.96), fixed in the cell, looking at the
 arm and bench through a wide lens with clear barrel distortion. The service on the Jetson serves a
-1920x1080 JPEG at `http://192.168.1.96:8080/snapshot.jpg` and an MJPEG stream at `/stream.mjpg`.
-A snapshot fetched on 2026-11-25 shows the arm from the front-left at close range, the bench top
+JPEG at `http://192.168.1.96:8080/snapshot.jpg` and an MJPEG stream at `/stream.mjpg`.
+
+**Picture shape changed on 2026-11-27.** The camera was re-aimed and turned on its side. The service
+(`bench-vision`, setting `CAM_ROTATE=90` in `/etc/bench-vision.env` on the Jetson) now turns the picture 90 degrees
+clockwise before encoding, so snapshot and stream are **1080 wide x 1920 tall** with the arm upright
+(base at the bottom, gripper at the top). Before that they were 1920x1080 with the base at the right.
+All pixel numbers, the `Coverage` grid and the lens file are tied to one shape: everything in this
+document means the 1080x1920 picture, and a `lens.json` made from 1920x1080 pictures (there is none)
+would be refused for these. If `CAM_ROTATE` is ever changed back, both calibration steps start over.
+`a465-camcal grab` warns when a picture is not 1080x1920. The tools take the size from the pictures
+themselves, so nothing else in the code assumes a shape.
+The description of the scene below is from the older landscape snapshot of 2026-11-25 and is out of
+date for the new aim. That snapshot showed the arm from the front-left at close range, the bench top
 and vise below it, and the shelves and wall behind. The code is `a465/camcal.py`; the command is
 `scripts/a465-camcal`. OpenCV 4.10.0 with the aruco module and numpy 2.3.5 were already installed
 on the dev box (checked 2026-11-25); nothing was installed. The board pages are made with Pillow
@@ -55,15 +66,16 @@ Thresholds (set in `a465/camcal.py`; they are my choice, not measured on this ca
 - at least 10 usable pictures, each with at least 12 board corners found: fewer leaves the five
   distortion terms poorly determined;
 - RMS reprojection error at most 1.0 px (refused above); at most 0.5 px is expected from a good set
-  and 0.5 to 1.0 is flagged as acceptable but worth a look; with 1920x1080 pictures and a sharp print,
+  and 0.5 to 1.0 is flagged as acceptable but worth a look; with 1080x1920 pictures and a sharp print,
   well under 0.5 px should be reachable (an expectation, not yet measured);
 - any single picture above 2.5 px is named as an outlier (blur, a bent board): delete it and rerun;
 - coverage: the board's corner hulls over all pictures must cover at least 55% of the frame and at least
   20% of each of the four corner boxes (each 20% x 20% of the frame). A low RMS from pictures that
   all sit in the middle says nothing about the edges, which is why coverage is a refusal.
 
-The model is OpenCV's standard five terms (k1, k2, p1, p2, k3) with the pinhole matrix, at 1920x1080.
-A picture of any other size is refused by the later steps.
+The model is OpenCV's standard five terms (k1, k2, p1, p2, k3) with the pinhole matrix, at the served picture size.
+A picture of any other size (including the old 1920x1080 shape) is refused by the later steps. The model is
+fitted to the 1080x1920 portrait picture.
 
 ## Step 2: camera to robot
 
@@ -129,6 +141,20 @@ What the operator does (with the arm under its own control, at least two people 
 5. Run `robot`; look at the per-sample residuals. A single sample far above the rest is a mismatched
    pose or a blurred picture: remove it and rerun.
 
+## Checks that need no calibration
+
+`scripts/a465-vision` (code in `a465/vision.py`, tests in `tests/test_vision.py`) never touches the arm:
+
+    scripts/a465-vision smoke --save /tmp/marks.jpg    # fetch a snapshot; report size, sharpness, ArUco ids, ChArUco corners
+    scripts/a465-vision crops --out docs/camera/operator   # save an upright full picture and enlarged crops (wrist, j6)
+
+`smoke` says whether the picture has the expected 1080x1920 shape (exit status 2 if not), how sharp it is
+(variance of the Laplacian; compare like with like, the lens focus is manual) and which markers it sees. `crops` writes
+`<time>_full.jpg` and one enlarged (default 3x) JPEG per crop box for the operator to look at the wrist and the J6
+zero marks. The crop boxes are fractions of the picture; the built-in `wrist` and `j6` boxes are guesses (top of
+the frame), so look at `_full.jpg` and pass real ones: `--crop j6=0.3,0.02,0.6,0.12`. Status 2026-11-27: tested on
+synthetic pictures only; the camera was not delivering frames when this was written.
+
 ## Using it
 
     scripts/a465-camcal project --point 300 0 20                 # world mm to pixel
@@ -168,4 +194,4 @@ It refuses a plane behind the camera or a ray parallel to the plane. In code: `c
 - The pixel-error thresholds are chosen from experience and the synthetic runs, not yet from the real camera.
 - Locating parts on the bench from the camera is not started. It needs both files.
 - `grab` and the whole pipeline have not been run against the real snapshot service beyond one fetch of
-  the image used to write this.
+  the (landscape) image used to write this; none yet against the rotated 1080x1920 picture.

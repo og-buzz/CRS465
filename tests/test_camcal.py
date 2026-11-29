@@ -270,3 +270,22 @@ def test_projection_errors():
         camcal.world_to_pixel([[3000.0, 0, 400]], t_wc, K, DIST)
     with pytest.raises(camcal.CalibrationError):
         camcal.pixel_to_world_plane([[480, 270]], 5000.0, t_wc, K, DIST)
+
+
+def test_served_shape_is_portrait_and_warns_otherwise():
+    assert camcal.size_warning((1080, 1920)) is None
+    assert "landscape" in camcal.size_warning((1920, 1080))
+    assert "expected 1080x1920" in camcal.size_warning((640, 480))
+
+
+def test_lens_fit_on_portrait_pictures(lens_detections):
+    """The service now serves portrait pictures: turn the synthetic set 90 degrees clockwise and the lens
+    step must still run on the 540x960 result (the fit itself is the same camera turned on its side)."""
+    dets = []
+    for i, (rv, tv) in enumerate(board_poses()):
+        img = cv2.rotate(cv2.GaussianBlur(render_board(rv, tv), (3, 3), 0.7), cv2.ROTATE_90_CLOCKWISE)
+        c, ids = camcal.detect_board(img, BOARD)
+        dets.append(("p%02d" % i, c, ids))
+    res = camcal.calibrate_lens(dets, (H, W), None)
+    assert res["image_size"] == [H, W]
+    assert res["rms_px"] < 1.0 and res["good"]

@@ -104,5 +104,11 @@ Vendor manuals are not committed. `scripts/fetch-manuals.sh` downloads them from
 
 ## Licence
 
-No licence file has been added yet, so no permission to reuse the code is granted. The files in
-`vendor/crs/` belong to CRS Robotics and are not covered by any licence of this project.
+[PolyForm Noncommercial License 1.0.0](LICENSE.md). In short: free to use, change and share for
+hobby projects, personal study, research and other noncommercial purposes; not for making money.
+Read the licence for the exact terms.
+
+Required Notice: Copyright 2026 og-buzz (https://github.com/og-buzz/CRS465)
+
+The files in `vendor/crs/` and the copies of the controller's own files in `controller/backup-2026-11-23/`
+belong to CRS Robotics and are not covered by this licence.

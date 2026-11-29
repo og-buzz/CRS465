@@ -7,3 +7,7 @@ __pycache__/
 # The controller's own programs, copied off it for study: the maker's code, not ours to publish
 sessions/controller-files/
 sessions/controller-strings/
+
+# New session logs written by the tools at run time stay local; the historical ones are in notes/sessions/
+sessions/*
+!sessions/README.md

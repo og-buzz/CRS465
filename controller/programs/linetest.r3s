@@ -1,0 +1,955 @@
+; linetest: one straight move or one continuous path, timed. Built by a465/lineprog.py; see its docstring.
+.build 0x6b0ab1e0
+.entry main
+.lib syslib 2 0x377a8993 0x0a0d4875 5
+.lib robotlib 3 0x377a899b 0xae952686 2
+.equ P_MS 50
+.equ CHECK_MS 200
+.equ POLL_WAIT_MS 10
+
+.data
+s_bad:      string "{}: invalid command line arguments.\n"
+s_usage:    string "Usage: {} s|c dx dy dz count speed linspd limit_ms\n"
+s_s:        string "s"
+s_c:        string "c"
+f_m:        string "M {} {} {} {} {}\n"
+f_p:        string "P {} {} {} {} {} {} {}\n"
+f_e:        string "E {} {}\n"
+f_i:        string "I {} {} {} {} {} {} {} {}\n"
+f_w:        string "W {} {} {} {} {} {}\n"
+f_l:        string "L {}\n"
+s_done:     string "done\n"
+n_ctl_get:         string "ctl_get"
+n_ctl_rel:         string "ctl_rel"
+n_pos_get:         string "pos_get"
+n_halt:            string "halt"
+n_linspd_get:      string "linspd_get"
+n_linspd_set:      string "linspd_set"
+n_moves:           string "moves"
+n_cpath:           string "cpath"
+n_finish:          string "finish"
+n_robotisfinished: string "robotisfinished"
+n_online:          string "online"
+n_speed_get:       string "speed_get"
+n_speed_set:       string "speed_set"
+n_here:            string "here"
+kind:       word 0              ; 1 s, 2 c
+dx:         word 0
+dy:         word 0
+dz:         word 0
+count:      word 0
+speed:      word 0
+linspd:     word 0
+limit:      word 0
+fdv:        zeros 3             ; dx, dy, dz as floats
+saved:      word 0              ; speed_get()
+savedlin:   word 0              ; linspd_get(): a float word
+linf:       word 0              ; linspd as a float word, for linspd_set
+tmpint:     word 0
+t0:         word 0, 0           ; mtime() at the start
+tm:         word 0, 0
+tcall:      word 0
+tlastp:     word -100000
+tlastc:     word -100000
+tpoll:      word 0
+mindex:     word 0
+havectl:    word 0
+haveonline: word 0
+havespeed:  word 0
+havelin:    word 0
+sloc:       zeros 9             ; the start: here()
+sf:         zeros 8             ; its eight floats
+tf:         zeros 8             ; the floats of the target being made
+wloc:       zeros 9             ; here() for W lines
+wf:         zeros 8
+locs:       zeros 576            ; the targets, 9 words each
+trig:       zeros 32            ; cpath's trigger table: 16 rows of {index, setting}, all 0
+ploc:       zeros 9             ; pos_get(1) for P lines
+pint1:      word 0
+pint2:      word 0
+pint3:      word 0
+pint4:      word 0
+pint5:      word 0
+pint6:      word 0
+            zeros 2
+
+.code
+main:
+    enter 24
+    pushleag t0
+    pushi 1
+    builtinx mtime
+    pushi 0                         ; ---- linetest kind dx dy dz count speed linspd limit_ms
+    builtin argc
+    pop L6
+    eqc L5, L6, 9
+    if L5, a_kind
+    pushi 0
+    call usage
+a_kind:
+    pushi 1
+    pushi 1
+    builtin argv
+    pop L7
+    ldi L8, 0
+    leag L5, s_s
+    streq L4, L7, L5
+    ifnot L4, a_not_s
+    ldi L8, 1
+a_not_s:
+    leag L5, s_c
+    streq L4, L7, L5
+    ifnot L4, a_not_c
+    ldi L8, 2
+a_not_c:
+    if L8, a_kind_ok
+    pushi 0
+    call usage
+a_kind_ok:
+    putg L8, kind
+    pushi 2
+    pushi 1
+    call iarg
+    pop L6
+    putg L6, dx
+    pushi 3
+    pushi 1
+    call iarg
+    pop L6
+    putg L6, dy
+    pushi 4
+    pushi 1
+    call iarg
+    pop L6
+    putg L6, dz
+    pushi 5
+    pushi 1
+    call iarg
+    pop L6
+    putg L6, count
+    pushi 6
+    pushi 1
+    call iarg
+    pop L6
+    putg L6, speed
+    pushi 7
+    pushi 1
+    call iarg
+    pop L6
+    putg L6, linspd
+    pushi 8
+    pushi 1
+    call iarg
+    pop L6
+    putg L6, limit
+    getg L6, dx                     ; ---- limits, before anything is called
+    ldi L3, -200
+    lt L4, L6, L3
+    if L4, a_bad
+    ldi L3, 200
+    gt L4, L6, L3
+    if L4, a_bad
+    getg L6, dy
+    ldi L3, -200
+    lt L4, L6, L3
+    if L4, a_bad
+    ldi L3, 200
+    gt L4, L6, L3
+    if L4, a_bad
+    getg L6, dz
+    ldi L3, -200
+    lt L4, L6, L3
+    if L4, a_bad
+    ldi L3, 200
+    gt L4, L6, L3
+    if L4, a_bad
+    getg L6, dx                     ; the length: 0 < dx^2 + dy^2 + dz^2 <= 200^2
+    mul L5, L6, L6
+    getg L6, dy
+    mul L6, L6, L6
+    add L5, L5, L6
+    getg L6, dz
+    mul L6, L6, L6
+    add L5, L5, L6
+    ifnot L5, a_bad
+    ldlit L3, 40000
+    gt L4, L5, L3
+    if L4, a_bad
+    getg L6, count
+    getg L5, kind
+    eqc L4, L5, 1
+    ifnot L4, a_count_c
+    eqc L4, L6, 1                   ; s: exactly one move
+    ifnot L4, a_bad
+    goto a_count_ok
+a_count_c:
+    ltc L4, L6, 2
+    if L4, a_bad
+    gtc L4, L6, 64
+    if L4, a_bad
+a_count_ok:
+    getg L6, speed
+    ltc L4, L6, 1
+    if L4, a_bad
+    gtc L4, L6, 10
+    if L4, a_bad
+    getg L6, linspd
+    ifnot L6, a_lin_ok              ; 0: leave alone
+    ltc L4, L6, 10
+    if L4, a_bad
+    ldi L3, 1016
+    gt L4, L6, L3
+    if L4, a_bad
+a_lin_ok:
+    getg L6, limit
+    ldi L3, 1000
+    lt L4, L6, L3
+    if L4, a_bad
+    ldlit L3, 60000
+    gt L4, L6, L3
+    if L4, a_bad
+    goto a_info
+a_bad:
+    pushi 0
+    call usage
+a_info:
+    getg L6, limit
+    push L6 tag 1
+    getg L6, linspd
+    push L6 tag 1
+    getg L6, speed
+    push L6 tag 1
+    getg L6, count
+    push L6 tag 1
+    getg L6, dz
+    push L6 tag 1
+    getg L6, dy
+    push L6 tag 1
+    getg L6, dx
+    push L6 tag 1
+    push L7 tag 19
+    pushi 8
+    pushleag f_i
+    pushi 18
+    builtinx printf
+    ldi L9, 0                       ; the vector as floats
+fv_loop:
+    leag L7, dx
+    ldx L6, L7, L9
+    itof L6, L6
+    leag L7, fdv
+    stx L6, L7, L9
+    addc L9, L9, 1
+    ltc L5, L9, 3
+    if L5, fv_loop
+    pushi 0
+    call pre
+    pushi 0
+    libcall robotlib:0x02      ; ctl_get
+    pop L5
+    push L5
+    pushleag n_ctl_get
+    pushi 2
+    call mline
+    pop L5
+    ltc L4, L5, 0
+    ifnot L4, ok1
+    push L5
+    pushi 1
+    call fail
+ok1:
+    ldi L6, 1
+    putg L6, havectl
+    pushi 0
+    call pre
+    pushleag saved
+    pushi 1
+    libcall robotlib:0x43      ; speed_get
+    pop L5
+    push L5
+    pushleag n_speed_get
+    pushi 2
+    call mline
+    pop L5
+    ltc L4, L5, 0
+    ifnot L4, ok2
+    push L5
+    pushi 1
+    call fail
+ok2:
+    ldi L6, 1
+    putg L6, havespeed
+    pushi 0
+    call pre
+    getg L6, speed
+    push L6
+    pushi 1
+    libcall robotlib:0x44      ; speed_set
+    pop L5
+    push L5
+    pushleag n_speed_set
+    pushi 2
+    call mline
+    pop L5
+    ltc L4, L5, 0
+    ifnot L4, ok3
+    push L5
+    pushi 1
+    call fail
+ok3:
+    getg L6, linspd
+    ifnot L6, no_lin
+    pushi 0
+    call pre
+    pushleag savedlin
+    pushi 1
+    libcall robotlib:0x26      ; linspd_get
+    pop L5
+    push L5
+    pushleag n_linspd_get
+    pushi 2
+    call mline
+    pop L5
+    ltc L4, L5, 0
+    ifnot L4, ok4
+    push L5
+    pushi 1
+    call fail
+ok4:
+    ldi L6, 1
+    putg L6, havelin
+    pushi 0
+    call lprint
+    getg L6, linspd
+    itof L6, L6
+    putg L6, linf
+    pushi 0
+    call pre
+    pushleag linf
+    pushi 1
+    libcall robotlib:0x27      ; linspd_set
+    pop L5
+    push L5
+    pushleag n_linspd_set
+    pushi 2
+    call mline
+    pop L5
+    ltc L4, L5, 0
+    ifnot L4, ok5
+    push L5
+    pushi 1
+    call fail
+ok5:
+no_lin:
+    pushi 0                         ; ---- the start (W line), the targets
+    call wpose
+    leag L7, sloc
+    leag L6, wloc
+    ldi L5, 9
+    memcopy L7, L6, L5
+    pushleag sf
+    pushleag sloc
+    pushi 2
+    builtin loc_cdata_get
+    ldi L8, 1
+bl_loop:
+    getg L6, count
+    gt L5, L8, L6
+    if L5, bl_done
+    leag L7, tf
+    leag L6, sf
+    ldi L5, 8
+    memcopy L7, L6, L5
+    itof L9, L8                     ; k
+    getg L6, count
+    itof L10, L6
+    ldi L3, 0
+bl_ax:                              ; x, y, z: start + d x k / count
+    leag L4, fdv
+    ldx L6, L4, L3
+    fmul L6, L6, L9
+    fdiv L6, L6, L10
+    leag L4, sf
+    ldx L5, L4, L3
+    fadd L6, L6, L5
+    leag L4, tf
+    stx L6, L4, L3
+    addc L3, L3, 1
+    ltc L5, L3, 3
+    if L5, bl_ax
+    leag L7, locs                   ; &locs[k - 1]
+    subc L5, L8, 1
+    mulc L5, L5, 9
+    add L7, L7, L5
+    leag L6, sloc
+    ldi L5, 9
+    memcopy L7, L6, L5              ; the start, header and all ...
+    pushleag tf
+    push L7
+    pushi 2
+    builtin loc_cdata_set           ; ... with x, y, z changed (words 4..8 as here() gave them) ...
+    push L7
+    pushi 1
+    builtin loc_re_check            ; ... and its check byte made good
+    addc L8, L8, 1
+    goto bl_loop
+bl_done:
+    pushi 0
+    call pre
+    pushi 1
+    pushi 1
+    libcall robotlib:0x3f      ; online
+    pop L5
+    push L5
+    pushleag n_online
+    pushi 2
+    call mline
+    pop L5
+    ltc L4, L5, 0
+    ifnot L4, ok6
+    push L5
+    pushi 1
+    call fail
+ok6:
+    ldi L6, 1
+    putg L6, haveonline
+    pushi 1
+    pushi 1
+    call psample
+    pop L5
+    ltc L4, L5, 0
+    ifnot L4, mv_begin
+    push L5
+    pushi 1
+    call fail
+mv_begin:
+    getg L6, kind
+    eqc L5, L6, 2
+    if L5, mv_path
+    getg9 L20, locs                 ; s: moves(locs[0]), by value
+    pushi 0
+    call pre
+    push9 L20
+    pushi 9
+    libcall robotlib:0x2d      ; moves
+    pop L5
+    push L5
+    pushleag n_moves
+    pushi 2
+    call mline
+    pop L5
+    ltc L4, L5, 0
+    ifnot L4, ok7
+    push L5
+    pushi 1
+    call fail
+ok7:
+    goto mv_after
+mv_path:                            ; c: one continuous path
+    pushi 0
+    call pre
+    pushleag trig
+    getg L6, count
+    subc L6, L6, 1
+    push L6
+    pushi 0
+    pushleag locs
+    pushi 4
+    libcall robotlib:0x39      ; cpath
+    pop L5
+    push L5
+    pushleag n_cpath
+    pushi 2
+    call mline
+    pop L5
+    ltc L4, L5, 0
+    ifnot L4, ok8
+    push L5
+    pushi 1
+    call fail
+ok8:
+mv_after:
+    pushi 0
+    pushi 1
+    call psample
+    pop L5
+    ltc L4, L5, 0
+    ifnot L4, poll_begin
+    push L5
+    pushi 1
+    call fail
+poll_begin:                         ; ---- until robotisfinished says done, or limit_ms
+    pushi 0
+    call now
+    pop L6
+    putg L6, tpoll
+poll:
+    pushi 0
+    pushi 1
+    call psample
+    pop L5
+    ltc L4, L5, 0
+    ifnot L4, poll_check
+    push L5
+    pushi 1
+    call fail
+poll_check:
+    pushi 0
+    call now
+    pop L6
+    getg L5, tlastc
+    sub L4, L6, L5
+    ldi L5, CHECK_MS
+    lt L3, L4, L5
+    if L3, poll_time
+    putg L6, tlastc
+    pushi 0
+    call pre
+    pushi 0
+    libcall robotlib:0x3e      ; robotisfinished
+    pop L5
+    push L5
+    pushleag n_robotisfinished
+    pushi 2
+    call mline
+    pop L5
+    ltc L4, L5, 0
+    ifnot L4, ok9
+    push L5
+    pushi 1
+    call fail
+ok9:
+    gtc L4, L5, 0
+    if L4, poll_done
+poll_time:
+    pushi 0
+    call now
+    pop L6
+    getg L5, tpoll
+    sub L4, L6, L5
+    getg L5, limit
+    ge L3, L4, L5
+    if L3, poll_done
+    pushi POLL_WAIT_MS
+    pushi 1
+    libcall syslib:delay
+    chkpop
+    goto poll
+poll_done:
+    pushi 0
+    call pre
+    pushi 0
+    libcall robotlib:0x3a      ; finish
+    pop L5
+    push L5
+    pushleag n_finish
+    pushi 2
+    call mline
+    pop L5
+    ltc L4, L5, 0
+    ifnot L4, ok10
+    push L5
+    pushi 1
+    call fail
+ok10:
+    pushi 1
+    pushi 1
+    call psample
+    pop L5
+    ltc L4, L5, 0
+    ifnot L4, end_seq
+    push L5
+    pushi 1
+    call fail
+end_seq:
+    pushi 0
+    call wpose
+    pushi 0
+    call pre
+    pushi 0
+    pushi 1
+    libcall robotlib:0x3f      ; online
+    pop L5
+    push L5
+    pushleag n_online
+    pushi 2
+    call mline
+    pop L5
+    ltc L4, L5, 0
+    ifnot L4, ok11
+    push L5
+    pushi 1
+    call fail
+ok11:
+    ldi L6, 0
+    putg L6, haveonline
+    pushi 0
+    call pre
+    getg L6, saved
+    push L6
+    pushi 1
+    libcall robotlib:0x44      ; speed_set
+    pop L5
+    push L5
+    pushleag n_speed_set
+    pushi 2
+    call mline
+    pop L5
+    ltc L4, L5, 0
+    ifnot L4, ok12
+    push L5
+    pushi 1
+    call fail
+ok12:
+    getg L6, havelin
+    ifnot L6, end_rel
+    ldi L6, 0
+    putg L6, havelin
+    pushi 0
+    call pre
+    pushleag savedlin
+    pushi 1
+    libcall robotlib:0x27      ; linspd_set
+    pop L5
+    push L5
+    pushleag n_linspd_set
+    pushi 2
+    call mline
+    pop L5
+    ltc L4, L5, 0
+    ifnot L4, ok13
+    push L5
+    pushi 1
+    call fail
+ok13:
+end_rel:
+    pushi 0
+    call pre
+    pushi 0
+    libcall robotlib:0x04      ; ctl_rel
+    pop L5
+    push L5
+    pushleag n_ctl_rel
+    pushi 2
+    call mline
+    pop L5
+    ltc L4, L5, 0
+    ifnot L4, ok14
+    push L5
+    pushi 1
+    call fail
+ok14:
+    ldi L6, 0
+    putg L6, havectl
+    pushi 0
+    pushleag s_done
+    pushi 2
+    builtinx printf
+    pushi 0
+    pushi 1
+    builtinx exit
+    retv 0
+
+usage:                              ; usage(): print it, exit 1
+    enter 6
+    pushi 0
+    pushi 1
+    builtin argv
+    pop L6
+    push L6 tag 19
+    pushi 1
+    pushleag s_bad
+    pushi 2
+    pushi 5
+    builtinx fprintf
+    pushi 0
+    pushi 1
+    builtin argv
+    pop L6
+    push L6 tag 19
+    pushi 1
+    pushleag s_usage
+    pushi 2
+    pushi 5
+    builtinx fprintf
+    pushi 1
+    pushi 1
+    builtinx exit
+    ret
+
+iarg:                               ; iarg(n): argv(n) as an int, or usage()
+    enter 8
+    push A3
+    pushi 1
+    builtin argv
+    pop L6
+    push L6
+    pushleag tmpint
+    pushi 2
+    builtin str_to_int              ; as homezc reads its argument
+    pop L5
+    ltc L4, L5, 0
+    ifnot L4, i_ok
+    pushi 0
+    call usage
+i_ok:
+    getg L6, tmpint
+    retv L6
+    retv 0
+
+now:                                ; now(): ms since the start
+    enter 6
+    pushleag tm
+    pushi 1
+    builtinx mtime
+    getg L6, tm
+    getg L5, t0
+    sub L4, L6, L5
+    retv L4
+    retv 0
+
+pre:                                ; pre(): the time at a call
+    enter 6
+    pushi 0
+    call now
+    pop L6
+    putg L6, tcall
+    ret
+
+mline:                              ; mline(name, r): "M index name call return r"; returns r
+    enter 8
+    pushi 0
+    call now
+    pop L7
+    getg L6, mindex
+    push A4 tag 1
+    push L7 tag 1
+    getg L5, tcall
+    push L5 tag 1
+    push A3 tag 19
+    push L6 tag 1
+    pushi 5
+    pushleag f_m
+    pushi 12
+    builtinx printf
+    addc L6, L6, 1
+    putg L6, mindex
+    get L5, A4
+    retv L5
+    retv 0
+
+psample:                            ; psample(force): a P line unless one was printed less than P_MS ago
+    enter 10
+    pushi 0
+    call now
+    pop L7
+    if A3, ps_go
+    getg L6, tlastp
+    sub L5, L7, L6
+    ldi L4, P_MS
+    lt L3, L5, L4
+    if L3, ps_skip
+ps_go:
+    putg L7, tlastp
+    pushleag ploc
+    pushi 1                         ; POSITION_ACTUAL
+    pushi 2
+    libcall robotlib:0x0e           ; pos_get
+    pop L5
+    pushi 0
+    call now
+    pop L6
+    ltc L4, L5, 0
+    ifnot L4, ps_ok
+    putg L7, tcall                  ; an error: its M line, and the caller fails
+    push L5
+    pushleag n_pos_get
+    pushi 2
+    call mline
+    pop L5
+    retv L5
+ps_ok:
+    add L4, L7, L6
+    divc L4, L4, 2                  ; the middle of the call
+    pushleag pint1
+    pushleag ploc
+    pushi 2
+    builtin loc_pdata_get
+    getg L3, pint6
+    push L3 tag 1
+    getg L3, pint5
+    push L3 tag 1
+    getg L3, pint4
+    push L3 tag 1
+    getg L3, pint3
+    push L3 tag 1
+    getg L3, pint2
+    push L3 tag 1
+    getg L3, pint1
+    push L3 tag 1
+    push L4 tag 1
+    pushi 7
+    pushleag f_p
+    pushi 16
+    builtinx printf
+ps_skip:
+    ldi L5, 0
+    retv L5
+    retv 0
+
+wpose:                              ; wpose(): here() as a cloc (wloc), and the W line, as jogd-c's `w`
+    enter 20
+    pushi 1
+    pushleag wloc
+    pushi 2
+    builtin loc_class_set           ; loc_cartesian: here() converts the machine position to world
+    pushi 0
+    call pre
+    pushleag wloc
+    pushi 1
+    libcall robotlib:0x62      ; here
+    pop L5
+    push L5
+    pushleag n_here
+    pushi 2
+    call mline
+    pop L5
+    ltc L4, L5, 0
+    ifnot L4, ok15
+    push L5
+    pushi 1
+    call fail
+ok15:
+    pushleag wf
+    pushleag wloc
+    pushi 2
+    builtin loc_cdata_get
+    ldi L8, 100
+    itof L8, L8
+    ldlit L7, 1056964608
+    ldi L9, 5
+w_value:
+    leag L6, wf
+    ldx L5, L6, L9
+    fmul L5, L5, L8
+    ltc L3, L5, 0                   ; the float's sign bit
+    if L3, w_neg
+    fadd L5, L5, L7
+    goto w_round
+w_neg:
+    fsub L5, L5, L7
+w_round:
+    ftoi L5, L5                     ; rounded half away from zero
+    push L5 tag 1
+    subc L9, L9, 1
+    gec L6, L9, 0
+    if L6, w_value
+    pushi 6
+    pushleag f_w
+    pushi 14
+    builtinx printf
+    ret
+
+lprint:                             ; lprint(): the L line: savedlin x 100 as an integer, rounded
+    enter 12
+    getg L5, savedlin
+    ldi L8, 100
+    itof L8, L8
+    fmul L5, L5, L8
+    ldlit L7, 1056964608
+    fadd L5, L5, L7
+    ftoi L5, L5
+    push L5 tag 1
+    pushi 1
+    pushleag f_l
+    pushi 4
+    builtinx printf
+    ret
+
+fail:                               ; fail(r): E line; halt, online(OFF), the speeds back, ctl_rel; exit 1
+    enter 10
+    neg L5, A3
+    push L5
+    pushi 1
+    libcall syslib:str_error
+    pop L6
+    push L6 tag 19
+    push A3 tag 1
+    pushi 2
+    pushleag f_e
+    pushi 6
+    builtinx printf
+    getg L6, havectl
+    ifnot L6, f_exit
+    ldi L6, 0
+    putg L6, havectl
+    pushi 0
+    call pre
+    pushi 0
+    libcall robotlib:0x21      ; halt
+    pop L5
+    push L5
+    pushleag n_halt
+    pushi 2
+    call mline
+    pop L5
+    getg L6, haveonline
+    ifnot L6, f_speed
+    pushi 0
+    call pre
+    pushi 0
+    pushi 1
+    libcall robotlib:0x3f      ; online
+    pop L5
+    push L5
+    pushleag n_online
+    pushi 2
+    call mline
+    pop L5
+f_speed:
+    getg L6, havespeed
+    ifnot L6, f_lin
+    pushi 0
+    call pre
+    getg L6, saved
+    push L6
+    pushi 1
+    libcall robotlib:0x44      ; speed_set
+    pop L5
+    push L5
+    pushleag n_speed_set
+    pushi 2
+    call mline
+    pop L5
+f_lin:
+    getg L6, havelin
+    ifnot L6, f_rel
+    ldi L6, 0
+    putg L6, havelin
+    pushi 0
+    call pre
+    pushleag savedlin
+    pushi 1
+    libcall robotlib:0x27      ; linspd_set
+    pop L5
+    push L5
+    pushleag n_linspd_set
+    pushi 2
+    call mline
+    pop L5
+f_rel:
+    pushi 0
+    call pre
+    pushi 0
+    libcall robotlib:0x04      ; ctl_rel
+    pop L5
+    push L5
+    pushleag n_ctl_rel
+    pushi 2
+    call mline
+    pop L5
+f_exit:
+    pushi 1
+    pushi 1
+    builtinx exit
+    ret

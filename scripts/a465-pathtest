@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+"""Bench run of the `pathtest` program (a465/pathprog.py) on the real controller. Stand at the E-stop.
+
+    scripts/a465-pathtest line DX DY DZ [options]                  # a straight line by DX DY DZ mm from where the tool is
+    scripts/a465-pathtest poly "dx,dy,dz;dx,dy,dz;..." [options]   # legs in mm, one after another
+    scripts/a465-pathtest arc CX CY SWEEP_DEG [options]            # centre offset from the start in the XY plane, sweep counter-clockwise from above
+    scripts/a465-pathtest text "ANGLE0" --pen-z Z [--height 25] [--lift 6] [--along +y] [--up -x] [--at DX,DY]
+                            [--rotate DEG] [--max-step 30] [--preview PATH.png]       # write text with a marker on the tool, one path
+
+    options: --spacing MM (5)  --speed PCT (1..10, 2)  --linspd MM_S  --approach 0|1 (1)  --tilt fixed|follow (fixed)
+             --turn-over MM  --corner-radius MM  --z-wave AMP,WAVELEN  --max-off MM (8)  --max-joint DEG (60)
+             --time-limit S  --csv PATH  --dry  --remote /tmp/pathtest  --local controller/programs/pathtest  --port PORT
+
+See the docstring of a465/pathtest.py. Log: sessions/<time>-pathtest.log and .csv. Exit code 0 if the program printed
+`done`, no `E` or `A` line came and the tool did not have to stop it; 1 otherwise; 2 for a refusal before it was started.
+"""
+import os
+import sys
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, REPO)
+
+from a465 import pathtest      # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(pathtest.main(repo=REPO))

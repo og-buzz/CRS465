@@ -1,0 +1,1386 @@
+; pathtest: 1247 code words, 2619 data words, libraries {2: 'syslib', 3: 'robotlib'}
+  0000 [00040] 00000044  ; word 0: 00000044
+func_0001:
+  0001 [00044] ffe00054  enter 32   ; frame of 32 words; initialiser sets 124 bytes to zero
+  0003 [0004c] 00b70069  push &G183
+  0004 [00050] 00010035  push 1
+  0005 [00054] 00180067  builtin! 0x18 mtime   ; (&G183)
+  0006 [00058] 00000035  push 0
+  0007 [0005c] 0009005b  builtin 0x9 argc   ; ()
+  0008 [00060] fffa0052  pop L6
+  0009 [00064] 06fafb06  L5 = L6 == 6
+  000a [00068] 000dfb3e  if L5 goto 0x000d
+  000b [0006c] 00000035  push 0
+  000c [00070] 01e08145  call 0x01e0   ; ()
+loc_000d:
+  000d [00074] 00010035  push 1
+  000e [00078] 00010035  push 1
+  000f [0007c] 01fa8145  call 0x01fa   ; (1)
+  0010 [00080] fffa0052  pop L6
+  0011 [00084] 00abfa4b  G171 = L6
+  0012 [00088] 00020035  push 2
+  0013 [0008c] 00010035  push 1
+  0014 [00090] 01fa8145  call 0x01fa   ; (2)
+  0015 [00094] fffa0052  pop L6
+  0016 [00098] 00acfa4b  G172 = L6
+  0017 [0009c] 00030035  push 3
+  0018 [000a0] 00010035  push 1
+  0019 [000a4] 01fa8145  call 0x01fa   ; (3)
+  001a [000a8] fffa0052  pop L6
+  001b [000ac] 00adfa4b  G173 = L6
+  001c [000b0] 00040035  push 4
+  001d [000b4] 00010035  push 1
+  001e [000b8] 01fa8145  call 0x01fa   ; (4)
+  001f [000bc] fffa0052  pop L6
+  0020 [000c0] 00aefa4b  G174 = L6
+  0021 [000c4] 00050035  push 5
+  0022 [000c8] 00010035  push 1
+  0023 [000cc] 01fa8145  call 0x01fa   ; (5)
+  0024 [000d0] fffa0052  pop L6
+  0025 [000d4] 00affa4b  G175 = L6
+  0026 [000d8] 00abfa49  L6 = G171
+  0027 [000dc] 02fafc0e  L4 = L6 < 2
+  0028 [000e0] 0046fc3e  if L4 goto 0x0046
+  0029 [000e4] 0100fd33  L3 = 256
+  002a [000e8] fdfafc09  L4 = L6 > L3
+  002b [000ec] 0046fc3e  if L4 goto 0x0046
+  002c [000f0] 00acfa49  L6 = G172
+  002d [000f4] 01fafc0e  L4 = L6 < 1
+  002e [000f8] 0046fc3e  if L4 goto 0x0046
+  002f [000fc] 0afafc0a  L4 = L6 > 10
+  0030 [00100] 0046fc3e  if L4 goto 0x0046
+  0031 [00104] 00adfa49  L6 = G173
+  0032 [00108] 0038fa3f  ifnot L6 goto 0x0038
+  0033 [0010c] 0afafc0e  L4 = L6 < 10
+  0034 [00110] 0046fc3e  if L4 goto 0x0046
+  0035 [00114] 03f8fd33  L3 = 1016
+  0036 [00118] fdfafc09  L4 = L6 > L3
+  0037 [0011c] 0046fc3e  if L4 goto 0x0046
+loc_0038:
+  0038 [00120] 00aefa49  L6 = G174
+  0039 [00124] 00fafc0e  L4 = L6 < 0
+  003a [00128] 0046fc3e  if L4 goto 0x0046
+  003b [0012c] 01fafc0a  L4 = L6 > 1
+  003c [00130] 0046fc3e  if L4 goto 0x0046
+  003d [00134] 00affa49  L6 = G175
+  003e [00138] 03e8fd33  L3 = 1000
+  003f [0013c] fdfafc0d  L4 = L6 < L3
+  0040 [00140] 0046fc3e  if L4 goto 0x0046
+  0041 [00144] 0000fd32  L3 = 120000 (0x1d4c0)
+  0043 [0014c] fdfafc09  L4 = L6 > L3
+  0044 [00150] 0046fc3e  if L4 goto 0x0046
+  0045 [00154] 00480044  goto 0x0048
+loc_0046:
+  0046 [00158] 00000035  push 0
+  0047 [0015c] 01e08145  call 0x01e0   ; ()
+loc_0048:
+  0048 [00160] 00affa49  L6 = G175
+  0049 [00164] fffa0150  push L6 tag 1
+  004a [00168] 00aefa49  L6 = G174
+  004b [0016c] fffa0150  push L6 tag 1
+  004c [00170] 00adfa49  L6 = G173
+  004d [00174] fffa0150  push L6 tag 1
+  004e [00178] 00acfa49  L6 = G172
+  004f [0017c] fffa0150  push L6 tag 1
+  0050 [00180] 00abfa49  L6 = G171
+  0051 [00184] fffa0150  push L6 tag 1
+  0052 [00188] 00050035  push 5
+  0053 [0018c] 002a0069  push &G42   ; 'I {} {} {} {} {}\n'
+  0054 [00190] 000c0035  push 12
+  0055 [00194] 00430067  builtin! 0x43 printf   ; (&G42 'I {} {} {} {} {}\n', 5, L6:1, L6:1, L6:1, L6:1, L6:1)
+  0056 [00198] 00000035  push 0
+  0057 [0019c] 00000037  push addr <lib1 text 0x232>
+  0059 [001a4] 00060035  push 6
+  005a [001a8] 00030035  push 3
+  005b [001ac] 000c0067  builtin! 0xc signal   ; (6, <lib1 text 0x232>, 0)
+  005c [001b0] 00000035  push 0
+  005d [001b4] 00050035  push 5
+  005e [001b8] 00170069  push &G23   ; '/dev/cin'
+  005f [001bc] 00b00069  push &G176
+  0060 [001c0] 00040035  push 4
+  0061 [001c4] 0020005b  builtin 0x20 open   ; (&G176, &G23 '/dev/cin', 5, 0)
+  0062 [001c8] fffb0052  pop L5
+  0063 [001cc] 00fbfc0e  L4 = L5 < 0
+  0064 [001d0] 0068fc3f  ifnot L4 goto 0x0068
+  0065 [001d4] fffb0050  push L5
+  0066 [001d8] 00010035  push 1
+  0067 [001dc] 044c8145  call 0x044c   ; (L5)
+loc_0068:
+  0068 [001e0] 00000035  push 0
+  0069 [001e4] 00420069  push &G66   ; 'N\n'
+  006a [001e8] 00020035  push 2
+  006b [001ec] 00430067  builtin! 0x43 printf   ; (&G66 'N\n', 0)
+  006c [001f0] 00000035  push 0
+  006d [001f4] 02fe8145  call 0x02fe   ; ()
+  006e [001f8] 00000035  push 0
+  006f [001fc] 00440069  push &G68   ; 'R\n'
+  0070 [00200] 00020035  push 2
+  0071 [00204] 00430067  builtin! 0x43 printf   ; (&G68 'R\n', 0)
+  0072 [00208] 00000035  push 0
+  0073 [0020c] 03418145  call 0x0341   ; ()
+  0074 [00210] fffb0052  pop L5
+  0075 [00214] 007dfb3e  if L5 goto 0x007d
+  0076 [00218] 00000035  push 0
+  0077 [0021c] 00460069  push &G70   ; 'Q\n'
+  0078 [00220] 00020035  push 2
+  0079 [00224] 00430067  builtin! 0x43 printf   ; (&G70 'Q\n', 0)
+  007a [00228] 00000035  push 0
+  007b [0022c] 00010035  push 1
+  007c [00230] 00000067  builtin! 0x0 exit   ; (0)
+loc_007d:
+  007d [00234] 00000035  push 0
+  007e [00238] 02168145  call 0x0216   ; ()
+  007f [0023c] 00000035  push 0
+  0080 [00240] 00028356  call robotlib:0x2 ctl_get   ; ()
+  0081 [00244] fffb0052  pop L5
+  0082 [00248] fffb0050  push L5
+  0083 [0024c] 006c0069  push &G108   ; 'ctl_get'
+  0084 [00250] 00020035  push 2
+  0085 [00254] 021d8145  call 0x021d   ; (&G108 'ctl_get', L5)
+  0086 [00258] fffb0052  pop L5
+  0087 [0025c] 00fbfc0e  L4 = L5 < 0
+  0088 [00260] 008bfc3e  if L4 goto 0x008b
+  0089 [00264] 00c4fc49  L4 = G196
+  008a [00268] 008efc3f  ifnot L4 goto 0x008e
+loc_008b:
+  008b [0026c] fffb0050  push L5
+  008c [00270] 00010035  push 1
+  008d [00274] 044c8145  call 0x044c   ; (L5)
+loc_008e:
+  008e [00278] 0001fa33  L6 = 1
+  008f [0027c] 00c0fa4b  G192 = L6
+  0090 [00280] 00000035  push 0
+  0091 [00284] 02168145  call 0x0216   ; ()
+  0092 [00288] 00b30069  push &G179
+  0093 [0028c] 00010035  push 1
+  0094 [00290] 00438356  call robotlib:0x43 speed_get   ; (&G179)
+  0095 [00294] fffb0052  pop L5
+  0096 [00298] fffb0050  push L5
+  0097 [0029c] 00900069  push &G144   ; 'speed_get'
+  0098 [002a0] 00020035  push 2
+  0099 [002a4] 021d8145  call 0x021d   ; (&G144 'speed_get', L5)
+  009a [002a8] fffb0052  pop L5
+  009b [002ac] 00fbfc0e  L4 = L5 < 0
+  009c [002b0] 009ffc3e  if L4 goto 0x009f
+  009d [002b4] 00c4fc49  L4 = G196
+  009e [002b8] 00a2fc3f  ifnot L4 goto 0x00a2
+loc_009f:
+  009f [002bc] fffb0050  push L5
+  00a0 [002c0] 00010035  push 1
+  00a1 [002c4] 044c8145  call 0x044c   ; (L5)
+loc_00a2:
+  00a2 [002c8] 0001fa33  L6 = 1
+  00a3 [002cc] 00c2fa4b  G194 = L6
+  00a4 [002d0] 00000035  push 0
+  00a5 [002d4] 02168145  call 0x0216   ; ()
+  00a6 [002d8] 00acfa49  L6 = G172
+  00a7 [002dc] fffa0050  push L6
+  00a8 [002e0] 00010035  push 1
+  00a9 [002e4] 00448356  call robotlib:0x44 speed_set   ; (L6)
+  00aa [002e8] fffb0052  pop L5
+  00ab [002ec] fffb0050  push L5
+  00ac [002f0] 00940069  push &G148   ; 'speed_set'
+  00ad [002f4] 00020035  push 2
+  00ae [002f8] 021d8145  call 0x021d   ; (&G148 'speed_set', L5)
+  00af [002fc] fffb0052  pop L5
+  00b0 [00300] 00fbfc0e  L4 = L5 < 0
+  00b1 [00304] 00b4fc3e  if L4 goto 0x00b4
+  00b2 [00308] 00c4fc49  L4 = G196
+  00b3 [0030c] 00b7fc3f  ifnot L4 goto 0x00b7
+loc_00b4:
+  00b4 [00310] fffb0050  push L5
+  00b5 [00314] 00010035  push 1
+  00b6 [00318] 044c8145  call 0x044c   ; (L5)
+loc_00b7:
+  00b7 [0031c] 00adfa49  L6 = G173
+  00b8 [00320] 00e4fa3f  ifnot L6 goto 0x00e4
+  00b9 [00324] 00000035  push 0
+  00ba [00328] 02168145  call 0x0216   ; ()
+  00bb [0032c] 00b40069  push &G180
+  00bc [00330] 00010035  push 1
+  00bd [00334] 00268356  call robotlib:0x26 linspd_get   ; (&G180)
+  00be [00338] fffb0052  pop L5
+  00bf [0033c] fffb0050  push L5
+  00c0 [00340] 00770069  push &G119   ; 'linspd_get'
+  00c1 [00344] 00020035  push 2
+  00c2 [00348] 021d8145  call 0x021d   ; (&G119 'linspd_get', L5)
+  00c3 [0034c] fffb0052  pop L5
+  00c4 [00350] 00fbfc0e  L4 = L5 < 0
+  00c5 [00354] 00c8fc3e  if L4 goto 0x00c8
+  00c6 [00358] 00c4fc49  L4 = G196
+  00c7 [0035c] 00cbfc3f  ifnot L4 goto 0x00cb
+loc_00c8:
+  00c8 [00360] fffb0050  push L5
+  00c9 [00364] 00010035  push 1
+  00ca [00368] 044c8145  call 0x044c   ; (L5)
+loc_00cb:
+  00cb [0036c] 0001fa33  L6 = 1
+  00cc [00370] 00c3fa4b  G195 = L6
+  00cd [00374] 00000035  push 0
+  00ce [00378] 02b98145  call 0x02b9   ; ()
+  00cf [0037c] 00adfa49  L6 = G173
+  00d0 [00380] 00fafa22  L6 = float(L6)
+  00d1 [00384] 00b5fa4b  G181 = L6
+  00d2 [00388] 00000035  push 0
+  00d3 [0038c] 02168145  call 0x0216   ; ()
+  00d4 [00390] 00b50069  push &G181
+  00d5 [00394] 00010035  push 1
+  00d6 [00398] 00278356  call robotlib:0x27 linspd_set   ; (&G181)
+  00d7 [0039c] fffb0052  pop L5
+  00d8 [003a0] fffb0050  push L5
+  00d9 [003a4] 007b0069  push &G123   ; 'linspd_set'
+  00da [003a8] 00020035  push 2
+  00db [003ac] 021d8145  call 0x021d   ; (&G123 'linspd_set', L5)
+  00dc [003b0] fffb0052  pop L5
+  00dd [003b4] 00fbfc0e  L4 = L5 < 0
+  00de [003b8] 00e1fc3e  if L4 goto 0x00e1
+  00df [003bc] 00c4fc49  L4 = G196
+  00e0 [003c0] 00e4fc3f  ifnot L4 goto 0x00e4
+loc_00e1:
+  00e1 [003c4] fffb0050  push L5
+  00e2 [003c8] 00010035  push 1
+  00e3 [003cc] 044c8145  call 0x044c   ; (L5)
+loc_00e4:
+  00e4 [003d0] 00000035  push 0
+  00e5 [003d4] 02848145  call 0x0284   ; ()
+  00e6 [003d8] 00e0f947  L7 = &G224
+  00e7 [003dc] 00f9fa47  L6 = &G249
+  00e8 [003e0] 0009fb33  L5 = 9
+  00e9 [003e4] fbfaf95c  memcopy(L7, L6, L5 words)
+  00ea [003e8] 00e90069  push &G233
+  00eb [003ec] 00e00069  push &G224
+  00ec [003f0] 00020035  push 2
+  00ed [003f4] 00ca005b  builtin 0xca loc_cdata_get   ; (&G224, &G233)
+  00ee [003f8] 00000035  push 0
+  00ef [003fc] 03f78145  call 0x03f7   ; ()
+  00f0 [00400] 0000f833  L8 = 0
+loc_00f1:
+  00f1 [00404] 00abfa49  L6 = G171
+  00f2 [00408] faf8fb0b  L5 = L8 >= L6
+  00f3 [0040c] 0112fb3e  if L5 goto 0x0112
+  00f4 [00410] 00f1f947  L7 = &G241
+  00f5 [00414] 00e9fa47  L6 = &G233
+  00f6 [00418] 0008fb33  L5 = 8
+  00f7 [0041c] fbfaf95c  memcopy(L7, L6, L5 words)
+  00f8 [00420] 013bf947  L7 = &G315
+  00f9 [00424] 09f8fb1a  L5 = L8 * 9
+  00fa [00428] fbf9f915  L7 = L7 + L5
+  00fb [0042c] 0064f733  L9 = 100
+  00fc [00430] 00f7f722  L9 = float(L9)
+  00fd [00434] 0000fd33  L3 = 0
+loc_00fe:
+  00fe [00438] fdf9fa65  L6 = L7@[L3]
+  00ff [0043c] 00fafa22  L6 = float(L6)
+  0100 [00440] f7fafa2e  L6 = L6 /. L9
+  0101 [00444] 00f1fc47  L4 = &G241
+  0102 [00448] fdfcfa66  L4@[L3] = L6
+  0103 [0044c] 01fdfd16  L3 = L3 + 1
+  0104 [00450] 06fdfb0e  L5 = L3 < 6
+  0105 [00454] 00fefb3e  if L5 goto 0x00fe
+  0106 [00458] 00e0fa47  L6 = &G224
+  0107 [0045c] 0009fb33  L5 = 9
+  0108 [00460] fbfaf95c  memcopy(L7, L6, L5 words)
+  0109 [00464] 00f10069  push &G241
+  010a [00468] fff90050  push L7
+  010b [0046c] 00020035  push 2
+  010c [00470] 00cb005b  builtin 0xcb loc_cdata_set   ; (L7, &G241)
+  010d [00474] fff90050  push L7
+  010e [00478] 00010035  push 1
+  010f [0047c] 00c7005b  builtin 0xc7 loc_re_check   ; (L7)
+  0110 [00480] 01f8f816  L8 = L8 + 1
+  0111 [00484] 00f10044  goto 0x00f1
+loc_0112:
+  0112 [00488] 00000035  push 0
+  0113 [0048c] 02168145  call 0x0216   ; ()
+  0114 [00490] 00010035  push 1
+  0115 [00494] 00010035  push 1
+  0116 [00498] 003f8356  call robotlib:0x3f online   ; (1)
+  0117 [0049c] fffb0052  pop L5
+  0118 [004a0] fffb0050  push L5
+  0119 [004a4] 008d0069  push &G141   ; 'online'
+  011a [004a8] 00020035  push 2
+  011b [004ac] 021d8145  call 0x021d   ; (&G141 'online', L5)
+  011c [004b0] fffb0052  pop L5
+  011d [004b4] 00fbfc0e  L4 = L5 < 0
+  011e [004b8] 0121fc3e  if L4 goto 0x0121
+  011f [004bc] 00c4fc49  L4 = G196
+  0120 [004c0] 0124fc3f  ifnot L4 goto 0x0124
+loc_0121:
+  0121 [004c4] fffb0050  push L5
+  0122 [004c8] 00010035  push 1
+  0123 [004cc] 044c8145  call 0x044c   ; (L5)
+loc_0124:
+  0124 [004d0] 0001fa33  L6 = 1
+  0125 [004d4] 00c1fa4b  G193 = L6
+  0126 [004d8] 00010035  push 1
+  0127 [004dc] 00010035  push 1
+  0128 [004e0] 02768145  call 0x0276   ; (1)
+  0129 [004e4] 00aefa49  L6 = G174
+  012a [004e8] 0156fa3f  ifnot L6 goto 0x0156
+  012b [004ec] 013bec4d  L20..+8 = G315..+8
+  012c [004f0] 00000035  push 0
+  012d [004f4] 02168145  call 0x0216   ; ()
+  012e [004f8] ffec0051  push9 L20
+  012f [004fc] 00090035  push 9
+  0130 [00500] 002d8356  call robotlib:0x2d moves   ; (L20)
+  0131 [00504] fffb0052  pop L5
+  0132 [00508] fffb0050  push L5
+  0133 [0050c] 007f0069  push &G127   ; 'moves'
+  0134 [00510] 00020035  push 2
+  0135 [00514] 021d8145  call 0x021d   ; (&G127 'moves', L5)
+  0136 [00518] fffb0052  pop L5
+  0137 [0051c] 00fbfc0e  L4 = L5 < 0
+  0138 [00520] 013bfc3e  if L4 goto 0x013b
+  0139 [00524] 00c4fc49  L4 = G196
+  013a [00528] 013efc3f  ifnot L4 goto 0x013e
+loc_013b:
+  013b [0052c] fffb0050  push L5
+  013c [00530] 00010035  push 1
+  013d [00534] 044c8145  call 0x044c   ; (L5)
+loc_013e:
+  013e [00538] 00000035  push 0
+  013f [0053c] 02c98145  call 0x02c9   ; ()
+  0140 [00540] 00000035  push 0
+  0141 [00544] 02168145  call 0x0216   ; ()
+  0142 [00548] 00000035  push 0
+  0143 [0054c] 003a8356  call robotlib:0x3a finish   ; ()
+  0144 [00550] fffb0052  pop L5
+  0145 [00554] fffb0050  push L5
+  0146 [00558] 00850069  push &G133   ; 'finish'
+  0147 [0055c] 00020035  push 2
+  0148 [00560] 021d8145  call 0x021d   ; (&G133 'finish', L5)
+  0149 [00564] fffb0052  pop L5
+  014a [00568] 00fbfc0e  L4 = L5 < 0
+  014b [0056c] 014efc3e  if L4 goto 0x014e
+  014c [00570] 00c4fc49  L4 = G196
+  014d [00574] 0151fc3f  ifnot L4 goto 0x0151
+loc_014e:
+  014e [00578] fffb0050  push L5
+  014f [0057c] 00010035  push 1
+  0150 [00580] 044c8145  call 0x044c   ; (L5)
+loc_0151:
+  0151 [00584] 00010035  push 1
+  0152 [00588] 00010035  push 1
+  0153 [0058c] 02768145  call 0x0276   ; (1)
+  0154 [00590] 00000035  push 0
+  0155 [00594] 02848145  call 0x0284   ; ()
+loc_0156:
+  0156 [00598] 00000035  push 0
+  0157 [0059c] 02168145  call 0x0216   ; ()
+  0158 [005a0] 010a0069  push &G266
+  0159 [005a4] 00abfa49  L6 = G171
+  015a [005a8] 01fafa18  L6 = L6 - 1
+  015b [005ac] fffa0050  push L6
+  015c [005b0] 00000035  push 0
+  015d [005b4] 013b0069  push &G315
+  015e [005b8] 00040035  push 4
+  015f [005bc] 00398356  call robotlib:0x39 cpath   ; (&G315, 0, L6, &G266)
+  0160 [005c0] fffb0052  pop L5
+  0161 [005c4] fffb0050  push L5
+  0162 [005c8] 00820069  push &G130   ; 'cpath'
+  0163 [005cc] 00020035  push 2
+  0164 [005d0] 021d8145  call 0x021d   ; (&G130 'cpath', L5)
+  0165 [005d4] fffb0052  pop L5
+  0166 [005d8] 00fbfc0e  L4 = L5 < 0
+  0167 [005dc] 016afc3e  if L4 goto 0x016a
+  0168 [005e0] 00c4fc49  L4 = G196
+  0169 [005e4] 016dfc3f  ifnot L4 goto 0x016d
+loc_016a:
+  016a [005e8] fffb0050  push L5
+  016b [005ec] 00010035  push 1
+  016c [005f0] 044c8145  call 0x044c   ; (L5)
+loc_016d:
+  016d [005f4] 00000035  push 0
+  016e [005f8] 00010035  push 1
+  016f [005fc] 02768145  call 0x0276   ; (0)
+  0170 [00600] 00000035  push 0
+  0171 [00604] 02c98145  call 0x02c9   ; ()
+  0172 [00608] 00000035  push 0
+  0173 [0060c] 02168145  call 0x0216   ; ()
+  0174 [00610] 00000035  push 0
+  0175 [00614] 003a8356  call robotlib:0x3a finish   ; ()
+  0176 [00618] fffb0052  pop L5
+  0177 [0061c] fffb0050  push L5
+  0178 [00620] 00850069  push &G133   ; 'finish'
+  0179 [00624] 00020035  push 2
+  017a [00628] 021d8145  call 0x021d   ; (&G133 'finish', L5)
+  017b [0062c] fffb0052  pop L5
+  017c [00630] 00fbfc0e  L4 = L5 < 0
+  017d [00634] 0180fc3e  if L4 goto 0x0180
+  017e [00638] 00c4fc49  L4 = G196
+  017f [0063c] 0183fc3f  ifnot L4 goto 0x0183
+loc_0180:
+  0180 [00640] fffb0050  push L5
+  0181 [00644] 00010035  push 1
+  0182 [00648] 044c8145  call 0x044c   ; (L5)
+loc_0183:
+  0183 [0064c] 00010035  push 1
+  0184 [00650] 00010035  push 1
+  0185 [00654] 02768145  call 0x0276   ; (1)
+  0186 [00658] 00000035  push 0
+  0187 [0065c] 02848145  call 0x0284   ; ()
+  0188 [00660] 00000035  push 0
+  0189 [00664] 02168145  call 0x0216   ; ()
+  018a [00668] 00000035  push 0
+  018b [0066c] 00010035  push 1
+  018c [00670] 003f8356  call robotlib:0x3f online   ; (0)
+  018d [00674] fffb0052  pop L5
+  018e [00678] fffb0050  push L5
+  018f [0067c] 008d0069  push &G141   ; 'online'
+  0190 [00680] 00020035  push 2
+  0191 [00684] 021d8145  call 0x021d   ; (&G141 'online', L5)
+  0192 [00688] fffb0052  pop L5
+  0193 [0068c] 00fbfc0e  L4 = L5 < 0
+  0194 [00690] 0197fc3e  if L4 goto 0x0197
+  0195 [00694] 00c4fc49  L4 = G196
+  0196 [00698] 019afc3f  ifnot L4 goto 0x019a
+loc_0197:
+  0197 [0069c] fffb0050  push L5
+  0198 [006a0] 00010035  push 1
+  0199 [006a4] 044c8145  call 0x044c   ; (L5)
+loc_019a:
+  019a [006a8] 0000fa33  L6 = 0
+  019b [006ac] 00c1fa4b  G193 = L6
+  019c [006b0] 00000035  push 0
+  019d [006b4] 02168145  call 0x0216   ; ()
+  019e [006b8] 00b3fa49  L6 = G179
+  019f [006bc] fffa0050  push L6
+  01a0 [006c0] 00010035  push 1
+  01a1 [006c4] 00448356  call robotlib:0x44 speed_set   ; (L6)
+  01a2 [006c8] fffb0052  pop L5
+  01a3 [006cc] fffb0050  push L5
+  01a4 [006d0] 00940069  push &G148   ; 'speed_set'
+  01a5 [006d4] 00020035  push 2
+  01a6 [006d8] 021d8145  call 0x021d   ; (&G148 'speed_set', L5)
+  01a7 [006dc] fffb0052  pop L5
+  01a8 [006e0] 00fbfc0e  L4 = L5 < 0
+  01a9 [006e4] 01acfc3e  if L4 goto 0x01ac
+  01aa [006e8] 00c4fc49  L4 = G196
+  01ab [006ec] 01affc3f  ifnot L4 goto 0x01af
+loc_01ac:
+  01ac [006f0] fffb0050  push L5
+  01ad [006f4] 00010035  push 1
+  01ae [006f8] 044c8145  call 0x044c   ; (L5)
+loc_01af:
+  01af [006fc] 00c3fa49  L6 = G195
+  01b0 [00700] 01c5fa3f  ifnot L6 goto 0x01c5
+  01b1 [00704] 0000fa33  L6 = 0
+  01b2 [00708] 00c3fa4b  G195 = L6
+  01b3 [0070c] 00000035  push 0
+  01b4 [00710] 02168145  call 0x0216   ; ()
+  01b5 [00714] 00b40069  push &G180
+  01b6 [00718] 00010035  push 1
+  01b7 [0071c] 00278356  call robotlib:0x27 linspd_set   ; (&G180)
+  01b8 [00720] fffb0052  pop L5
+  01b9 [00724] fffb0050  push L5
+  01ba [00728] 007b0069  push &G123   ; 'linspd_set'
+  01bb [0072c] 00020035  push 2
+  01bc [00730] 021d8145  call 0x021d   ; (&G123 'linspd_set', L5)
+  01bd [00734] fffb0052  pop L5
+  01be [00738] 00fbfc0e  L4 = L5 < 0
+  01bf [0073c] 01c2fc3e  if L4 goto 0x01c2
+  01c0 [00740] 00c4fc49  L4 = G196
+  01c1 [00744] 01c5fc3f  ifnot L4 goto 0x01c5
+loc_01c2:
+  01c2 [00748] fffb0050  push L5
+  01c3 [0074c] 00010035  push 1
+  01c4 [00750] 044c8145  call 0x044c   ; (L5)
+loc_01c5:
+  01c5 [00754] 00000035  push 0
+  01c6 [00758] 02168145  call 0x0216   ; ()
+  01c7 [0075c] 00000035  push 0
+  01c8 [00760] 00048356  call robotlib:0x4 ctl_rel   ; ()
+  01c9 [00764] fffb0052  pop L5
+  01ca [00768] fffb0050  push L5
+  01cb [0076c] 006f0069  push &G111   ; 'ctl_rel'
+  01cc [00770] 00020035  push 2
+  01cd [00774] 021d8145  call 0x021d   ; (&G111 'ctl_rel', L5)
+  01ce [00778] fffb0052  pop L5
+  01cf [0077c] 00fbfc0e  L4 = L5 < 0
+  01d0 [00780] 01d3fc3e  if L4 goto 0x01d3
+  01d1 [00784] 00c4fc49  L4 = G196
+  01d2 [00788] 01d6fc3f  ifnot L4 goto 0x01d6
+loc_01d3:
+  01d3 [0078c] fffb0050  push L5
+  01d4 [00790] 00010035  push 1
+  01d5 [00794] 044c8145  call 0x044c   ; (L5)
+loc_01d6:
+  01d6 [00798] 0000fa33  L6 = 0
+  01d7 [0079c] 00c0fa4b  G192 = L6
+  01d8 [007a0] 00000035  push 0
+  01d9 [007a4] 00480069  push &G72   ; 'done\n'
+  01da [007a8] 00020035  push 2
+  01db [007ac] 00430067  builtin! 0x43 printf   ; (&G72 'done\n', 0)
+  01dc [007b0] 00000035  push 0
+  01dd [007b4] 00010035  push 1
+  01de [007b8] 00000067  builtin! 0x0 exit   ; (0)
+  01df [007bc] 00000058  return 0
+func_01e0:
+  01e0 [007c0] fffa0054  enter 6   ; frame of 6 words; initialiser sets 20 bytes to zero
+  01e2 [007c8] 00000035  push 0
+  01e3 [007cc] 00010035  push 1
+  01e4 [007d0] 000a005b  builtin 0xa argv   ; (0)
+  01e5 [007d4] fffa0052  pop L6
+  01e6 [007d8] fffa1350  push L6 tag 19
+  01e7 [007dc] 00010035  push 1
+  01e8 [007e0] 00000069  push &G0   ; '{}: invalid command line arguments.\n'
+  01e9 [007e4] 00020035  push 2
+  01ea [007e8] 00050035  push 5
+  01eb [007ec] 00440067  builtin! 0x44 fprintf   ; (2, &G0 '{}: invalid command line arguments.\n', 1, L6:19)
+  01ec [007f0] 00000035  push 0
+  01ed [007f4] 00010035  push 1
+  01ee [007f8] 000a005b  builtin 0xa argv   ; (0)
+  01ef [007fc] fffa0052  pop L6
+  01f0 [00800] fffa1350  push L6 tag 19
+  01f1 [00804] 00010035  push 1
+  01f2 [00808] 000a0069  push &G10   ; 'Usage: {} count speed linspd approach limit_ms\n'
+  01f3 [0080c] 00020035  push 2
+  01f4 [00810] 00050035  push 5
+  01f5 [00814] 00440067  builtin! 0x44 fprintf   ; (2, &G10 'Usage: {} count speed linspd approach limit_ms\n', 1, L6:19)
+  01f6 [00818] 00010035  push 1
+  01f7 [0081c] 00010035  push 1
+  01f8 [00820] 00000067  builtin! 0x0 exit   ; (1)
+  01f9 [00824] 00000057  return
+func_01fa:
+  01fa [00828] fff80054  enter 8   ; frame of 8 words; initialiser sets 28 bytes to zero
+  01fc [00830] 00030050  push A3
+  01fd [00834] 00010035  push 1
+  01fe [00838] 000a005b  builtin 0xa argv   ; (A3)
+  01ff [0083c] fffa0052  pop L6
+  0200 [00840] fffa0050  push L6
+  0201 [00844] 00b60069  push &G182
+  0202 [00848] 00020035  push 2
+  0203 [0084c] 0084005b  builtin 0x84 str_to_int   ; (&G182, L6)
+  0204 [00850] fffb0052  pop L5
+  0205 [00854] 00fbfc0e  L4 = L5 < 0
+  0206 [00858] 0209fc3f  ifnot L4 goto 0x0209
+  0207 [0085c] 00000035  push 0
+  0208 [00860] 01e08145  call 0x01e0   ; ()
+loc_0209:
+  0209 [00864] 00b6fa49  L6 = G182
+  020a [00868] fffa0058  return L6
+  020b [0086c] 00000058  return 0
+func_020c:
+  020c [00870] fffa0054  enter 6   ; frame of 6 words; initialiser sets 20 bytes to zero
+  020e [00878] 00b90069  push &G185
+  020f [0087c] 00010035  push 1
+  0210 [00880] 00180067  builtin! 0x18 mtime   ; (&G185)
+  0211 [00884] 00b9fa49  L6 = G185
+  0212 [00888] 00b7fb49  L5 = G183
+  0213 [0088c] fbfafc17  L4 = L6 - L5
+  0214 [00890] fffc0058  return L4
+  0215 [00894] 00000058  return 0
+func_0216:
+  0216 [00898] fffa0054  enter 6   ; frame of 6 words; initialiser sets 20 bytes to zero
+  0218 [008a0] 00000035  push 0
+  0219 [008a4] 020c8145  call 0x020c   ; ()
+  021a [008a8] fffa0052  pop L6
+  021b [008ac] 00bbfa4b  G187 = L6
+  021c [008b0] 00000057  return
+func_021d:
+  021d [008b4] fff80054  enter 8   ; frame of 8 words; initialiser sets 28 bytes to zero
+  021f [008bc] 00000035  push 0
+  0220 [008c0] 020c8145  call 0x020c   ; ()
+  0221 [008c4] fff90052  pop L7
+  0222 [008c8] 00bffa49  L6 = G191
+  0223 [008cc] 00040150  push A4 tag 1
+  0224 [008d0] fff90150  push L7 tag 1
+  0225 [008d4] 00bbfb49  L5 = G187
+  0226 [008d8] fffb0150  push L5 tag 1
+  0227 [008dc] 00031350  push A3 tag 19
+  0228 [008e0] fffa0150  push L6 tag 1
+  0229 [008e4] 00050035  push 5
+  022a [008e8] 001a0069  push &G26   ; 'M {} {} {} {} {}\n'
+  022b [008ec] 000c0035  push 12
+  022c [008f0] 00430067  builtin! 0x43 printf   ; (&G26 'M {} {} {} {} {}\n', 5, L6:1, A3:19, L5:1, L7:1, A4:1)
+  022d [008f4] 01fafa16  L6 = L6 + 1
+  022e [008f8] 00bffa4b  G191 = L6
+  022f [008fc] 0004fb48  L5 = A4
+  0230 [00900] fffb0058  return L5
+  0231 [00904] 00000058  return 0
+func_0232:
+  0232 [00908] fffb0054  enter 5   ; frame of 5 words; initialiser sets 16 bytes to zero
+  0234 [00910] 0001fc33  L4 = 1
+  0235 [00914] 00c4fc4b  G196 = L4
+  0236 [00918] 00000057  return
+func_0237:
+  0237 [0091c] fffa0054  enter 6   ; frame of 6 words; initialiser sets 20 bytes to zero
+  0239 [00924] 00c4fa49  L6 = G196
+  023a [00928] 023efa3f  ifnot L6 goto 0x023e
+  023b [0092c] 00000035  push 0
+  023c [00930] 00010035  push 1
+  023d [00934] 044c8145  call 0x044c   ; (0)
+loc_023e:
+  023e [00938] 00000057  return
+func_023f:
+  023f [0093c] fff60054  enter 10   ; frame of 10 words; initialiser sets 36 bytes to zero
+  0241 [00944] 00000035  push 0
+  0242 [00948] 020c8145  call 0x020c   ; ()
+  0243 [0094c] fff90052  pop L7
+  0244 [00950] 024a033e  if A3 goto 0x024a
+  0245 [00954] 00bcfa49  L6 = G188
+  0246 [00958] faf9fb17  L5 = L7 - L6
+  0247 [0095c] 0032fc33  L4 = 50
+  0248 [00960] fcfbfd0d  L3 = L5 < L4
+  0249 [00964] 0273fd3e  if L3 goto 0x0273
+loc_024a:
+  024a [00968] 00bcf94b  G188 = L7
+  024b [0096c] 012a0069  push &G298
+  024c [00970] 00010035  push 1
+  024d [00974] 00020035  push 2
+  024e [00978] 000e8356  call robotlib:0xe pos_get   ; (1, &G298)
+  024f [0097c] fffb0052  pop L5
+  0250 [00980] 00000035  push 0
+  0251 [00984] 020c8145  call 0x020c   ; ()
+  0252 [00988] fffa0052  pop L6
+  0253 [0098c] 00fbfc0e  L4 = L5 < 0
+  0254 [00990] 025cfc3f  ifnot L4 goto 0x025c
+  0255 [00994] 00bbf94b  G187 = L7
+  0256 [00998] fffb0050  push L5
+  0257 [0099c] 00720069  push &G114   ; 'pos_get'
+  0258 [009a0] 00020035  push 2
+  0259 [009a4] 021d8145  call 0x021d   ; (&G114 'pos_get', L5)
+  025a [009a8] fffb0052  pop L5
+  025b [009ac] fffb0058  return L5
+loc_025c:
+  025c [009b0] faf9fc15  L4 = L7 + L6
+  025d [009b4] 02fcfc1c  L4 = L4 / 2
+  025e [009b8] 01330069  push &G307
+  025f [009bc] 012a0069  push &G298
+  0260 [009c0] 00020035  push 2
+  0261 [009c4] 00c8005b  builtin 0xc8 loc_pdata_get   ; (&G298, &G307)
+  0262 [009c8] 0138fd49  L3 = G312
+  0263 [009cc] fffd0150  push L3 tag 1
+  0264 [009d0] 0137fd49  L3 = G311
+  0265 [009d4] fffd0150  push L3 tag 1
+  0266 [009d8] 0136fd49  L3 = G310
+  0267 [009dc] fffd0150  push L3 tag 1
+  0268 [009e0] 0135fd49  L3 = G309
+  0269 [009e4] fffd0150  push L3 tag 1
+  026a [009e8] 0134fd49  L3 = G308
+  026b [009ec] fffd0150  push L3 tag 1
+  026c [009f0] 0133fd49  L3 = G307
+  026d [009f4] fffd0150  push L3 tag 1
+  026e [009f8] fffc0150  push L4 tag 1
+  026f [009fc] 00070035  push 7
+  0270 [00a00] 00200069  push &G32   ; 'P {} {} {} {} {} {} {}\n'
+  0271 [00a04] 00100035  push 16
+  0272 [00a08] 00430067  builtin! 0x43 printf   ; (&G32 'P {} {} {} {} {} {} {}\n', 7, L4:1, L3:1, L3:1, L3:1, L3:1, L3:1, L3:1)
+loc_0273:
+  0273 [00a0c] 0000fb33  L5 = 0
+  0274 [00a10] fffb0058  return L5
+  0275 [00a14] 00000058  return 0
+func_0276:
+  0276 [00a18] fff80054  enter 8   ; frame of 8 words; initialiser sets 28 bytes to zero
+  0278 [00a20] 00030050  push A3
+  0279 [00a24] 00010035  push 1
+  027a [00a28] 023f8145  call 0x023f   ; (A3)
+  027b [00a2c] fffb0052  pop L5
+  027c [00a30] 00fbfc0e  L4 = L5 < 0
+  027d [00a34] 0280fc3e  if L4 goto 0x0280
+  027e [00a38] 00c4fc49  L4 = G196
+  027f [00a3c] 0283fc3f  ifnot L4 goto 0x0283
+loc_0280:
+  0280 [00a40] fffb0050  push L5
+  0281 [00a44] 00010035  push 1
+  0282 [00a48] 044c8145  call 0x044c   ; (L5)
+loc_0283:
+  0283 [00a4c] 00000057  return
+func_0284:
+  0284 [00a50] ffec0054  enter 20   ; frame of 20 words; initialiser sets 76 bytes to zero
+  0286 [00a58] 00010035  push 1
+  0287 [00a5c] 00f90069  push &G249
+  0288 [00a60] 00020035  push 2
+  0289 [00a64] 00c1005b  builtin 0xc1 loc_class_set   ; (&G249, 1)
+  028a [00a68] 00000035  push 0
+  028b [00a6c] 02168145  call 0x0216   ; ()
+  028c [00a70] 00f90069  push &G249
+  028d [00a74] 00010035  push 1
+  028e [00a78] 00628356  call robotlib:0x62 here   ; (&G249)
+  028f [00a7c] fffb0052  pop L5
+  0290 [00a80] fffb0050  push L5
+  0291 [00a84] 00980069  push &G152   ; 'here'
+  0292 [00a88] 00020035  push 2
+  0293 [00a8c] 021d8145  call 0x021d   ; (&G152 'here', L5)
+  0294 [00a90] fffb0052  pop L5
+  0295 [00a94] 00fbfc0e  L4 = L5 < 0
+  0296 [00a98] 0299fc3e  if L4 goto 0x0299
+  0297 [00a9c] 00c4fc49  L4 = G196
+  0298 [00aa0] 029cfc3f  ifnot L4 goto 0x029c
+loc_0299:
+  0299 [00aa4] fffb0050  push L5
+  029a [00aa8] 00010035  push 1
+  029b [00aac] 044c8145  call 0x044c   ; (L5)
+loc_029c:
+  029c [00ab0] 01020069  push &G258
+  029d [00ab4] 00f90069  push &G249
+  029e [00ab8] 00020035  push 2
+  029f [00abc] 00ca005b  builtin 0xca loc_cdata_get   ; (&G249, &G258)
+  02a0 [00ac0] 0064f833  L8 = 100
+  02a1 [00ac4] 00f8f822  L8 = float(L8)
+  02a2 [00ac8] 0000f932  L7 = 1056964608 (0x3f000000)
+  02a4 [00ad0] 0005f733  L9 = 5
+loc_02a5:
+  02a5 [00ad4] 0102fa47  L6 = &G258
+  02a6 [00ad8] f7fafb65  L5 = L6@[L9]
+  02a7 [00adc] f8fbfb2d  L5 = L5 *. L8
+  02a8 [00ae0] 00fbfd0e  L3 = L5 < 0
+  02a9 [00ae4] 02acfd3e  if L3 goto 0x02ac
+  02aa [00ae8] f9fbfb2b  L5 = L5 +. L7
+  02ab [00aec] 02ad0044  goto 0x02ad
+loc_02ac:
+  02ac [00af0] f9fbfb2c  L5 = L5 -. L7
+loc_02ad:
+  02ad [00af4] 00fbfb31  L5 = int(L5)
+  02ae [00af8] 00d4fc47  L4 = &G212
+  02af [00afc] f7fcfb66  L4@[L9] = L5
+  02b0 [00b00] fffb0150  push L5 tag 1
+  02b1 [00b04] 01f7f718  L9 = L9 - 1
+  02b2 [00b08] 00f7fa0c  L6 = L9 >= 0
+  02b3 [00b0c] 02a5fa3e  if L6 goto 0x02a5
+  02b4 [00b10] 00060035  push 6
+  02b5 [00b14] 00300069  push &G48   ; 'W {} {} {} {} {} {}\n'
+  02b6 [00b18] 000e0035  push 14
+  02b7 [00b1c] 00430067  builtin! 0x43 printf
+  02b8 [00b20] 00000057  return
+func_02b9:
+  02b9 [00b24] fff40054  enter 12   ; frame of 12 words; initialiser sets 44 bytes to zero
+  02bb [00b2c] 00b4fb49  L5 = G180
+  02bc [00b30] 0064f833  L8 = 100
+  02bd [00b34] 00f8f822  L8 = float(L8)
+  02be [00b38] f8fbfb2d  L5 = L5 *. L8
+  02bf [00b3c] 0000f932  L7 = 1056964608 (0x3f000000)
+  02c1 [00b44] f9fbfb2b  L5 = L5 +. L7
+  02c2 [00b48] 00fbfb31  L5 = int(L5)
+  02c3 [00b4c] fffb0150  push L5 tag 1
+  02c4 [00b50] 00010035  push 1
+  02c5 [00b54] 00360069  push &G54   ; 'L {}\n'
+  02c6 [00b58] 00040035  push 4
+  02c7 [00b5c] 00430067  builtin! 0x43 printf   ; (&G54 'L {}\n', 1, L5:1)
+  02c8 [00b60] 00000057  return
+func_02c9:
+  02c9 [00b64] fff20054  enter 14   ; frame of 14 words; initialiser sets 52 bytes to zero
+  02cb [00b6c] 00000035  push 0
+  02cc [00b70] 020c8145  call 0x020c   ; ()
+  02cd [00b74] fffa0052  pop L6
+  02ce [00b78] 00befa4b  G190 = L6
+loc_02cf:
+  02cf [00b7c] 00000035  push 0
+  02d0 [00b80] 02378145  call 0x0237   ; ()
+  02d1 [00b84] 00000035  push 0
+  02d2 [00b88] 00010035  push 1
+  02d3 [00b8c] 02768145  call 0x0276   ; (0)
+  02d4 [00b90] 00000035  push 0
+  02d5 [00b94] 020c8145  call 0x020c   ; ()
+  02d6 [00b98] fffa0052  pop L6
+  02d7 [00b9c] 00bdfb49  L5 = G189
+  02d8 [00ba0] fbfafc17  L4 = L6 - L5
+  02d9 [00ba4] 00c8fb33  L5 = 200
+  02da [00ba8] fbfcfd0d  L3 = L4 < L5
+  02db [00bac] 02f0fd3e  if L3 goto 0x02f0
+  02dc [00bb0] 00bdfa4b  G189 = L6
+  02dd [00bb4] 00000035  push 0
+  02de [00bb8] 02168145  call 0x0216   ; ()
+  02df [00bbc] 00000035  push 0
+  02e0 [00bc0] 003e8356  call robotlib:0x3e robotisfinished   ; ()
+  02e1 [00bc4] fffb0052  pop L5
+  02e2 [00bc8] fffb0050  push L5
+  02e3 [00bcc] 00880069  push &G136   ; 'robotisfinished'
+  02e4 [00bd0] 00020035  push 2
+  02e5 [00bd4] 021d8145  call 0x021d   ; (&G136 'robotisfinished', L5)
+  02e6 [00bd8] fffb0052  pop L5
+  02e7 [00bdc] 00fbfc0e  L4 = L5 < 0
+  02e8 [00be0] 02ebfc3e  if L4 goto 0x02eb
+  02e9 [00be4] 00c4fc49  L4 = G196
+  02ea [00be8] 02eefc3f  ifnot L4 goto 0x02ee
+loc_02eb:
+  02eb [00bec] fffb0050  push L5
+  02ec [00bf0] 00010035  push 1
+  02ed [00bf4] 044c8145  call 0x044c   ; (L5)
+loc_02ee:
+  02ee [00bf8] 00fbfc0a  L4 = L5 > 0
+  02ef [00bfc] 02fdfc3e  if L4 goto 0x02fd
+loc_02f0:
+  02f0 [00c00] 00000035  push 0
+  02f1 [00c04] 020c8145  call 0x020c   ; ()
+  02f2 [00c08] fffa0052  pop L6
+  02f3 [00c0c] 00befb49  L5 = G190
+  02f4 [00c10] fbfafc17  L4 = L6 - L5
+  02f5 [00c14] 00affb49  L5 = G175
+  02f6 [00c18] fbfcfd0b  L3 = L4 >= L5
+  02f7 [00c1c] 02fdfd3e  if L3 goto 0x02fd
+  02f8 [00c20] 000a0035  push 10
+  02f9 [00c24] 00010035  push 1
+  02fa [00c28] 00148256  call syslib:0x14 delay   ; (10)
+  02fb [00c2c] 0000005a  check pop >= 0
+  02fc [00c30] 02cf0044  goto 0x02cf
+loc_02fd:
+  02fd [00c34] 00000057  return
+func_02fe:
+  02fe [00c38] fff20054  enter 14   ; frame of 14 words; initialiser sets 52 bytes to zero
+  0300 [00c40] 0000fa33  L6 = 0
+  0301 [00c44] 00c7fa4b  G199 = L6
+  0302 [00c48] 00c8fa4b  G200 = L6
+  0303 [00c4c] 00c9fa4b  G201 = L6
+  0304 [00c50] 0001fa33  L6 = 1
+  0305 [00c54] 00cdfa4b  G205 = L6
+  0306 [00c58] 00000035  push 0
+  0307 [00c5c] 020c8145  call 0x020c   ; ()
+  0308 [00c60] fff70052  pop L9
+loc_0309:
+  0309 [00c64] 00c7fa49  L6 = G199
+  030a [00c68] 00abfb49  L5 = G171
+  030b [00c6c] fbfafc0b  L4 = L6 >= L5
+  030c [00c70] 0340fc3e  if L4 goto 0x0340
+  030d [00c74] 00000035  push 0
+  030e [00c78] 02378145  call 0x0237   ; ()
+  030f [00c7c] 00000035  push 0
+  0310 [00c80] 020c8145  call 0x020c   ; ()
+  0311 [00c84] fffa0052  pop L6
+  0312 [00c88] f7fafb17  L5 = L6 - L9
+  0313 [00c8c] 0000fd32  L3 = 20000 (0x4e20)
+  0315 [00c94] fdfbfc09  L4 = L5 > L3
+  0316 [00c98] 033cfc3e  if L4 goto 0x033c
+  0317 [00c9c] 00010035  push 1
+  0318 [00ca0] 00b10069  push &G177   ; ''
+  0319 [00ca4] 00b0fa49  L6 = G176
+  031a [00ca8] fffa0050  push L6
+  031b [00cac] 00030035  push 3
+  031c [00cb0] 0028005b  builtin 0x28 reads   ; (L6, &G177 '', 1)
+  031d [00cb4] fffb0052  pop L5
+  031e [00cb8] 00fbfc0a  L4 = L5 > 0
+  031f [00cbc] 032efc3f  ifnot L4 goto 0x032e
+  0320 [00cc0] 00000035  push 0
+  0321 [00cc4] 00b10069  push &G177   ; ''
+  0322 [00cc8] 00020035  push 2
+  0323 [00ccc] 0083005b  builtin 0x83 str_chr_get   ; (&G177 '', 0)
+  0324 [00cd0] fffa0052  pop L6
+  0325 [00cd4] fffa0050  push L6
+  0326 [00cd8] 00010035  push 1
+  0327 [00cdc] 03738145  call 0x0373   ; (L6)
+  0328 [00ce0] fffb0052  pop L5
+  0329 [00ce4] 0309fb3f  ifnot L5 goto 0x0309
+  032a [00ce8] 00000035  push 0
+  032b [00cec] 020c8145  call 0x020c   ; ()
+  032c [00cf0] fff70052  pop L9
+  032d [00cf4] 03090044  goto 0x0309
+loc_032e:
+  032e [00cf8] ddfbfc06  L4 = L5 == -35
+  032f [00cfc] 0337fc3e  if L4 goto 0x0337
+  0330 [00d00] 00fbfc06  L4 = L5 == 0
+  0331 [00d04] 0337fc3e  if L4 goto 0x0337
+  0332 [00d08] fcfbfc06  L4 = L5 == -4
+  0333 [00d0c] 0309fc3e  if L4 goto 0x0309
+  0334 [00d10] fffb0050  push L5
+  0335 [00d14] 00010035  push 1
+  0336 [00d18] 044c8145  call 0x044c   ; (L5)
+loc_0337:
+  0337 [00d1c] 000a0035  push 10
+  0338 [00d20] 00010035  push 1
+  0339 [00d24] 00148256  call syslib:0x14 delay   ; (10)
+  033a [00d28] 0000005a  check pop >= 0
+  033b [00d2c] 03090044  goto 0x0309
+loc_033c:
+  033c [00d30] 00580069  push &G88   ; 'timeout reading locations'
+  033d [00d34] ffc20035  push -62
+  033e [00d38] 00020035  push 2
+  033f [00d3c] 04408145  call 0x0440   ; (-62, &G88 'timeout reading locations')
+loc_0340:
+  0340 [00d40] 00000057  return
+func_0341:
+  0341 [00d44] fff40054  enter 12   ; frame of 12 words; initialiser sets 44 bytes to zero
+  0343 [00d4c] 00000035  push 0
+  0344 [00d50] 020c8145  call 0x020c   ; ()
+  0345 [00d54] fff70052  pop L9
+loc_0346:
+  0346 [00d58] 00000035  push 0
+  0347 [00d5c] 02378145  call 0x0237   ; ()
+  0348 [00d60] 00010035  push 1
+  0349 [00d64] 00b10069  push &G177   ; ''
+  034a [00d68] 00b0fa49  L6 = G176
+  034b [00d6c] fffa0050  push L6
+  034c [00d70] 00030035  push 3
+  034d [00d74] 0028005b  builtin 0x28 reads   ; (L6, &G177 '', 1)
+  034e [00d78] fffb0052  pop L5
+  034f [00d7c] 00fbfc0a  L4 = L5 > 0
+  0350 [00d80] 035afc3f  ifnot L4 goto 0x035a
+  0351 [00d84] 00000035  push 0
+  0352 [00d88] 00b10069  push &G177   ; ''
+  0353 [00d8c] 00020035  push 2
+  0354 [00d90] 0083005b  builtin 0x83 str_chr_get   ; (&G177 '', 0)
+  0355 [00d94] fffa0052  pop L6
+  0356 [00d98] 0afafc06  L4 = L6 == 10
+  0357 [00d9c] 0346fc3e  if L4 goto 0x0346
+  0358 [00da0] 67fafc06  L4 = L6 == 103
+  0359 [00da4] fffc0058  return L4
+loc_035a:
+  035a [00da8] ddfbfc06  L4 = L5 == -35
+  035b [00dac] 0363fc3e  if L4 goto 0x0363
+  035c [00db0] 00fbfc06  L4 = L5 == 0
+  035d [00db4] 0363fc3e  if L4 goto 0x0363
+  035e [00db8] fcfbfc06  L4 = L5 == -4
+  035f [00dbc] 0346fc3e  if L4 goto 0x0346
+  0360 [00dc0] fffb0050  push L5
+  0361 [00dc4] 00010035  push 1
+  0362 [00dc8] 044c8145  call 0x044c   ; (L5)
+loc_0363:
+  0363 [00dcc] 00000035  push 0
+  0364 [00dd0] 020c8145  call 0x020c   ; ()
+  0365 [00dd4] fffa0052  pop L6
+  0366 [00dd8] f7fafb17  L5 = L6 - L9
+  0367 [00ddc] 0000fd32  L3 = 15000 (0x3a98)
+  0369 [00de4] fdfbfc09  L4 = L5 > L3
+  036a [00de8] 0370fc3e  if L4 goto 0x0370
+  036b [00dec] 000a0035  push 10
+  036c [00df0] 00010035  push 1
+  036d [00df4] 00148256  call syslib:0x14 delay   ; (10)
+  036e [00df8] 0000005a  check pop >= 0
+  036f [00dfc] 03460044  goto 0x0346
+loc_0370:
+  0370 [00e00] 0000fb33  L5 = 0
+  0371 [00e04] fffb0058  return L5
+  0372 [00e08] 00000058  return 0
+func_0373:
+  0373 [00e0c] fff40054  enter 12   ; frame of 12 words; initialiser sets 44 bytes to zero
+  0375 [00e14] 00c8fa49  L6 = G200
+  0376 [00e18] 037afa3f  ifnot L6 goto 0x037a
+  0377 [00e1c] 01fafb06  L5 = L6 == 1
+  0378 [00e20] 0387fb3e  if L5 goto 0x0387
+  0379 [00e24] 03930044  goto 0x0393
+loc_037a:
+  037a [00e28] 00cdfa49  L6 = G205
+  037b [00e2c] 037efa3f  ifnot L6 goto 0x037e
+  037c [00e30] 0a03fb06  L5 = A3 == 10
+  037d [00e34] 0391fb3e  if L5 goto 0x0391
+loc_037e:
+  037e [00e38] 0000fa33  L6 = 0
+  037f [00e3c] 00cdfa4b  G205 = L6
+  0380 [00e40] 00cafa4b  G202 = L6
+  0381 [00e44] 2d03fb06  L5 = A3 == 45
+  0382 [00e48] 0387fb3f  ifnot L5 goto 0x0387
+  0383 [00e4c] 0001fb33  L5 = 1
+  0384 [00e50] 00cafb4b  G202 = L5
+  0385 [00e54] 00c8fb4b  G200 = L5
+  0386 [00e58] 03910044  goto 0x0391
+loc_0387:
+  0387 [00e5c] 3003fb0c  L5 = A3 >= 48
+  0388 [00e60] 3903fc10  L4 = A3 <= 57
+  0389 [00e64] fcfbfb01  L5 = L5 && L4
+  038a [00e68] 03bafb3f  ifnot L5 goto 0x03ba
+  038b [00e6c] 3003fc18  L4 = A3 - 48
+  038c [00e70] 00ccfc4b  G204 = L4
+  038d [00e74] 0001fb33  L5 = 1
+  038e [00e78] 00cbfb4b  G203 = L5
+  038f [00e7c] 0002fb33  L5 = 2
+  0390 [00e80] 00c8fb4b  G200 = L5
+loc_0391:
+  0391 [00e84] 0000fb33  L5 = 0
+  0392 [00e88] fffb0058  return L5
+loc_0393:
+  0393 [00e8c] 3003fb0c  L5 = A3 >= 48
+  0394 [00e90] 3903fc10  L4 = A3 <= 57
+  0395 [00e94] fcfbfb01  L5 = L5 && L4
+  0396 [00e98] 03a2fb3f  ifnot L5 goto 0x03a2
+  0397 [00e9c] 00cbfa49  L6 = G203
+  0398 [00ea0] 08fafb0a  L5 = L6 > 8
+  0399 [00ea4] 03bafb3e  if L5 goto 0x03ba
+  039a [00ea8] 01fafa16  L6 = L6 + 1
+  039b [00eac] 00cbfa4b  G203 = L6
+  039c [00eb0] 00ccfa49  L6 = G204
+  039d [00eb4] 0afafa1a  L6 = L6 * 10
+  039e [00eb8] 3003fc18  L4 = A3 - 48
+  039f [00ebc] fcfafa15  L6 = L6 + L4
+  03a0 [00ec0] 00ccfa4b  G204 = L6
+  03a1 [00ec4] 03910044  goto 0x0391
+loc_03a2:
+  03a2 [00ec8] 2003fb06  L5 = A3 == 32
+  03a3 [00ecc] 03affb3e  if L5 goto 0x03af
+  03a4 [00ed0] 0d03fb06  L5 = A3 == 13
+  03a5 [00ed4] 03bafb3f  ifnot L5 goto 0x03ba
+  03a6 [00ed8] 00c9fa49  L6 = G201
+  03a7 [00edc] 05fafb06  L5 = L6 == 5
+  03a8 [00ee0] 03bafb3f  ifnot L5 goto 0x03ba
+  03a9 [00ee4] 00000035  push 0
+  03aa [00ee8] 03bf8145  call 0x03bf   ; ()
+  03ab [00eec] 00000035  push 0
+  03ac [00ef0] 03c98145  call 0x03c9   ; ()
+  03ad [00ef4] fffb0052  pop L5
+  03ae [00ef8] fffb0058  return L5
+loc_03af:
+  03af [00efc] 00c9fa49  L6 = G201
+  03b0 [00f00] 04fafb0a  L5 = L6 > 4
+  03b1 [00f04] 03bafb3e  if L5 goto 0x03ba
+  03b2 [00f08] 00000035  push 0
+  03b3 [00f0c] 03bf8145  call 0x03bf   ; ()
+  03b4 [00f10] 00c9fa49  L6 = G201
+  03b5 [00f14] 01fafa16  L6 = L6 + 1
+  03b6 [00f18] 00c9fa4b  G201 = L6
+  03b7 [00f1c] 0000fb33  L5 = 0
+  03b8 [00f20] 00c8fb4b  G200 = L5
+  03b9 [00f24] 03910044  goto 0x0391
+loc_03ba:
+  03ba [00f28] 004b0069  push &G75   ; 'bad location line'
+  03bb [00f2c] ffea0035  push -22
+  03bc [00f30] 00020035  push 2
+  03bd [00f34] 04408145  call 0x0440   ; (-22, &G75 'bad location line')
+  03be [00f38] 00000058  return 0
+func_03bf:
+  03bf [00f3c] fff80054  enter 8   ; frame of 8 words; initialiser sets 28 bytes to zero
+  03c1 [00f44] 00ccfa49  L6 = G204
+  03c2 [00f48] 00cafb49  L5 = G202
+  03c3 [00f4c] 03c5fb3f  ifnot L5 goto 0x03c5
+  03c4 [00f50] 00fafa1f  L6 = -L6
+loc_03c5:
+  03c5 [00f54] 00c9fb49  L5 = G201
+  03c6 [00f58] 00cefc47  L4 = &G206
+  03c7 [00f5c] fbfcfa66  L4@[L5] = L6
+  03c8 [00f60] 00000057  return
+func_03c9:
+  03c9 [00f64] fff20054  enter 14   ; frame of 14 words; initialiser sets 52 bytes to zero
+  03cb [00f6c] 0000f733  L9 = 0
+loc_03cc:
+  03cc [00f70] 00cef947  L7 = &G206
+  03cd [00f74] f7f9fa65  L6 = L7@[L9]
+  03ce [00f78] 009ff947  L7 = &G159
+  03cf [00f7c] f7f9fb65  L5 = L7@[L9]
+  03d0 [00f80] fbfafc0d  L4 = L6 < L5
+  03d1 [00f84] 03f2fc3e  if L4 goto 0x03f2
+  03d2 [00f88] 00a5f947  L7 = &G165
+  03d3 [00f8c] f7f9fb65  L5 = L7@[L9]
+  03d4 [00f90] fbfafc09  L4 = L6 > L5
+  03d5 [00f94] 03f2fc3e  if L4 goto 0x03f2
+  03d6 [00f98] 01f7f716  L9 = L9 + 1
+  03d7 [00f9c] 06f7fc0e  L4 = L9 < 6
+  03d8 [00fa0] 03ccfc3e  if L4 goto 0x03cc
+  03d9 [00fa4] 013bf947  L7 = &G315
+  03da [00fa8] 00c7fa49  L6 = G199
+  03db [00fac] 09fafa1a  L6 = L6 * 9
+  03dc [00fb0] faf9f915  L7 = L7 + L6
+  03dd [00fb4] 0000f733  L9 = 0
+loc_03de:
+  03de [00fb8] 00cef847  L8 = &G206
+  03df [00fbc] f7f8fa65  L6 = L8@[L9]
+  03e0 [00fc0] f7f9fa66  L7@[L9] = L6
+  03e1 [00fc4] 01f7f716  L9 = L9 + 1
+  03e2 [00fc8] 06f7fc0e  L4 = L9 < 6
+  03e3 [00fcc] 03defc3e  if L4 goto 0x03de
+  03e4 [00fd0] 00c7fa49  L6 = G199
+  03e5 [00fd4] 01fafa16  L6 = L6 + 1
+  03e6 [00fd8] 00c7fa4b  G199 = L6
+  03e7 [00fdc] fffa0150  push L6 tag 1
+  03e8 [00fe0] 00010035  push 1
+  03e9 [00fe4] 00390069  push &G57   ; 'K {}\n'
+  03ea [00fe8] 00040035  push 4
+  03eb [00fec] 00430067  builtin! 0x43 printf   ; (&G57 'K {}\n', 1, L6:1)
+  03ec [00ff0] 0000fa33  L6 = 0
+  03ed [00ff4] 00c8fa4b  G200 = L6
+  03ee [00ff8] 00c9fa4b  G201 = L6
+  03ef [00ffc] 0001fa33  L6 = 1
+  03f0 [01000] 00cdfa4b  G205 = L6
+  03f1 [01004] fffa0058  return L6
+loc_03f2:
+  03f2 [01008] 00510069  push &G81   ; 'location out of range'
+  03f3 [0100c] ffde0035  push -34
+  03f4 [01010] 00020035  push 2
+  03f5 [01014] 04408145  call 0x0440   ; (-34, &G81 'location out of range')
+  03f6 [01018] 00000058  return 0
+func_03f7:
+  03f7 [0101c] ffec0054  enter 20   ; frame of 20 words; initialiser sets 76 bytes to zero
+  03f9 [01024] 0000f733  L9 = 0
+loc_03fa:
+  03fa [01028] 00abfa49  L6 = G171
+  03fb [0102c] faf7fb0b  L5 = L9 >= L6
+  03fc [01030] 0428fb3e  if L5 goto 0x0428
+  03fd [01034] 013bf947  L7 = &G315
+  03fe [01038] 09f7fa1a  L6 = L9 * 9
+  03ff [0103c] faf9f915  L7 = L7 + L6
+  0400 [01040] 00d4f647  L10 = &G212
+  0401 [01044] 0403f73f  ifnot L9 goto 0x0403
+  0402 [01048] 09f9f618  L10 = L7 - 9
+loc_0403:
+  0403 [0104c] 0000f833  L8 = 0
+loc_0404:
+  0404 [01050] f8f9fa65  L6 = L7@[L8]
+  0405 [01054] 00d4fb47  L5 = &G212
+  0406 [01058] f8fbfb65  L5 = L5@[L8]
+  0407 [0105c] fbfafa17  L6 = L6 - L5
+  0408 [01060] 00dafb47  L5 = &G218
+  0409 [01064] f8fbfa66  L5@[L8] = L6
+  040a [01068] f8f9fa65  L6 = L7@[L8]
+  040b [0106c] f8f6fb65  L5 = L10@[L8]
+  040c [01070] fbfafa17  L6 = L6 - L5
+  040d [01074] 00ddfb47  L5 = &G221
+  040e [01078] f8fbfa66  L5@[L8] = L6
+  040f [0107c] 01f8f816  L8 = L8 + 1
+  0410 [01080] 03f8fb0e  L5 = L8 < 3
+  0411 [01084] 0404fb3e  if L5 goto 0x0404
+  0412 [01088] 75300035  push 30000
+  0413 [0108c] 00da0069  push &G218
+  0414 [01090] 00020035  push 2
+  0415 [01094] 04298145  call 0x0429   ; (&G218, 30000)
+  0416 [01098] fffb0052  pop L5
+  0417 [0109c] 0420fb3f  ifnot L5 goto 0x0420
+  0418 [010a0] 17700035  push 6000
+  0419 [010a4] 00dd0069  push &G221
+  041a [010a8] 00020035  push 2
+  041b [010ac] 04298145  call 0x0429   ; (&G221, 6000)
+  041c [010b0] fffb0052  pop L5
+  041d [010b4] 0424fb3f  ifnot L5 goto 0x0424
+  041e [010b8] 01f7f716  L9 = L9 + 1
+  041f [010bc] 03fa0044  goto 0x03fa
+loc_0420:
+  0420 [010c0] 00600069  push &G96   ; 'location out of reach'
+  0421 [010c4] fff90035  push -7
+  0422 [010c8] 00020035  push 2
+  0423 [010cc] 04408145  call 0x0440   ; (-7, &G96 'location out of reach')
+loc_0424:
+  0424 [010d0] 00670069  push &G103   ; 'step too long'
+  0425 [010d4] fff80035  push -8
+  0426 [010d8] 00020035  push 2
+  0427 [010dc] 04408145  call 0x0440   ; (-8, &G103 'step too long')
+loc_0428:
+  0428 [010e0] 00000057  return
+func_0429:
+  0429 [010e4] fff00054  enter 16   ; frame of 16 words; initialiser sets 60 bytes to zero
+  042b [010ec] 0003f616  L10 = A3 + 0
+  042c [010f0] 0004f81f  L8 = -A4
+  042d [010f4] 0404f519  L11 = A4 * A4
+  042e [010f8] 0000f733  L9 = 0
+  042f [010fc] 0000f933  L7 = 0
+loc_0430:
+  0430 [01100] f7f6fa65  L6 = L10@[L9]
+  0431 [01104] 04fafb09  L5 = L6 > A4
+  0432 [01108] 043efb3e  if L5 goto 0x043e
+  0433 [0110c] f8fafb0d  L5 = L6 < L8
+  0434 [01110] 043efb3e  if L5 goto 0x043e
+  0435 [01114] fafafa19  L6 = L6 * L6
+  0436 [01118] faf9f915  L7 = L7 + L6
+  0437 [0111c] f5f9fb09  L5 = L7 > L11
+  0438 [01120] 043efb3e  if L5 goto 0x043e
+  0439 [01124] 01f7f716  L9 = L9 + 1
+  043a [01128] 03f7fb0e  L5 = L9 < 3
+  043b [0112c] 0430fb3e  if L5 goto 0x0430
+  043c [01130] 0001fb33  L5 = 1
+  043d [01134] fffb0058  return L5
+loc_043e:
+  043e [01138] 0000fb33  L5 = 0
+  043f [0113c] fffb0058  return L5
+func_0440:
+  0440 [01140] fff60054  enter 10   ; frame of 10 words; initialiser sets 36 bytes to zero
+  0442 [01148] 00041350  push A4 tag 19
+  0443 [0114c] 00030150  push A3 tag 1
+  0444 [01150] 00020035  push 2
+  0445 [01154] 00270069  push &G39   ; 'E {} {}\n'
+  0446 [01158] 00060035  push 6
+  0447 [0115c] 00430067  builtin! 0x43 printf   ; (&G39 'E {} {}\n', 2, A3:1, A4:19)
+  0448 [01160] 00000035  push 0
+  0449 [01164] 00010035  push 1
+  044a [01168] 04958145  call 0x0495   ; (0)
+  044b [0116c] 00000057  return
+func_044c:
+  044c [01170] fff60054  enter 10   ; frame of 10 words; initialiser sets 36 bytes to zero
+  044e [01178] 00c4fa49  L6 = G196
+  044f [0117c] 045ffa3e  if L6 goto 0x045f
+  0450 [01180] 0003fb1f  L5 = -A3
+  0451 [01184] fffb0050  push L5
+  0452 [01188] 00010035  push 1
+  0453 [0118c] 00078256  call syslib:0x7 str_error   ; (L5)
+  0454 [01190] fffa0052  pop L6
+  0455 [01194] fffa1350  push L6 tag 19
+  0456 [01198] 00030150  push A3 tag 1
+  0457 [0119c] 00020035  push 2
+  0458 [011a0] 00270069  push &G39   ; 'E {} {}\n'
+  0459 [011a4] 00060035  push 6
+  045a [011a8] 00430067  builtin! 0x43 printf   ; (&G39 'E {} {}\n', 2, A3:1, L6:19)
+  045b [011ac] 00000035  push 0
+  045c [011b0] 00010035  push 1
+  045d [011b4] 04958145  call 0x0495   ; (0)
+  045e [011b8] 00000057  return
+loc_045f:
+  045f [011bc] 00c0fa49  L6 = G192
+  0460 [011c0] 048dfa3f  ifnot L6 goto 0x048d
+  0461 [011c4] 00000035  push 0
+  0462 [011c8] 02168145  call 0x0216   ; ()
+  0463 [011cc] 00c50069  push &G197
+  0464 [011d0] 00010035  push 1
+  0465 [011d4] 007a8356  call robotlib:0x7a robot_error_get   ; (&G197)
+  0466 [011d8] fffb0052  pop L5
+  0467 [011dc] fffb0050  push L5
+  0468 [011e0] 009a0069  push &G154   ; 'robot_error_get'
+  0469 [011e4] 00020035  push 2
+  046a [011e8] 021d8145  call 0x021d   ; (&G154 'robot_error_get', L5)
+  046b [011ec] fffb0052  pop L5
+  046c [011f0] d6fbfc06  L4 = L5 == -42
+  046d [011f4] 047dfc3f  ifnot L4 goto 0x047d
+  046e [011f8] 044c0035  push 1100
+  046f [011fc] 00010035  push 1
+  0470 [01200] 00148256  call syslib:0x14 delay   ; (1100)
+  0471 [01204] 0000005a  check pop >= 0
+  0472 [01208] 00000035  push 0
+  0473 [0120c] 02168145  call 0x0216   ; ()
+  0474 [01210] 00c50069  push &G197
+  0475 [01214] 00010035  push 1
+  0476 [01218] 007a8356  call robotlib:0x7a robot_error_get   ; (&G197)
+  0477 [0121c] fffb0052  pop L5
+  0478 [01220] fffb0050  push L5
+  0479 [01224] 009a0069  push &G154   ; 'robot_error_get'
+  047a [01228] 00020035  push 2
+  047b [0122c] 021d8145  call 0x021d   ; (&G154 'robot_error_get', L5)
+  047c [01230] fffb0052  pop L5
+loc_047d:
+  047d [01234] 00fbfc0e  L4 = L5 < 0
+  047e [01238] 048dfc3e  if L4 goto 0x048d
+  047f [0123c] 00c5fa49  L6 = G197
+  0480 [01240] 048dfa3f  ifnot L6 goto 0x048d
+  0481 [01244] 00fafb1f  L5 = -L6
+  0482 [01248] fffb0050  push L5
+  0483 [0124c] 00010035  push 1
+  0484 [01250] 00078256  call syslib:0x7 str_error   ; (L5)
+  0485 [01254] fffb0052  pop L5
+  0486 [01258] fffb1350  push L5 tag 19
+  0487 [0125c] fffa0150  push L6 tag 1
+  0488 [01260] 00020035  push 2
+  0489 [01264] 003c0069  push &G60   ; 'A {} {}\n'
+  048a [01268] 00060035  push 6
+  048b [0126c] 00430067  builtin! 0x43 printf   ; (&G60 'A {} {}\n', 2, L6:1, L5:19)
+  048c [01270] 04910044  goto 0x0491
+loc_048d:
+  048d [01274] 00000035  push 0
+  048e [01278] 003f0069  push &G63   ; 'A abort\n'
+  048f [0127c] 00020035  push 2
+  0490 [01280] 00430067  builtin! 0x43 printf   ; (&G63 'A abort\n', 0)
+loc_0491:
+  0491 [01284] 00000035  push 0
+  0492 [01288] 00010035  push 1
+  0493 [0128c] 04958145  call 0x0495   ; (0)
+  0494 [01290] 00000057  return
+func_0495:
+  0495 [01294] fff60054  enter 10   ; frame of 10 words; initialiser sets 36 bytes to zero
+  0497 [0129c] 00c0fa49  L6 = G192
+  0498 [012a0] 04dbfa3f  ifnot L6 goto 0x04db
+  0499 [012a4] 0000fa33  L6 = 0
+  049a [012a8] 00c0fa4b  G192 = L6
+  049b [012ac] 00c4fa49  L6 = G196
+  049c [012b0] 04a7fa3e  if L6 goto 0x04a7
+  049d [012b4] 00000035  push 0
+  049e [012b8] 02168145  call 0x0216   ; ()
+  049f [012bc] 00000035  push 0
+  04a0 [012c0] 00218356  call robotlib:0x21 halt   ; ()
+  04a1 [012c4] fffb0052  pop L5
+  04a2 [012c8] fffb0050  push L5
+  04a3 [012cc] 00750069  push &G117   ; 'halt'
+  04a4 [012d0] 00020035  push 2
+  04a5 [012d4] 021d8145  call 0x021d   ; (&G117 'halt', L5)
+  04a6 [012d8] fffb0052  pop L5
+loc_04a7:
+  04a7 [012dc] 00c1fa49  L6 = G193
+  04a8 [012e0] 04b4fa3f  ifnot L6 goto 0x04b4
+  04a9 [012e4] 00000035  push 0
+  04aa [012e8] 02168145  call 0x0216   ; ()
+  04ab [012ec] 00000035  push 0
+  04ac [012f0] 00010035  push 1
+  04ad [012f4] 003f8356  call robotlib:0x3f online   ; (0)
+  04ae [012f8] fffb0052  pop L5
+  04af [012fc] fffb0050  push L5
+  04b0 [01300] 008d0069  push &G141   ; 'online'
+  04b1 [01304] 00020035  push 2
+  04b2 [01308] 021d8145  call 0x021d   ; (&G141 'online', L5)
+  04b3 [0130c] fffb0052  pop L5
+loc_04b4:
+  04b4 [01310] 00c2fa49  L6 = G194
+  04b5 [01314] 04c2fa3f  ifnot L6 goto 0x04c2
+  04b6 [01318] 00000035  push 0
+  04b7 [0131c] 02168145  call 0x0216   ; ()
+  04b8 [01320] 00b3fa49  L6 = G179
+  04b9 [01324] fffa0050  push L6
+  04ba [01328] 00010035  push 1
+  04bb [0132c] 00448356  call robotlib:0x44 speed_set   ; (L6)
+  04bc [01330] fffb0052  pop L5
+  04bd [01334] fffb0050  push L5
+  04be [01338] 00940069  push &G148   ; 'speed_set'
+  04bf [0133c] 00020035  push 2
+  04c0 [01340] 021d8145  call 0x021d   ; (&G148 'speed_set', L5)
+  04c1 [01344] fffb0052  pop L5
+loc_04c2:
+  04c2 [01348] 00c3fa49  L6 = G195
+  04c3 [0134c] 04d1fa3f  ifnot L6 goto 0x04d1
+  04c4 [01350] 0000fa33  L6 = 0
+  04c5 [01354] 00c3fa4b  G195 = L6
+  04c6 [01358] 00000035  push 0
+  04c7 [0135c] 02168145  call 0x0216   ; ()
+  04c8 [01360] 00b40069  push &G180
+  04c9 [01364] 00010035  push 1
+  04ca [01368] 00278356  call robotlib:0x27 linspd_set   ; (&G180)
+  04cb [0136c] fffb0052  pop L5
+  04cc [01370] fffb0050  push L5
+  04cd [01374] 007b0069  push &G123   ; 'linspd_set'
+  04ce [01378] 00020035  push 2
+  04cf [0137c] 021d8145  call 0x021d   ; (&G123 'linspd_set', L5)
+  04d0 [01380] fffb0052  pop L5
+loc_04d1:
+  04d1 [01384] 00000035  push 0
+  04d2 [01388] 02168145  call 0x0216   ; ()
+  04d3 [0138c] 00000035  push 0
+  04d4 [01390] 00048356  call robotlib:0x4 ctl_rel   ; ()
+  04d5 [01394] fffb0052  pop L5
+  04d6 [01398] fffb0050  push L5
+  04d7 [0139c] 006f0069  push &G111   ; 'ctl_rel'
+  04d8 [013a0] 00020035  push 2
+  04d9 [013a4] 021d8145  call 0x021d   ; (&G111 'ctl_rel', L5)
+  04da [013a8] fffb0052  pop L5
+loc_04db:
+  04db [013ac] 00010035  push 1
+  04dc [013b0] 00010035  push 1
+  04dd [013b4] 00000067  builtin! 0x0 exit   ; (1)
+  04de [013b8] 00000057  return
+; data segment
+  G0     string[36] '{}: invalid command line arguments.\n'
+  G10    string[48] 'Usage: {} count speed linspd approach limit_ms\n'
+  G23    string[8] '/dev/cin'
+  G26    string[20] 'M {} {} {} {} {}\n'
+  G32    string[24] 'P {} {} {} {} {} {} {}\n'
+  G39    string[8] 'E {} {}\n'
+  G42    string[20] 'I {} {} {} {} {}\n'
+  G48    string[20] 'W {} {} {} {} {} {}\n'
+  G54    string[8] 'L {}\n'
+  G57    string[8] 'K {}\n'
+  G60    string[8] 'A {} {}\n'
+  G63    string[8] 'A abort\n'
+  G66    string[4] 'N\n'
+  G68    string[4] 'R\n'
+  G70    string[4] 'Q\n'
+  G72    string[8] 'done\n'
+  G75    string[20] 'bad location line'
+  G81    string[24] 'location out of range'
+  G88    string[28] 'timeout reading locations'
+  G96    string[24] 'location out of reach'
+  G103   string[16] 'step too long'
+  G108   string[8] 'ctl_get'
+  G111   string[8] 'ctl_rel'
+  G114   string[8] 'pos_get'
+  G117   string[4] 'halt'
+  G119   string[12] 'linspd_get'
+  G123   string[12] 'linspd_set'
+  G127   string[8] 'moves'
+  G130   string[8] 'cpath'
+  G133   string[8] 'finish'
+  G136   string[16] 'robotisfinished'
+  G141   string[8] 'online'
+  G144   string[12] 'speed_get'
+  G148   string[12] 'speed_set'
+  G152   string[4] 'here'
+  G154   string[16] 'robot_error_get'
+  G159   0xfffea070
+  G160   0xfffea070
+  G162   0xffffb9b0
+  G163   0xffffb9b0
+  G164   0xffffb9b0
+  G165   0x00015f90
+  G166   0x00015f90
+  G167   0x0001c138
+  G168   0x00004650
+  G169   0x00004650
+  G170   0x00004650
+  G177   string[4] ''
+  G188   0xfffe7960
+  G189   0xfffe7960

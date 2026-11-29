@@ -94,22 +94,26 @@ straight go-to moves with a hold-to-run stop. Not started.
 
 Asked for 2026-11-24. The web page's 3D arm should mirror the real arm live, and the page should be
 where the joint positions are seen while jogging. Today the page shows only the simulated arm, and the
-real arm is driven by `scripts/a465-padjog` with nothing on screen.
+real arm is driven by `scripts/a465-padjog` with nothing on screen. (Step 1 below now exists.)
 
 What there is to build it from:
 
 - The arm homes properly (`scripts/a465-home`), so the controller's joint readings are true angles.
 - `jogd`, our program on the controller, answers `p` with all six joints' encoder counts in about
-  0.1 s. `a465/jogd.py` (`JogdArm`) already polls it and has the same methods and `state()` keys as
-  the simulated arm the server uses.
+  0.1 s. `a465/jogd.py` (`JogdArm`) already polls it. It does NOT have the same `state()` keys as the
+  simulated arm (no pose, track, homed, parts ...) and refuses home, go-to by name, cycle, gripper and
+  arm power; `a465/realmode.py` (`RealRobot`) fills in the keys and the refusals for the server.
 
 Steps:
 
-1. A switch for `a465.server` that uses `JogdArm` as its robot, so the 3D view, the joint readouts and
-   the gamepad all work on the real arm. One program owns the serial port, so in this mode the pad has
-   to go through the server.
+1. DONE in code 2026-11-28, not yet tried on the arm: `python3 -m a465.server --arm real` uses `JogdArm`
+   as its robot (built by `a465/realmode.py`, the same code as `a465-padjog --jogd`), so the 3D view,
+   the joint readouts and the gamepad work on the real arm. One program owns the serial port, so the pad
+   goes through the server in this mode. The page refuses everything not yet proven on the arm. First
+   hardware checks are listed in `docs/USAGE.md`'s real-arm paragraph and the session report.
 2. Show what the simulation cannot know: homed or not, the controller's last error line, the speed
-   setting, whether `jogd` is running.
+   setting, whether `jogd` is running. DONE in code with step 1 (the "Real arm" card; "homed" is
+   whether `--zero-at` was given, since `JogdArm` cannot read the home switches).
 3. Position while `jogd` is not running (during homing, or while a program runs): read `w2`.
 4. Later: the page's moves (go to a pose, pick and place) sent to the real arm, tried on the simulated
    arm first.
@@ -190,7 +194,7 @@ Ways to do it, cheapest first:
 - Homing works since 2026-11-24 (`scripts/a465-home`; see `docs/CONTROLLER.md`, "Homing that works").
   Open around it: the controller's proper shutdown command (it complains at boot that it "was not
   properly shut down"), and a straightedge check of joint 5's zero.
-- The web page still shows only the simulated arm: see "Digital twin" above.
+- The web page shows the real arm with `--arm real` (written 2026-11-28, not yet tried on the arm): see "Digital twin" above.
 - Gripper air fittings: see `docs/PNEUMATICS.md`.
 - Watching the home switches during a jog: the always-on status display (`axst &`) slowed every
   command by about 1.5 s and hung the controller's robot server after a stop. Needs another way.

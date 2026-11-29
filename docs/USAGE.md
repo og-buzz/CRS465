@@ -8,7 +8,29 @@ How to run the web interface, the mock robot, the REST API and the PS4 controlle
 sudo apt install python3-aiohttp python3-evdev python3-numpy python3-serial python3-unicorn
 python3 -m a465.server              # http://<this machine>:8465
 python3 -m a465.server --track --carousel   # start with the track and the carousel fitted
+python3 -m a465.server --arm real --zero-at 0,0,0,0,0,0   # the REAL arm: same page, same pad (see below)
 ```
+
+**Real arm in the web page.** `--arm sim` (the default) is the simulated arm, as always. `--arm real`
+builds the same arm that `scripts/a465-padjog --jogd --frames joint,world,tool` builds, with the same
+options under the same names (`--zero-at`, `--max-speed`, `--joint-cap`, `--frame-cap`, `--no-limit-guard`,
+`--poses`, `--goto-speed`, `--no-respeed`, `--stick-speed`, `--program-c`, `--speed`, `--baud`), and the same
+defaults, except that `--frames` defaults to `joint,world,tool` here. The one difference in names:
+`--port` is the web port, so the controller's serial port is `--serial` (default `/dev/ttyUSB0`, or
+`$A465_PORT`). The option checks are in `a465/realmode.py`, which both programs use, so they cannot drift
+apart. One program owns the serial port: stop `a465-padjog` (and the `a465` service, if it runs this mode)
+before starting the other. The page then shows the real arm's joints live in the 3D view and in the
+readouts, with a "Real arm" card for what the status page showed (jogd state, the PAUSE/CONTINUE request,
+the controller's last message, speed and caps, the pad's mode, saved poses, the go-to, the joint-limit
+guard). "TRUE ANGLES" means `--zero-at` was given; without it the angles are the controller's own reading.
+The pad jogs the real arm through the server exactly as `a465-padjog` does (hold L1; Share, Options,
+speed, go-to and select-pose buttons), the arm is halted and the controller left at its `$` prompt on
+Ctrl-C or SIGTERM. **What real mode allows from the page and the API:** HALT, the speed setting, and
+reading state. **What it refuses, with a message, in the API and on the page (buttons greyed):** jogging
+from the page, home, go to a pose (`ready`, `calrdy`, `work`, or joints), the pick and place cycle and its
+cells, gripper, light, tool, track and carousel, and arm power (switched at the controller's front
+panel). None of those has been tried on the real arm. `a465-padjog` itself is unchanged for the user:
+same command line, same pad, same status page on port 8466.
 
 `python3-unicorn` is only for the RAPL-3 compiler: `scripts/a465-r3c prog.r3 -o prog -s` compiles on this
 computer with CRS's own compiler run inside an emulator (files in `vendor/crs/`, which are CRS's, not ours;
@@ -304,7 +326,8 @@ for this unit: the manuals give 38400 for the DB-25 port generation and 57600 fo
 the C500C. `scripts/serial-probe scan` tries both.
 
 World and tool jogging on the real arm is on the pad: `scripts/a465-padjog --jogd --frames
-joint,world,tool`. The status page is on port 8466, and poses can be saved and replayed with
+joint,world,tool`, or the same pad inside the web page with `python3 -m a465.server --arm real` (see "The
+interface"; only one of the two can run at a time). The status page is on port 8466, and poses can be saved and replayed with
 `--poses`. What was measured, and the limits found, are in
 [docs/CONTROLLER.md](CONTROLLER.md) ("Jogging in world and tool frames").
 
@@ -375,7 +398,8 @@ controller does have an on-board editor (UMI-R3-166).
 | `a465/sim.py` | The mock robot |
 | `a465/gamepad.py` | PS4 controller to jog commands |
 | `a465/crs.py` | The real controller over its serial console: joint jog, stop, position and status |
-| `a465/server.py`, `a465/web/` | REST + WebSocket server and the web page |
+| `a465/server.py`, `a465/web/` | REST + WebSocket server and the web page (simulated arm, or `--arm real`) |
+| `a465/realmode.py` | Builds the real arm (JogdArm), its options, the pad and the status lines for both `a465-padjog --jogd` and `a465.server --arm real` |
 | `tests/` | `python3 -m pytest` |
 | `scripts/a465-term` | Serial terminal with session logging |
 | `scripts/a465-record` | Log the controller's position and status while the arm is moved by someone else |

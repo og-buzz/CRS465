@@ -209,6 +209,17 @@ button request shows up at a motion step. An offset within a quarter turn of the
 and the neighbouring index is one motor turn (3.6 degrees) away, so that joint should be checked by
 eye. Exit codes: 0 all centred, 3 all ran but one or more near the edge, 1 a failure, 2 nothing started.
 
+J6 (2026-11-29): J6's search has only 367 counts of room to the -180 stop from the usual parking point, and
+a reading off by more than about 0.7 degrees ran it into the stop on 2026-11-26 and 2026-11-29 (breaker
+popped). `scripts/a465-home` therefore never parks or homes J6 near -180. J6 must be on its arrows and
+zeroed there (printed, not checked). The index step runs from the parking point minus one motor turn
+(24383 counts, reading -173.816), requiring `Ok.` and an offset (ideal 250; else everything stops); the
+counter is then one turn out, so J6 moves to reading -3.564 (500 counts) and `/diag/xzero 6` zeroes it
+there. J6 ends at the arrows, 0.000, with one table row. J6 is still last. Measured by hand 2026-11-29:
+offset 252. Not built: taking the pulse at the home point minus 50 turns (133 counts) with the same
+program, then moving 133 counts back and xzero, would keep the search within 1 degree of the arrows; it
+is untested.
+
 **Joint 5.** Its offset was 437 against an ideal of 250, near the edge: its hand-set zero was either
 1.3 degrees off (the right index) or 2.3 degrees off the other way (one index out). The owner's look
 at the arm afterwards found nothing wrong.

@@ -215,7 +215,10 @@ What to do about it:
 
 - **Before homing J6, put it on its triangles** (tip to tip) and zero it there. Do not home J6 from a
   zero set by eye.
-- Home J6 on its own (`scripts/a465-home 6`) after the other five, and watch it.
+- Home J6 on its own (`scripts/a465-home 6`) after the other five, and watch it. Since 2026-11-29 the
+  tool homes J6 by steps 2 and 3 of "Homing J6 from the triangles in two passes" below and nothing else:
+  index step from reading -173.816, move to -3.564, xzero there; it never parks J6 near -180. J6 must be on
+  its arrows and zeroed first (the tool prints a reminder, does not check or wait).
 - Not built, not tested: home J6 on the index pulse near 0 instead (the home point minus 50 motor turns
   is 133 counts, -0.95 degrees), then subtract 25000 counts from the counter with a compiled program
   (`pos_axis_set`, the routine `/diag/xzero` uses). That search would have a full turn of room either way.
@@ -252,6 +255,11 @@ arm from both sides, and half the difference between the two views is the lean:
   degrees toward the camera and comparing where it points with the waist line of sight above. Fix: move
   to reading +21.386, `a465-xzero 4`, home again: offset 249 (ideal 250).
 - The same fix works for any joint known to be N turns out: move to reading -N turns, zero, home.
+- **J2's sign** (owner-observed 2026-11-29): a J2 move of -3.6 degrees tilted the upper arm further
+  back, so + J2 tilts it forward. That day, after a controller restart, J2 homed "near the edge"
+  (offset 12) and the owner saw it leaning back about 3.5 degrees: one turn out. Fix: `a465-joint 2 +3.6`
+  (the mark then lined up), `a465-xzero 2`, `a465-home 2`, `a465-home 3`: offsets 502 and 500, centred.
+  A "centred" result after a wrong-way move proved nothing; only the mark did.
 
 **Readings that depend on another joint's counter.** J3's reading changes by 1% of a change in J2's
 counter (0.541 for 54.03 degrees, 0.040 for 4.00). J6's reading did not change when J4's and J5's counters

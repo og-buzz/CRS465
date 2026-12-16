@@ -315,3 +315,40 @@ def test_one_reading_within_0_01_of_target_ends_the_watch(monkeypatch):
 def test_two_equal_readings_short_of_the_target_still_end_the_watch(monkeypatch):
     res, lines, taken = watch(monkeypatch, [2.0, 1.0, 1.0, 99.0])
     assert taken == [4.584, 2.0, 1.0, 1.0] and not res.out.halted and res.code == 1
+
+
+def j6_commands(shell):
+    return [s for s in shell.sent if s.startswith(("joint", "/tmp/homezo", "/diag/xzero"))]
+
+
+def test_j6_index_step_one_turn_early_then_zero_at_the_arrows(rig, capsys):
+    code, shell = rig("6")
+    out = capsys.readouterr().out
+    assert code == 0
+    cmds = j6_commands(shell)
+    assert [c.split()[0] for c in cmds] == ["joint", "/tmp/homezo", "joint", "/diag/xzero"]
+    assert cmds[1] == "/tmp/homezo 6" and cmds[3] == "/diag/xzero 6"
+    # parks at 24883 - 500 = 24383 counts (reading -173.816); then to 500 counts (-3.564); never the usual parking point
+    assert shell.moves[0][1] == pytest.approx(-173.816, abs=0.002)
+    assert shell.moves[1][1] == pytest.approx((500 - (25133 + COAST)) / -140.28, abs=0.01)
+    assert len(shell.moves) == 2 and shell.counts[5] == 0
+    assert "JOINT 6 IS NEXT" in out and "all joints ran clean" in out
+
+
+def test_j6_never_goes_to_the_usual_parking_point(rig):
+    code, shell = rig("6")
+    assert all(abs(m[1] - 24883 / -140.28) > 1 for m in shell.moves)
+    assert not hasattr(home, "home_j6_two_pass")
+
+
+def test_j6_without_a_pulse_stops_before_anything_else(rig, capsys):
+    code, shell = rig("6", homing="failed")
+    assert code == 1 and "STOPPED" in capsys.readouterr().out
+    assert [c.split()[0] for c in j6_commands(shell)] == ["joint", "/tmp/homezo"]
+    assert shell.moves == [(6, pytest.approx(-173.816, abs=0.002))]
+
+
+def test_full_sequence_still_ends_with_j6(rig):
+    code, shell = rig()
+    homed = [s for s in shell.sent if s.startswith(("/tmp/homezo", "/diag/xzero"))]
+    assert homed == [f"/tmp/homezo {j}" for j in (2, 4, 5, 3, 1, 6)] + ["/diag/xzero 6"]

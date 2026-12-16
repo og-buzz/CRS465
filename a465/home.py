@@ -18,7 +18,7 @@ For each joint, in order: read the counts; move to the parking point with the co
 program (--move-speed); read the counts again and stop everything if the joint is not within 40 counts
 of the parking point; run the homing program (--index-speed) and require `Ok.`, a parsed offset, no error
 line and no halt; classify the offset ("centred" = within a quarter turn of half a turn); unless --stay,
-move the joint back to 0.000 degrees. At the end one table is printed.
+move the joint back to 0.000 degrees. Joint 6 is never homed near -180 (2026-11-29): see home_j6. At the end one table is printed.
 
 Exit code: 0 every joint ran clean and centred; 3 every joint ran but one or more offsets were near the
 edge (check that joint by eye); 1 a joint failed and everything was stopped; 2 nothing was started
@@ -278,8 +278,11 @@ def plan_lines(counts, joints, homes, joint_order, max_move):
     for j in joint_order:
         home = homes[j - 1]
         park = park_point(home, j)
-        move = (park - counts[j - 1]) / COUNTS_PER_DEGREE[j]
         back = home / COUNTS_PER_DEGREE[j]
+        if j == 6:  # home_j6: one motor turn earlier, then to true zero (one turn out) and zeroed there
+            park -= COUNTS_PER_TURN[6]
+            back = (home - COUNTS_PER_TURN[6]) / COUNTS_PER_DEGREE[6]
+        move = (park - counts[j - 1]) / COUNTS_PER_DEGREE[j]
         lines.append(f"{j:>5} {counts[j - 1]:>12} {joints[j - 1]:>10.3f} {home:>11} {park:>14} {move:>+16.3f} {back:>+13.3f}")
         if abs(move) > WARN_DEGREES:
             lines.append(f"      WARNING: joint {j}'s parking move is {abs(move):.1f} degrees, more than {WARN_DEGREES:.0f}")
@@ -290,12 +293,13 @@ def plan_lines(counts, joints, homes, joint_order, max_move):
     return lines
 
 
-def home_one(link, joint, home, args, say):
-    """Park, home, classify and (unless --stay) return one joint. Returns the table row. Raises Stop."""
+def home_one(link, joint, home, args, say, park=None, label=None, back_to_zero=True):
+    """Park, home, classify and (unless --stay) return one joint. Returns the table row. Raises Stop.
+    `park` replaces the usual parking point (J6); `back_to_zero` False skips the return move."""
     counts = console.read_pulses(link)
     if counts is None:
         raise Stop(f"joint {joint}: could not read the counts. Nothing was started.", 2)
-    park = park_point(home, joint)
+    park = park_point(home, joint) if park is None else park
     degrees = (park - counts[joint - 1]) / COUNTS_PER_DEGREE[joint]
     say(f"JOINT {joint}: reads {counts[joint - 1]} counts, home point {home}, parking point {park}: move {degrees:+.3f} degrees")
     if abs(degrees) > args.max_move:
@@ -329,7 +333,7 @@ def home_one(link, joint, home, args, say):
         say(f"joint {joint}: offset {offset} of {COUNTS_PER_TURN[joint]} per turn (ideal {ideal}): NEAR THE EDGE. "
             f"The starting reading was off by {err_deg:+.2f} degrees. Check this joint by eye: the neighbouring index "
             f"is one motor turn ({turn_deg:.1f} degrees) away.")
-    if not args.stay:
+    if back_to_zero and not args.stay:
         now = console.read_joints(link)
         if now is None:
             raise Stop(f"joint {joint}: could not read the joints to return it to zero. Stopping everything.", 1)
@@ -338,7 +342,39 @@ def home_one(link, joint, home, args, say):
             res = move_joint(link, joint, back, args.move_speed, say, args.max_move)
             if res.code != 0:
                 raise Stop(f"joint {joint}: the return to zero did not end cleanly (exit {res.code}). Stopping everything.", 1)
-    return joint, offset, ideal, err_deg, "centred" if centred else "near the edge"
+    return label or joint, offset, ideal, err_deg, "centred" if centred else "near the edge"
+
+
+J6_REMINDER = ("JOINT 6 IS NEXT: J6 must be on its arrows/triangles (tip to tip) and zeroed there with a465-xzero 6. "
+               "Not checked, not waited for.")
+
+
+def home_j6(link, home, args, say):
+    """2026-11-29. J6 is never parked or homed near its -180 stop. The index step runs from the usual parking point
+    minus one motor turn (24383 counts, reading -173.816 from a true zero); the counter is then one turn out, so
+    J6 moves to where true zero is (500 counts, reading -3.564), the arrows, and the counter is zeroed there.
+    J6 ends at 0.000. Returns the table row. Raises Stop."""
+    joint, turn = 6, COUNTS_PER_TURN[6]
+    say(f"JOINT 6: index step from the parking point minus one motor turn ({turn} counts); never near -180")
+    row = home_one(link, joint, home, args, say, park=park_point(home, joint) - turn, back_to_zero=False)
+    counts = console.read_pulses(link)
+    if counts is None:
+        raise Stop("joint 6: could not read the counts after the index step. Stopping everything.", 1)
+    degrees = (turn - counts[joint - 1]) / COUNTS_PER_DEGREE[joint]
+    say(f"joint 6: the counter is now one motor turn out. True zero is at {turn} counts "
+        f"({turn / COUNTS_PER_DEGREE[joint]:.3f} degrees): move {degrees:+.3f} degrees, then zero the counter there")
+    if abs(degrees) > args.max_move:
+        raise Stop(f"joint 6: the move of {degrees:+.3f} degrees to true zero is more than --max-move {args.max_move:g}. Stopping everything.", 1)
+    res = move_joint(link, joint, degrees, args.move_speed, say, args.max_move)
+    if res.code != 0:
+        raise Stop(f"joint 6: the move to true zero did not end cleanly (exit {res.code}). Stopping everything.", 1)
+    counts = console.read_pulses(link)
+    if counts is None or abs(counts[joint - 1] - turn) > PARK_TOLERANCE_COUNTS:
+        raise Stop(f"joint 6 is not within {PARK_TOLERANCE_COUNTS} counts of {turn}; it was not zeroed. Stopping everything.", 1)
+    code = xzero_joint(link, joint, say)
+    if code != 0:
+        raise Stop(f"joint 6: zeroing the counter failed (exit {code}). Stopping everything.", 1)
+    return row
 
 
 def table(rows):
@@ -399,7 +435,11 @@ def main(argv=None, repo=None, open_port=None, clock=None, sleep=None, upload=No
             except (homezc.HomeError, aci.TransferError) as err:
                 raise Stop(str(err), 2)
             for joint in args.joints:
-                rows.append(home_one(link, joint, homes[joint - 1], args, say))
+                if joint == 6:
+                    say(J6_REMINDER)
+                    rows.append(home_j6(link, homes[5], args, say))
+                else:
+                    rows.append(home_one(link, joint, homes[joint - 1], args, say))
         except Stop as stop:
             say(f"STOPPED: {stop}")
             if rows:

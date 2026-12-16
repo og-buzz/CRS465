@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+"""Sweep one joint in chunks and stop where its home (proximity / Hall) sensor changes state, with the firmware's own
+stop (motor() with a stop condition, run by our controller program /tmp/hscan). See `scripts/a465-hscan --help` and
+a465/hscan.py.
+
+    scripts/a465-hscan 2 --to 40 --from 0 --plan     # no port: the chunks and commands
+    scripts/a465-hscan 2 --to 40 --plan              # reads the joint and bit 0; moves nothing
+    scripts/a465-hscan 2 --to 40 [--speed 3] [--chunk 20] [--min DEG --max DEG] [--cond 32000|-32000|0] [--continue]
+
+Stand at the E-stop.
+"""
+import os
+import sys
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, REPO)
+
+from a465 import hscan      # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(hscan.main(repo=REPO))

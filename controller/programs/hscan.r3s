@@ -1,0 +1,530 @@
+; hscan: one motor() move that the firmware ends on a home switch change. Built by a465/hscanprog.py; see its docstring.
+.build 0x6b0c0360
+.entry main
+.lib syslib 2 0x377a8993 0x0a0d4875 5
+.lib robotlib 3 0x377a899b 0xae952686 2
+.equ MAX_PULSES 9000
+.equ SHORT_COUNTS 20
+.equ CHECK_MS 200
+.equ POLL_LIMIT_MS 60000
+.equ ABORT_WAIT_MS 1100
+.equ SIGABRT 6
+.equ ONHOME 32000
+.equ OFFHOME -32000
+.data
+s_bad:      string "{}: invalid command line arguments.\n"
+s_usage:    string "Usage: {} axis pulses cond   (axis 1..6, pulses not 0, cond 0, 32000 or -32000)\n"
+f_before:   string "before axis {} status {x} pulses {} commanded {}\n"
+f_after:    string "after status {x} pulses {} commanded {} moved {} r {} short {} ms {}\n"
+f_e:        string "E {} {}\n"
+f_a:        string "A {} {}\n"
+s_abort:    string "A abort\n"
+s_done:     string "done\n"
+axis:       word 0
+pulses:     word 0
+cond:       word 0
+tmpint:     word 0
+t0:         word 0, 0           ; mtime() at the start
+tm:         word 0, 0
+tmotor:     word 0              ; ms at the motor() call
+tpoll:      word 0
+rmotor:     word 0              ; motor()'s result
+havectl:    word 0
+haveonline: word 0
+aborted:    word 0              ; set by the SIGABRT handler
+errw:       zeros 2             ; robot_error_get's word
+st:         zeros 8             ; axis_status()
+loc:        zeros 9             ; pos_get()
+ints:       zeros 8             ; its eight words
+sw:         word 0              ; readax(): the axis's status word, actual and commanded counts
+act:        word 0
+cmd:        word 0
+sw0:        word 0              ; the same before the move
+act0:       word 0
+cmd0:       word 0
+.code
+main:
+    enter 12
+    pushleag t0
+    pushi 1
+    builtinx mtime
+    pushi 0                         ; ---- hscan axis pulses cond
+    builtin argc
+    pop L6
+    eqc L5, L6, 4
+    if L5, a_args
+    pushi 0
+    call usage
+a_args:
+    pushi 1
+    pushi 1
+    call iarg
+    pop L6
+    putg L6, axis
+    pushi 2
+    pushi 1
+    call iarg
+    pop L6
+    putg L6, pulses
+    pushi 3
+    pushi 1
+    call iarg
+    pop L6
+    putg L6, cond
+    getg L6, axis                   ; ---- limits, before anything is called
+    ltc L5, L6, 1
+    gtc L4, L6, 6
+    lor L5, L5, L4
+    getg L6, pulses
+    eqc L4, L6, 0
+    lor L5, L5, L4
+    ltc L4, L6, 0
+    ifnot L4, a_pabs
+    neg L6, L6
+a_pabs:
+    ldi L4, MAX_PULSES
+    gt L4, L6, L4
+    lor L5, L5, L4
+    if L5, a_bad
+    getg L6, cond                   ; cond: 0, ONHOME or OFFHOME
+    eqc L4, L6, 0
+    if L4, a_ok
+    ldi L3, ONHOME
+    eq L4, L6, L3
+    if L4, a_ok
+    ldi L3, OFFHOME
+    eq L4, L6, L3
+    if L4, a_ok
+a_bad:
+    pushi 0
+    call usage
+a_ok:
+    pushi 0                         ; ---- survive SIGABRT, as pathtest and jogd-c do
+    pushaddr text:on_sigabrt
+    pushi SIGABRT
+    pushi 3
+    builtinx signal
+    pushi 0
+    libcall robotlib:0x02      ; ctl_get
+    pop L5
+    ltc L4, L5, 0
+    if L4, bad1
+    getg L4, aborted
+    ifnot L4, ok1
+bad1:
+    push L5
+    pushi 1
+    call fail
+ok1:
+    ldi L6, 1
+    putg L6, havectl
+    pushi 0
+    call readax
+    getg L6, sw
+    putg L6, sw0
+    getg L6, act
+    putg L6, act0
+    getg L6, cmd
+    putg L6, cmd0
+    push L6 tag 1                   ; before axis status pulses commanded
+    getg L6, act0
+    push L6 tag 1
+    getg L6, sw0
+    push L6 tag 1
+    getg L6, axis
+    push L6 tag 1
+    pushi 4
+    pushleag f_before
+    pushi 10
+    builtinx printf
+    pushi 1
+    pushi 1
+    libcall robotlib:0x3f      ; online
+    pop L5
+    ltc L4, L5, 0
+    if L4, bad2
+    getg L4, aborted
+    ifnot L4, ok2
+bad2:
+    push L5
+    pushi 1
+    call fail
+ok2:
+    ldi L6, 1
+    putg L6, haveonline
+    pushi 0
+    call now
+    pop L6
+    putg L6, tmotor
+    getg L6, cond
+    push L6
+    getg L6, pulses
+    push L6
+    getg L6, axis
+    push L6
+    pushi 3
+    libcall robotlib:0x1b      ; motor
+    pop L5
+    putg L5, rmotor
+    getg L4, aborted
+    ifnot L4, m_ret
+    push L5
+    pushi 1
+    call fail
+m_ret:
+    ltc L4, L5, 0
+    if L4, m_after
+    pushi 0                         ; ---- until robotisfinished says done, or the limit
+    call now
+    pop L6
+    putg L6, tpoll
+poll:
+    pushi 0
+    libcall robotlib:0x3e      ; robotisfinished
+    pop L5
+    ltc L4, L5, 0
+    if L4, bad4
+    getg L4, aborted
+    ifnot L4, ok4
+bad4:
+    push L5
+    pushi 1
+    call fail
+ok4:
+    gtc L4, L5, 0
+    if L4, poll_done
+    pushi 0
+    call now
+    pop L6
+    getg L5, tpoll
+    sub L4, L6, L5
+    ldlit L5, POLL_LIMIT_MS
+    ge L3, L4, L5
+    if L3, poll_done
+    pushi CHECK_MS
+    pushi 1
+    libcall syslib:delay
+    chkpop
+    getg L4, aborted
+    ifnot L4, poll
+    pushi -4
+    pushi 1
+    call fail
+poll_done:
+    pushi 0
+    libcall robotlib:0x3a      ; finish
+    pop L5
+    ltc L4, L5, 0
+    if L4, bad5
+    getg L4, aborted
+    ifnot L4, ok5
+bad5:
+    push L5
+    pushi 1
+    call fail
+ok5:
+m_after:
+    pushi 0
+    pushi 1
+    libcall robotlib:0x3f      ; online
+    pop L5
+    ltc L4, L5, 0
+    if L4, bad6
+    getg L4, aborted
+    ifnot L4, ok6
+bad6:
+    push L5
+    pushi 1
+    call fail
+ok6:
+    ldi L6, 0
+    putg L6, haveonline
+    pushi 0
+    call now
+    pop L6
+    getg L5, tmotor
+    sub L8, L6, L5                  ; L8 ms
+    pushi 0
+    call readax
+    getg L6, act                    ; ---- moved, and short: |moved| < |pulses| - SHORT_COUNTS that way
+    getg L5, act0
+    sub L7, L6, L5                  ; L7 moved
+    get L6, L7
+    getg L5, pulses
+    ltc L4, L5, 0
+    ifnot L4, s_pos
+    neg L6, L6
+    neg L5, L5
+s_pos:
+    subc L5, L5, SHORT_COUNTS
+    lt L3, L6, L5                   ; L3 short
+    push L8 tag 1                   ; after status pulses commanded moved r short ms
+    push L3 tag 1
+    getg L6, rmotor
+    push L6 tag 1
+    push L7 tag 1
+    getg L6, cmd
+    push L6 tag 1
+    getg L6, act
+    push L6 tag 1
+    getg L6, sw
+    push L6 tag 1
+    pushi 7
+    pushleag f_after
+    pushi 16
+    builtinx printf
+    getg L5, rmotor
+    ltc L4, L5, 0
+    ifnot L4, end_ok
+    push L5
+    pushi 1
+    call fail
+end_ok:
+    pushi 0
+    libcall robotlib:0x04      ; ctl_rel
+    pop L5
+    ltc L4, L5, 0
+    if L4, bad7
+    getg L4, aborted
+    ifnot L4, ok7
+bad7:
+    push L5
+    pushi 1
+    call fail
+ok7:
+    ldi L6, 0
+    putg L6, havectl
+    pushi 0
+    pushleag s_done
+    pushi 2
+    builtinx printf
+    pushi 0
+    pushi 1
+    builtinx exit
+    retv 0
+
+readax:                             ; readax(): sw, act, cmd of the axis: axis_status, pos_get(1), pos_get(2)
+    enter 10
+    pushleag st
+    pushi 1
+    libcall robotlib:0x4b      ; axis_status
+    pop L5
+    ltc L4, L5, 0
+    if L4, bad8
+    getg L4, aborted
+    ifnot L4, ok8
+bad8:
+    push L5
+    pushi 1
+    call fail
+ok8:
+    getg L6, axis
+    subc L6, L6, 1
+    leag L7, st
+    ldx L8, L7, L6
+    putg L8, sw
+    pushleag loc
+    pushi 1
+    pushi 2
+    libcall robotlib:0x0e      ; pos_get
+    pop L5
+    ltc L4, L5, 0
+    if L4, bad9
+    getg L4, aborted
+    ifnot L4, ok9
+bad9:
+    push L5
+    pushi 1
+    call fail
+ok9:
+    pushleag ints
+    pushleag loc
+    pushi 2
+    builtin loc_pdata_get
+    getg L6, axis
+    subc L6, L6, 1
+    leag L7, ints
+    ldx L8, L7, L6
+    putg L8, act
+    pushleag loc
+    pushi 2
+    pushi 2
+    libcall robotlib:0x0e      ; pos_get
+    pop L5
+    ltc L4, L5, 0
+    if L4, bad10
+    getg L4, aborted
+    ifnot L4, ok10
+bad10:
+    push L5
+    pushi 1
+    call fail
+ok10:
+    pushleag ints
+    pushleag loc
+    pushi 2
+    builtin loc_pdata_get
+    getg L6, axis
+    subc L6, L6, 1
+    leag L7, ints
+    ldx L8, L7, L6
+    putg L8, cmd
+    ret
+
+usage:                              ; usage(): print it, exit 1
+    enter 6
+    pushi 0
+    pushi 1
+    builtin argv
+    pop L6
+    push L6 tag 19
+    pushi 1
+    pushleag s_bad
+    pushi 2
+    pushi 5
+    builtinx fprintf
+    pushi 0
+    pushi 1
+    builtin argv
+    pop L6
+    push L6 tag 19
+    pushi 1
+    pushleag s_usage
+    pushi 2
+    pushi 5
+    builtinx fprintf
+    pushi 1
+    pushi 1
+    builtinx exit
+    ret
+
+iarg:                               ; iarg(n): argv(n) as an int, or usage()
+    enter 8
+    push A3
+    pushi 1
+    builtin argv
+    pop L6
+    push L6
+    pushleag tmpint
+    pushi 2
+    builtin str_to_int
+    pop L5
+    ltc L4, L5, 0
+    ifnot L4, i_ok
+    pushi 0
+    call usage
+i_ok:
+    getg L6, tmpint
+    retv L6
+    retv 0
+
+now:                                ; now(): ms since the start
+    enter 6
+    pushleag tm
+    pushi 1
+    builtinx mtime
+    getg L6, tm
+    getg L5, t0
+    sub L4, L6, L5
+    retv L4
+    retv 0
+
+on_sigabrt:                         ; on_sigabrt(sig): the handler; it only notes the abort (as jogd-c's)
+    enter 5
+    ldi L4, 1
+    putg L4, aborted
+    ret
+
+fail:                               ; fail(r): E line (or, after a SIGABRT, A line); then cleanup
+    enter 10
+    getg L6, aborted
+    if L6, f_abort
+    neg L5, A3
+    push L5
+    pushi 1
+    libcall syslib:str_error
+    pop L6
+    push L6 tag 19
+    push A3 tag 1
+    pushi 2
+    pushleag f_e
+    pushi 6
+    builtinx printf
+    pushi 0
+    pushi 1
+    call cleanup
+    ret
+f_abort:                            ; as pathtest's: robot_error_get, and again after the -42 lock-out
+    getg L6, havectl
+    ifnot L6, f_aplain              ; no control yet: no robot call
+    pushleag errw
+    pushi 1
+    libcall robotlib:0x7a      ; robot_error_get
+    pop L5
+    eqc L4, L5, -42
+    ifnot L4, f_asaid
+    pushi ABORT_WAIT_MS
+    pushi 1
+    libcall syslib:delay
+    chkpop
+    pushleag errw
+    pushi 1
+    libcall robotlib:0x7a      ; robot_error_get
+    pop L5
+f_asaid:
+    ltc L4, L5, 0
+    if L4, f_aplain
+    getg L6, errw
+    ifnot L6, f_aplain
+    neg L5, L6
+    push L5
+    pushi 1
+    libcall syslib:str_error
+    pop L5
+    push L5 tag 19
+    push L6 tag 1
+    pushi 2
+    pushleag f_a
+    pushi 6
+    builtinx printf
+    goto f_clean
+f_aplain:
+    pushi 0
+    pushleag s_abort
+    pushi 2
+    builtinx printf
+f_clean:
+    pushi 0
+    pushi 1
+    call cleanup
+    ret
+
+cleanup:                            ; cleanup(): halt (not after an abort), online(OFF) if on, ctl_rel; exit 1
+    enter 10
+    getg L6, havectl
+    ifnot L6, c_exit
+    ldi L6, 0
+    putg L6, havectl
+    getg L6, aborted
+    if L6, c_nohalt
+    pushi 0
+    libcall robotlib:0x21      ; halt
+    pop L5
+c_nohalt:
+    getg L6, haveonline
+    ifnot L6, c_rel
+    ldi L6, 0
+    putg L6, haveonline
+    pushi 0
+    pushi 1
+    libcall robotlib:0x3f      ; online
+    pop L5
+c_rel:
+    pushi 0
+    libcall robotlib:0x04      ; ctl_rel
+    pop L5
+c_exit:
+    pushi 1
+    pushi 1
+    builtinx exit
+    ret

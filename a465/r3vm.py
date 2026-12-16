@@ -40,7 +40,8 @@ the location builtins loc_pdata_get/set, loc_cdata_get/set, loc_class/machtype/f
 loc_re_check (as the interpreter's 0x6e94..0x70a0: header bytes class, machine type, flags,
 check; data in words 1..8). Also itof, push9/pop9, ldp9/stp9 and the memcopy opcode. A
 format "{}" prints one argument (tag 1 an int, tag 2 a float as %g, the manual's default for
-floats, tag 19 a string); other format specs raise, so a
+floats, tag 19 a string); "{x}" prints a non-negative int in lowercase hex (this unit's bin/ash
+prints "DSP code version {x}" with an int, and sbin/simsockd "0x{x}", so no prefix); other format specs raise, so a
 test never passes on a guess about the controller's formatter.
 """
 import struct
@@ -308,10 +309,16 @@ class VM:
             ch = fmt[i:i + 1]
             if ch == b"{":
                 j = fmt.index(b"}", i)
-                if fmt[i:j + 1] != b"{}":
+                if fmt[i:j + 1] not in (b"{}", b"{x}"):
                     raise R3VMError(f"format spec {fmt[i:j + 1]!r} is not supported")
                 tag, value = values[k]
                 k += 1
+                if fmt[i:j + 1] == b"{x}":          # this unit's bin/ash prints an int with "DSP code version {x}"
+                    if tag != TAG_INT or s32(value) < 0:
+                        raise R3VMError("{x} of a float, a string or a negative int: how the controller prints it is not known")
+                    out += f"{s32(value):x}".encode()
+                    i = j + 1
+                    continue
                 out += (self.string(value) if tag == TAG_STRING else
                         f"{to_float(value):g}".encode() if tag == TAG_FLOAT else str(s32(value)).encode())
                 i = j + 1

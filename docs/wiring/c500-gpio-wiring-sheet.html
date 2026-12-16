@@ -1,0 +1,122 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>C500 GPIO wiring sheet</title>
+<style>
+@page { size: letter; margin: 0.4in 0.45in; }
+* { box-sizing: border-box; }
+body { font-family: "DejaVu Sans", Arial, sans-serif; color: #111; margin: 0; font-size: 9.5pt; }
+h1 { font-size: 15pt; margin: 0 0 2pt 0; }
+.sub { color: #444; margin: 0 0 6pt 0; font-size: 9pt; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 2pt 14pt; margin: 0 0 8pt 0; font-size: 8.6pt; line-height: 1.3; }
+.facts div { padding-left: 8pt; text-indent: -8pt; }
+.facts b { font-weight: 700; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th, td { border: 0.8pt solid #555; padding: 0 5pt; vertical-align: middle; }
+th { background: #222; color: #fff; font-size: 8.5pt; text-align: left; height: 24pt; line-height: 1.15; }
+th span { font-weight: 400; font-size: 7.5pt; color: #ddd; }
+td { height: 22.5pt; }
+td.t { font-size: 14pt; font-weight: 700; text-align: center; }
+td.c { text-align: center; color: #333; }
+td.s { font-family: "DejaVu Sans Mono", monospace; font-size: 9pt; font-weight: 700; }
+td.d { font-size: 8.5pt; line-height: 1.2; }
+th.t, th.c { text-align: center; }
+col.t { width: 8%; } col.c { width: 6%; } col.s { width: 13%; } col.d { width: 36%; } col.f { width: 37%; }
+tr.input td.s, tr.input td.t { background: #e6f0fb; }
+tr.output td.s, tr.output td.t { background: #e9f6e9; }
+tr.relay td.s, tr.relay td.t { background: #fdf0dc; }
+tr.supply td.s, tr.supply td.t { background: #f6e3e3; }
+tr.analog td.s, tr.analog td.t { background: #efe8f8; }
+tr.other td.s, tr.other td.t { background: #eeeeee; }
+.page { page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+.foot { margin-top: 6pt; font-size: 7.8pt; color: #333; line-height: 1.3; }
+.head2 { font-size: 11pt; font-weight: 700; margin: 0 0 6pt 0; }
+.fill { margin-top: 8pt; font-size: 8.6pt; }
+.fill span { display: inline-block; border-bottom: 0.8pt solid #555; width: 2.1in; margin-right: 14pt; }
+</style></head><body>
+
+<div class="page">
+<h1>C500 controller GPIO port: wiring sheet</h1>
+<div class="sub">CRS A465 cell. Port on the controller: female DD-50S (50-pin D-sub, rows of 17, 16, 17).
+Breakout: Phoenix Contact FLKM-D50 SUB/S/MKKDS (item 2304584), male D-sub pin strip. Sheet made 2026-11-29.</div>
+<div class="facts">
+<div>&bull; <b>Terminal</b> is the standard D-sub pin number. Check that the breakout's terminal marks are D-sub pin numbers before wiring.</div>
+<div>&bull; <b>CRS pin</b> (in brackets) is the controller's own ribbon-cable numbering, as the manual prints it. The two schemes differ.</div>
+<div>&bull; <b>Inputs</b>: 16, optically isolated, powered from IPW (external 24 to 40 V, return IRT) or from the internal +24 V.</div>
+<div>&bull; <b>Outputs</b>: 12 opto outputs, 50 mA each; 4 relays with NC and NO contacts, 3 A, sharing RLY, fused 2 A on the front panel.</div>
+</div>
+<table>
+<colgroup><col class="t"><col class="c"><col class="s"><col class="d"><col class="f"></colgroup>
+<thead><tr><th class="t">Term.<br><span>D-sub pin</span></th><th class="c">CRS<br><span>pin</span></th>
+<th class="s">Signal</th><th class="d">What the manual says it is</th><th class="f">Function in this cell (fill in)</th></tr></thead>
+<tbody>
+<tr class="supply"><td class="t">1</td><td class="c">(1)</td><td class="s">+24 V</td><td class="d">+24 V from inside the controller (optional source)</td><td class="f"></td></tr>
+<tr class="supply"><td class="t">2</td><td class="c">(4)</td><td class="s">IPW</td><td class="d">Isolated power in, 24 to 40 V DC, external</td><td class="f"></td></tr>
+<tr class="input"><td class="t">3</td><td class="c">(7)</td><td class="s">GPI2</td><td class="d">Input #3 (opto)</td><td class="f"></td></tr>
+<tr class="input"><td class="t">4</td><td class="c">(10)</td><td class="s">GPI5</td><td class="d">Input #6 (opto)</td><td class="f"></td></tr>
+<tr class="input"><td class="t">5</td><td class="c">(13)</td><td class="s">GPI8</td><td class="d">Input #9 (opto)</td><td class="f"></td></tr>
+<tr class="input"><td class="t">6</td><td class="c">(16)</td><td class="s">GPI11</td><td class="d">Input #12 (opto)</td><td class="f"></td></tr>
+<tr class="input"><td class="t">7</td><td class="c">(19)</td><td class="s">GPI14</td><td class="d">Input #15 (opto)</td><td class="f"></td></tr>
+<tr class="output"><td class="t">8</td><td class="c">(22)</td><td class="s">GPO1</td><td class="d">Output #2 (opto, 50 mA max)</td><td class="f"></td></tr>
+<tr class="output"><td class="t">9</td><td class="c">(25)</td><td class="s">GPO4</td><td class="d">Output #5 (opto, 50 mA max)</td><td class="f"></td></tr>
+<tr class="output"><td class="t">10</td><td class="c">(28)</td><td class="s">GPO7</td><td class="d">Output #8 (opto, 50 mA max)</td><td class="f"></td></tr>
+<tr class="output"><td class="t">11</td><td class="c">(31)</td><td class="s">GPO10</td><td class="d">Output #11 (opto, 50 mA max)</td><td class="f"></td></tr>
+<tr class="other"><td class="t">12</td><td class="c">(34)</td><td class="s">N/C</td><td class="d">Not connected</td><td class="f"></td></tr>
+<tr class="relay"><td class="t">13</td><td class="c">(37)</td><td class="s">GPO14NC</td><td class="d">Output #14 relay, normally closed (3 A)</td><td class="f"></td></tr>
+<tr class="relay"><td class="t">14</td><td class="c">(40)</td><td class="s">GPO15NO</td><td class="d">Output #15 relay, normally open (3 A)</td><td class="f"></td></tr>
+<tr class="relay"><td class="t">15</td><td class="c">(43)</td><td class="s">RLY</td><td class="d">Relay common, all four relays; front-panel fuse 2 A</td><td class="f"></td></tr>
+<tr class="analog"><td class="t">16</td><td class="c">(46)</td><td class="s">AnalogIn2</td><td class="d">Analog input 2</td><td class="f"></td></tr>
+<tr class="supply"><td class="t">17</td><td class="c">(49)</td><td class="s">GND</td><td class="d">Ground return for the internal +24 V</td><td class="f"></td></tr>
+<tr class="supply"><td class="t">18</td><td class="c">(3)</td><td class="s">IPW</td><td class="d">Isolated power in, 24 to 40 V DC, external</td><td class="f"></td></tr>
+<tr class="input"><td class="t">19</td><td class="c">(6)</td><td class="s">GPI1</td><td class="d">Input #2 (opto)</td><td class="f"></td></tr>
+<tr class="input"><td class="t">20</td><td class="c">(9)</td><td class="s">GPI4</td><td class="d">Input #5 (opto)</td><td class="f"></td></tr>
+<tr class="input"><td class="t">21</td><td class="c">(12)</td><td class="s">GPI7</td><td class="d">Input #8 (opto)</td><td class="f"></td></tr>
+<tr class="input"><td class="t">22</td><td class="c">(15)</td><td class="s">GPI10</td><td class="d">Input #11 (opto)</td><td class="f"></td></tr>
+<tr class="input"><td class="t">23</td><td class="c">(18)</td><td class="s">GPI13</td><td class="d">Input #14 (opto)</td><td class="f"></td></tr>
+<tr class="output"><td class="t">24</td><td class="c">(21)</td><td class="s">GPO0</td><td class="d">Output #1 (opto, 50 mA max)</td><td class="f"></td></tr>
+<tr class="output"><td class="t">25</td><td class="c">(24)</td><td class="s">GPO3</td><td class="d">Output #4 (opto, 50 mA max)</td><td class="f"></td></tr>
+</tbody></table>
+</div>
+
+<div class="page">
+<div class="head2">C500 controller GPIO port: terminals 26 to 50</div>
+<table>
+<colgroup><col class="t"><col class="c"><col class="s"><col class="d"><col class="f"></colgroup>
+<thead><tr><th class="t">Term.<br><span>D-sub pin</span></th><th class="c">CRS<br><span>pin</span></th>
+<th class="s">Signal</th><th class="d">What the manual says it is</th><th class="f">Function in this cell (fill in)</th></tr></thead>
+<tbody>
+<tr class="output"><td class="t">26</td><td class="c">(27)</td><td class="s">GPO6</td><td class="d">Output #7 (opto, 50 mA max)</td><td class="f"></td></tr>
+<tr class="output"><td class="t">27</td><td class="c">(30)</td><td class="s">GPO9</td><td class="d">Output #10 (opto, 50 mA max)</td><td class="f"></td></tr>
+<tr class="other"><td class="t">28</td><td class="c">(33)</td><td class="s">Shield</td><td class="d">Cable shield</td><td class="f"></td></tr>
+<tr class="relay"><td class="t">29</td><td class="c">(36)</td><td class="s">GPO13NO</td><td class="d">Output #13 relay, normally open (3 A)</td><td class="f"></td></tr>
+<tr class="relay"><td class="t">30</td><td class="c">(39)</td><td class="s">GPO15NC</td><td class="d">Output #15 relay, normally closed (3 A)</td><td class="f"></td></tr>
+<tr class="relay"><td class="t">31</td><td class="c">(42)</td><td class="s">GPO16NO</td><td class="d">Output #16 relay, normally open (3 A)</td><td class="f"></td></tr>
+<tr class="analog"><td class="t">32</td><td class="c">(45)</td><td class="s">AnalogIn1</td><td class="d">Analog input 1</td><td class="f"></td></tr>
+<tr class="supply"><td class="t">33</td><td class="c">(48)</td><td class="s">IRT</td><td class="d">Return for IPW (external supply)</td><td class="f"></td></tr>
+<tr class="supply"><td class="t">34</td><td class="c">(2)</td><td class="s">+24 V</td><td class="d">+24 V from inside the controller (optional source)</td><td class="f"></td></tr>
+<tr class="input"><td class="t">35</td><td class="c">(5)</td><td class="s">GPI0</td><td class="d">Input #1 (opto)</td><td class="f"></td></tr>
+<tr class="input"><td class="t">36</td><td class="c">(8)</td><td class="s">GPI3</td><td class="d">Input #4 (opto)</td><td class="f"></td></tr>
+<tr class="input"><td class="t">37</td><td class="c">(11)</td><td class="s">GPI6</td><td class="d">Input #7 (opto)</td><td class="f"></td></tr>
+<tr class="input"><td class="t">38</td><td class="c">(14)</td><td class="s">GPI9</td><td class="d">Input #10 (opto)</td><td class="f"></td></tr>
+<tr class="input"><td class="t">39</td><td class="c">(17)</td><td class="s">GPI12</td><td class="d">Input #13 (opto)</td><td class="f"></td></tr>
+<tr class="input"><td class="t">40</td><td class="c">(20)</td><td class="s">GPI15</td><td class="d">Input #16 (opto)</td><td class="f"></td></tr>
+<tr class="output"><td class="t">41</td><td class="c">(23)</td><td class="s">GPO2</td><td class="d">Output #3 (opto, 50 mA max)</td><td class="f"></td></tr>
+<tr class="output"><td class="t">42</td><td class="c">(26)</td><td class="s">GPO5</td><td class="d">Output #6 (opto, 50 mA max)</td><td class="f"></td></tr>
+<tr class="output"><td class="t">43</td><td class="c">(29)</td><td class="s">GPO8</td><td class="d">Output #9 (opto, 50 mA max)</td><td class="f"></td></tr>
+<tr class="output"><td class="t">44</td><td class="c">(32)</td><td class="s">GPO11</td><td class="d">Output #12 (opto, 50 mA max)</td><td class="f"></td></tr>
+<tr class="relay"><td class="t">45</td><td class="c">(35)</td><td class="s">GPO13NC</td><td class="d">Output #13 relay, normally closed (3 A)</td><td class="f"></td></tr>
+<tr class="relay"><td class="t">46</td><td class="c">(38)</td><td class="s">GPO14NO</td><td class="d">Output #14 relay, normally open (3 A)</td><td class="f"></td></tr>
+<tr class="relay"><td class="t">47</td><td class="c">(41)</td><td class="s">GPO16NC</td><td class="d">Output #16 relay, normally closed (3 A)</td><td class="f"></td></tr>
+<tr class="relay"><td class="t">48</td><td class="c">(44)</td><td class="s">RLY</td><td class="d">Relay common, all four relays; front-panel fuse 2 A</td><td class="f"></td></tr>
+<tr class="supply"><td class="t">49</td><td class="c">(47)</td><td class="s">IRT</td><td class="d">Return for IPW (external supply)</td><td class="f"></td></tr>
+<tr class="supply"><td class="t">50</td><td class="c">(50)</td><td class="s">GND</td><td class="d">Ground return for the internal +24 V</td><td class="f"></td></tr>
+</tbody></table>
+<div class="fill"><span>&nbsp;</span>Supply used for the inputs (IPW, or internal +24 V)<br><br>
+<span>&nbsp;</span>Wired by / date</div>
+<div class="foot">Source: CRS C500C Controller User Guide (UMI-33-CON), pages 47 to 50: Table 6 and Figure 20, the circuit
+diagram, which also gives the 2 A 250 V front-panel fuse on the relay common. Signal names are as the manual prints them;
+it calls the opto outputs GPO0 to GPO11 (#1 to #12) and the relays GPO13 to GPO16 (#13 to #16), with no GPO12.
+This cell's controller is a C500, not a C500C, and no C500 manual has been found: confirm the connector has 50 pins in
+rows of 17, 16 and 17 before wiring.</div>
+</div>
+
+</body></html>

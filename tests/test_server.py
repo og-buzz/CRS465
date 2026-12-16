@@ -128,3 +128,13 @@ def test_job_over_rest_plans_checks_and_runs():
         robot = (await (await client.get("/api/state")).json())["robot"]
         assert robot["moving"] and robot["notice"] == ""
     with_client(scenario)
+
+
+def test_api_frame_in_sim_sets_the_pad_frame():
+    from a465.server import GAMEPAD
+
+    async def scenario(client):
+        assert await post(client, "frame", {"frame": "world"}) == (200, {"ok": True, "frame": "world"})
+        assert client.server.app[GAMEPAD].logic.frame == "world"
+        assert (await post(client, "frame", {"frame": "x"}))[0] == 400
+    with_client(scenario)

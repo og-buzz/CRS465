@@ -25,8 +25,9 @@ the controller's last message, speed and caps, the pad's mode, saved poses, the 
 guard). "TRUE ANGLES" means `--zero-at` was given; without it the angles are the controller's own reading.
 The pad jogs the real arm through the server exactly as `a465-padjog` does (hold L1; Share, Options,
 speed, go-to and select-pose buttons), the arm is halted and the controller left at its `$` prompt on
-Ctrl-C or SIGTERM. **What real mode allows from the page and the API:** HALT, the speed setting, and
-reading state. **What it refuses, with a message, in the API and on the page (buttons greyed):** jogging
+Ctrl-C or SIGTERM. **What real mode allows from the page and the API:** HALT, the speed setting,
+switching the pad's frame (the page's joint / world / tool buttons, or `POST /api/frame` with `{"frame": "world"}`;
+only the frames in `--frames`), and reading state. **What it refuses, with a message, in the API and on the page (buttons greyed):** jogging
 from the page, home, go to a pose (`ready`, `calrdy`, `work`, or joints), the pick and place cycle and its
 cells, gripper, light, tool, track and carousel, and arm power (switched at the controller's front
 panel). None of those has been tried on the real arm. `a465-padjog` itself is unchanged for the user:

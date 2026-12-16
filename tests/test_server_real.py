@@ -292,3 +292,28 @@ def test_the_server_pad_is_built_by_the_shared_function_and_lets_the_arm_answer_
                 call()
     finally:
         robot.close()
+
+
+def test_api_frame_sets_the_pad_frame_and_the_arm_follows(tmp_path):
+    async def scenario(client, port, robot):
+        pad = client.server.app[server.GAMEPAD]
+        watch = realmode.PadWatch(robot.arm, pad, robot.store, lambda *_: None)
+        status, body = await post(client, "frame", {"frame": "tool"})
+        assert status == 200 and body["frame"] == "tool" and pad.logic.frame == "tool"
+        assert (await (await client.get("/api/state")).json())["robot"]["real"]["pad_frame"] == "tool"
+        watch.poll()
+        assert robot.arm._frame_req == "tool"
+        for bad in ({"frame": "sideways"}, {}, {"frame": 3}):
+            status, body = await post(client, "frame", bad)
+            assert status == 400 and "unknown frame" in body["error"]
+        assert pad.logic.frame == "tool"
+    with_real(tmp_path, scenario)
+
+
+def test_api_frame_refuses_a_frame_switched_off(tmp_path):
+    async def scenario(client, port, robot):
+        status, body = await post(client, "frame", {"frame": "world"})
+        assert status == 400 and "switched off" in body["error"]
+        assert client.server.app[server.GAMEPAD].logic.frame == "joint"
+        assert (await post(client, "frame", {"frame": "joint"}))[0] == 200
+    with_real(tmp_path, scenario, "--frames", "joint,tool")

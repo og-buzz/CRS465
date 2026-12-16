@@ -109,6 +109,23 @@ async def post_command(request):
     return web.json_response(reply)
 
 
+async def post_frame(request):
+    """Set the pad's frame (what the Options button cycles). In real mode PadWatch carries it to the arm within 0.1 s."""
+    app = request.app
+    try:
+        body = await request.json() if request.can_read_body else {}
+    except json.JSONDecodeError:
+        return web.json_response({"error": "body is not valid JSON"}, status=400)
+    frame = body.get("frame") if isinstance(body, dict) else None
+    allowed = list(app[REAL].arm.frames) if app[REAL] is not None else list(FRAMES)
+    if frame not in FRAMES:
+        return web.json_response({"error": f"unknown frame {frame!r}: use one of {', '.join(FRAMES)}"}, status=400)
+    if frame not in allowed:
+        return web.json_response({"error": f"{frame} frame is switched off here (--frames): allowed are {', '.join(allowed)}"}, status=400)
+    app[GAMEPAD].logic.frame = frame
+    return web.json_response({"ok": True, "frame": frame})
+
+
 async def websocket(request):
     ws = web.WebSocketResponse(heartbeat=10)
     await ws.prepare(request)
@@ -218,6 +235,7 @@ def build_app(use_gamepad=True, gamepad_device=None, track=True, carousel=True, 
         web.get("/api/model", get_model),
         web.get("/api/job", get_job),
         web.get("/api/ws", websocket),
+        web.post("/api/frame", post_frame),
         web.post("/api/{op}", post_command),
         web.static("/static", WEB),
     ])

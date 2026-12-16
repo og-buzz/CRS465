@@ -157,7 +157,15 @@ function buildFrames() {
     const tab = document.createElement('button');
     tab.textContent = name;
     tab.classList.toggle('sel', name === frame);
-    tab.onclick = () => { stopJog(); frame = name; buildFrames(); buildRows(); render(); };
+    tab.onclick = () => {
+      stopJog();
+      if (state && state.robot.real) {      // the real arm: the button sets the pad's frame; the selector follows the pushed state
+        fetch('/api/frame', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ frame: name }) })
+          .then(async (r) => { if (!r.ok) alert((await r.json()).error); });
+        return;
+      }
+      frame = name; buildFrames(); buildRows(); render();
+    };
     return tab;
   }));
 }
@@ -337,6 +345,9 @@ function chip(element, text, kind) {
 function render() {
   if (!model || !state) return;
   const { robot, gamepad } = state;
+  if (robot.real && robot.real.pad_frame && robot.real.pad_frame !== frame) {   // real arm: show the pad's actual frame
+    frame = robot.real.pad_frame; buildFrames(); buildRows();
+  }
   chip($('backend'), robot.backend === 'mock' ? 'MOCK ROBOT' : robot.backend.toUpperCase(), robot.backend === 'mock' ? 'warn' : 'ok');
   if (!robot.arm_power) chip($('motion'), 'ARM POWER OFF', 'dim');
   else chip($('motion'), robot.moving ? 'MOVING' : 'IDLE', robot.moving ? 'ok' : 'dim');

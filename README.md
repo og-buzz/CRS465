@@ -85,6 +85,7 @@ controller's own programs (`sessions/controller-files/`) are absent.
 | `tests/` | The pytest suite and a fake controller |
 | `docs/` | Reference documents, indexed in [docs/README.md](docs/README.md) |
 | `notes/` | The dated working record: timeline, findings, and the raw session logs. Indexed in [notes/README.md](notes/README.md) |
+| `docs/wiring/` | C500 GPIO wiring sheet (HTML and PDF) and photos of the controller and arm base connectors; see [docs/README.md](docs/README.md) |
 | `controller/` | Verified copies of the controller's own files, and the programs we built for it (`controller/programs/`) |
 | `vendor/crs/` | CRS Robotics' compiler files, kept only for `scripts/a465-r3c`. They are CRS's, not ours |
 | `systemd/`, `udev/` | A user service for the web server, and a rule that lets the server read the pad's motion sensor |

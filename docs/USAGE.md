@@ -390,6 +390,53 @@ Per the Robcomm3 guide: file transfer to the controller is only possible with
 Robcomm3 (Windows software), and RAPL-3 programs are compiled on the PC. The
 controller does have an on-board editor (UMI-R3-166).
 
+## MCP server (`scripts/a465-mcp`)
+
+A stdio server for the Model Context Protocol (newline-delimited JSON-RPC 2.0 on stdin and stdout; logs go to
+stderr). It is one long-running process that owns the controller's serial port and keeps state between calls.
+The port is opened on the first hardware tool call and kept until `disconnect`. The tools run the same functions
+as the command line tools (`a465/home.py`: `move_joint` is `a465-joint`, `zero_joint` is `a465-xzero`, `home` is
+`a465-home`; `a465/console.py` for readings) over one `a465.aci.Link`; nothing new speaks to the controller.
+Requests run in worker threads, so `stop` is heard while a move runs.
+
+    scripts/a465-mcp [--arm mock|real] [--port /dev/ttyUSB0] [--camera-url URL] [--max-speed 20] [--max-move 45]
+                     [--cache-age 60] [--log-dir DIR]
+
+- `--arm mock` (the default): a built-in fake controller (`a465/mcp_mock.py`) that answers the `$` shell commands
+  the tools use. It is a model of what the docs say, not a measurement. Nothing moves.
+- `--arm real`: the serial port (`--port`, default `$A465_PORT` or `/dev/ttyUSB0`). Moves the real arm. Do not run
+  other `a465-*` tools on the port at the same time; call `disconnect` first. Logs go to `sessions/` unless
+  `--log-dir` says otherwise (none for mock).
+- `--max-speed` (default 20, never above 25): the highest speed percent any tool may use.
+- `--max-move` (default 45): the largest single joint move, degrees.
+- `--cache-age` (default 60): seconds a reading or power check made by this process may be reused for the next
+  move; 0 means never.
+- `--camera-url` defaults to the bench camera, `http://192.168.1.96:8080/snapshot.jpg`.
+
+Tools:
+
+| Tool | What it does |
+|---|---|
+| `status` | Joint angles, counts, arm power, homed bit per joint, what this server has homed or zeroed, home-switch bits, last error. While a move runs it returns the last reading marked BUSY |
+| `move_joint` | One joint, relative degrees, with the controller's `joint` program. Blocks until done. Refused if arm power is off, over the move cap or over the speed cap. One motion at a time |
+| `move_joints` | Several relative moves one after the other; stops at the first failure. Same caps per move |
+| `stop` | Ctrl-Z to the controller; works while a move or homing runs. The controller resets for about 2 s. Not an E-stop |
+| `zero_joint` | `/diag/xzero N`: set one joint's counter to zero in place; nothing moves. Needs `confirm_on_zero_mark: true` |
+| `home` | Index-pulse homing, default order 2 4 5 3 1 6, 10 to 30 s per joint. Needs `confirm_readings_within_1_8_degrees: true` and the homing program already on the controller |
+| `gripper` | Mock only; on the real arm it returns an error (no proven code, air not plumbed) |
+| `snapshot` | Camera JPEG, long side at most 1000 px; needs no arm connection |
+| `disconnect` | Release the port; refused while a move runs |
+
+What the guard refuses. Every line written to the port passes `GuardPort` first. Only these commands go through:
+empty line, `w2`, `axst`, `speed` and `speed N`, `cksum` of `/tmp/homezo` or `/conf/robot.cal`, `joint J DEG`,
+`/diag/xzero J`, `/tmp/homezo J`, and the Ctrl-Z and Ctrl-E bytes. Anything else is refused, and so are the
+never-do items of [WORKFLOW.md](WORKFLOW.md): `calzc`, `/diag/cal` and `calseek`; the controller's own `home`;
+`/diag/zero`; `online 1`. Also refused: a speed above the cap, a `joint` line of more than 185 degrees, and binary
+data (no file transfers from this server).
+
+Not stated anywhere in the repo: that this server has been run against the real arm. The code and its tests use the
+mock. `a465-hscan` is not one of its tools.
+
 ## Where things are (the old README's table)
 
 | Path | Contents |
@@ -413,6 +460,9 @@ controller does have an on-board editor (UMI-R3-166).
 | `a465/crosprog.py`, `a465/r3dis.py` | The controller's compiled-program file format; a disassembler for them |
 | `controller/` | Verified copies of the controller's own files (calibration, configuration, taught locations) |
 | `docs/CONTROLLER.md`, `notes/TIMELINE.md` | File copy, the calibration file's format, and a dated record of what changed on the controller |
+| `scripts/a465-hscan`, `a465/hscan.py`, `a465/hscanprog.py` | Sweep one joint in chunks and stop where the home sensor's status bit changes (moves the real arm; see CONTROLLER.md, "hscan") |
+| `scripts/a465-mcp`, `a465/mcp_server.py`, `a465/mcp_mock.py` | MCP server that owns the serial port and exposes guarded tools (see "MCP server" above) |
+| `docs/wiring/` | C500 GPIO wiring sheet and photos; `make_gpio_sheet.py` builds the sheet from `docs/text/` |
 | `scripts/serial-probe` | Identify adapter wires; find the baud rate |
 | `scripts/pair-gamepad` | Pair a PS4/PS5 controller over Bluetooth |
 | `udev/70-a465-gamepad.rules` | Lets the server read the controller's motion-sensor node (signal watchdog) |

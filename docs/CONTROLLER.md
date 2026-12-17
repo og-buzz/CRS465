@@ -238,6 +238,46 @@ Both questions once open here (re-homing after a power cycle without the marks; 
 were answered by the power-cycle run above. The day-to-day routine, recovery after a restart away from
 zero, and why joint 6 has little room for its search are in [WORKFLOW.md](WORKFLOW.md).
 
+## `a465-hscan`: sweep one joint until the home sensor changes
+
+`scripts/a465-hscan` (code `a465/hscan.py`, `a465/hscanprog.py`; controller program `controller/programs/hscan`
+with `hscan.r3s` and `hscan.lst`) sweeps one joint toward a target in chunks and stops where bit 0 of the joint's
+status word (`axst`, the home switch state) changes. Each chunk is one `motor(axis, pulses, cond)` call made by the
+program `hscan` on the controller, so the firmware itself ends the move early; the PC puts the program at
+`/tmp/hscan` (checked by `cksum`), sets the speed at the `$` prompt and reads `w2` and `axst` between chunks.
+**It moves the real arm. Stand at the E-stop.**
+
+    scripts/a465-hscan 2 --to 40 --from 0 --plan   # no port opened: the chunks and commands from that reading
+    scripts/a465-hscan 2 --to 40 --plan            # reads the joint and its status word; moves nothing
+    scripts/a465-hscan 2 --to 40                   # speed 3%, chunks of at most 20 degrees
+    scripts/a465-hscan 2 --to 40 --continue        # record each change and carry on to --to
+
+- `JOINT` 1 to 6; `--to DEG` is the joint's reading as `w2` shows it; `--speed 1-10` (default 3);
+  `--chunk DEG` (default 20, at most 30); `--min`/`--max`; `--cond`; `--continue`; `--plan`; `--from DEG` (with
+  `--plan`).
+- Stop condition: bit 0 reading 1 gives `-32000` (MSTOP_OFFHOME), reading 0 gives `32000` (MSTOP_ONHOME), chosen
+  again from `axst` before every chunk. `--cond 32000|-32000|0` forces one; with `--continue` a forced condition is
+  flipped after each change. The polarity comes from the factory's own seek routine (robotlib 0x0ab8), read from
+  its code, not from a run.
+- Limits: every target must lie within `--min`/`--max`, which default to the tighter of the controller's servo
+  board limits and the data sheet's, less 5 degrees (J1 +/-166.887, J2 +/-85, J3 +/-105, J4 +/-175,
+  J5 +/-99.995, J6 +/-175; J6 has a hard stop near -180 that it has been run into twice, see "Homing that
+  works"). They can be narrowed, or widened up to those limits but not past. A `--to` outside the range is refused
+  before the port is opened; a joint already outside it is not moved (exit 2). The program accepts at most 9000
+  pulses per call. At most 200 chunks.
+- Stops everything (exit 1): an unexpected line from the program, the program not returning, a move that ends at
+  once with bit 0 unchanged (reported as STOPPED AT ONCE), a move of more than 0.5 degree beyond what was asked or
+  the wrong way, or another joint moving more than 0.5 degree. Ctrl-C sends Ctrl-Z.
+- Result: `SENSOR CHANGED: joint J bit0 a->b at COUNTS counts (DEG degrees)`. That is where the joint came to rest;
+  the change itself is slightly earlier, by the stopping distance. Exit codes: 0 a change was found; 3 the joint
+  reached `--to` and no change was found; 1 something failed; 2 nothing was started.
+- Every byte goes to `sessions/<time>-hscan.log`.
+
+Not proven on this arm: that the firmware's stop condition watches the same signal, with the same polarity, as
+bit 0. If it does not, the move ends at once and the tool stops (try `--cond` with the other constant). The docs
+elsewhere record that bit 0 reads 1 on all six joints at every position tried (see "Homing that works"). This
+section records no run of `a465-hscan` on the arm.
+
 ## Compiled programs and the homing programs
 
 The program file format (header, check value, library stamps) is in the docstring of
